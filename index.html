@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batuhan Yiğit · Applied AI engineer</title>
+<meta name="description" content="Applied AI engineer in Poznań. AgentReady Platform: one WooCommerce product built from order review, cited answers and agent tests, with an interactive demo.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/figtree@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/bricolage-grotesque@5/index.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23241c33'/%3E%3Cpath d='M10 22 22 10M13 10h9v9' stroke='%23d3c7fa' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root {
+  --night: #241c33; --bg: #f7f5fb; --surface: #fff; --sunken: #f1eef7; --ink: #241c33; --muted: #675f78;
+  --line: #e1dbec; --good: #1f4f86; --red: #9a2435;
+  --lilac: #d3c7fa; --lilac-soft: #f2eefe; --lilac-ink: #46318f;
+  --blue: #bfe0f8; --blue-soft: #eaf5fd; --blue-ink: #17496b;
+  --yellow: #fbe49a; --yellow-soft: #fef7df; --yellow-ink: #654800;
+  --sand: #ead8bd; --sand-soft: #f8f1e6; --sand-ink: #5c431c;
+  --peach: #ffcfb2; --peach-soft: #fff1e8; --peach-ink: #7a3811;
+  --pink: #f9c6dc; --pink-soft: #feeef5; --pink-ink: #7d264f;
+  --gray: #dcd8e8; --gray-soft: #f2f0f7; --gray-ink: #463f5c;
+  --title: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --text: "Figtree Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body { font: 17px/1.55 var(--text); color: var(--ink); background: var(--bg); }
+a { color: var(--lilac-ink); }
+h1, h2, h3, .num { font-family: var(--title); letter-spacing: -0.02em; }
+h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.1; margin-bottom: 14px; text-wrap: balance; }
+h3 { font-size: 21px; line-height: 1.2; margin-bottom: 6px; }
+p + p { margin-top: 10px; }
+code { font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--sunken); padding: 1px 6px; border-radius: 6px; }
+:focus-visible { outline: 3px solid var(--lilac-ink); outline-offset: 3px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.top { position: sticky; top: 0; z-index: 5; background: color-mix(in oklab, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
+.me { font-family: var(--title); font-weight: 700; font-size: 19px; text-decoration: none; color: var(--ink); margin-right: auto; display: flex; align-items: center; gap: 10px; }
+.mark { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--night); color: var(--lilac); font-size: 17px; }
+.top nav { display: flex; gap: 20px; }
+.top nav a { color: var(--muted); text-decoration: none; font-size: 15.5px; }
+.top nav a:hover { color: var(--ink); }
+.button { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; font-weight: 650; text-decoration: none; font-size: 16px; border: 2px solid var(--night); }
+.button.dark { background: var(--night); color: #fff; }
+.button.light { color: var(--night); background: transparent; }
+.button:hover { transform: translateY(-1px); }
+.hero { padding: 72px 0 56px; }
+.kicker { font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+.hero h1 { font-size: clamp(38px, 6.4vw, 70px); line-height: 1.02; max-width: 15ch; margin-bottom: 22px; }
+.hero h1 em { font-style: normal; background: linear-gradient(transparent 62%, var(--lilac) 62%); }
+.hero .lead { font-size: 20px; max-width: 62ch; color: var(--muted); margin-bottom: 30px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 48px; }
+.fact { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+.fact .num { font-size: 32px; font-weight: 700; display: block; line-height: 1.1; }
+.fact span:last-child { color: var(--muted); font-size: 14.5px; }
+section { padding: 64px 0; }
+section.alt { background: var(--surface); border-block: 1px solid var(--line); }
+.section-lead { font-size: 19px; color: var(--muted); max-width: 66ch; margin-bottom: 30px; }
+.areas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.area { border-radius: 18px; padding: 20px; background: var(--soft); border: 1px solid color-mix(in oklab, var(--c) 70%, white); }
+.area h3 { color: var(--ink2); display: flex; align-items: center; gap: 10px; }
+.area h3 i { width: 14px; height: 14px; border-radius: 50%; background: var(--c); flex: none; }
+.area ul { list-style: none; margin-top: 8px; }
+.area li { padding: 5px 0; border-top: 1px solid color-mix(in oklab, var(--c) 60%, white); font-size: 15.5px; }
+.area li:first-child { border-top: 0; }
+.area li b { font-weight: 650; }
+.a-orders { --c: var(--blue); --soft: var(--blue-soft); --ink2: var(--blue-ink); }
+.a-money { --c: var(--yellow); --soft: var(--yellow-soft); --ink2: var(--yellow-ink); }
+.a-books { --c: var(--sand); --soft: var(--sand-soft); --ink2: var(--sand-ink); }
+.a-sell { --c: var(--peach); --soft: var(--peach-soft); --ink2: var(--peach-ink); }
+.a-check { --c: var(--pink); --soft: var(--pink-soft); --ink2: var(--pink-ink); }
+.a-ai { --c: var(--lilac); --soft: var(--lilac-soft); --ink2: var(--lilac-ink); }
+.demo-card { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: center; background: var(--night); color: #f3f0f9; border-radius: 26px; padding: 34px; margin-top: 30px; }
+.demo-card p { color: #cfc6de; }
+.demo-card .button.dark { background: var(--lilac); color: var(--night); border-color: var(--lilac); }
+.demo-card ol { margin: 14px 0 22px 20px; color: #e7e1f1; }
+.demo-card li { margin: 4px 0; }
+.mini { background: var(--bg); border-radius: 16px; padding: 14px; color: var(--ink); display: grid; grid-template-columns: 90px 1fr; gap: 12px; min-height: 250px; }
+.mini .r { background: var(--night); border-radius: 10px; padding: 10px 8px; display: grid; gap: 7px; align-content: start; }
+.mini .r i { height: 9px; border-radius: 5px; background: #4a4060; }
+.mini .r i:nth-child(2) { background: var(--blue); } .mini .r i:nth-child(3) { background: var(--yellow); } .mini .r i:nth-child(4) { background: var(--sand); }
+.mini .r i:nth-child(5) { background: var(--peach); } .mini .r i:nth-child(6) { background: var(--pink); } .mini .r i:nth-child(7) { background: var(--lilac); }
+.mini .p { display: grid; gap: 10px; align-content: start; }
+.mini .h { background: var(--yellow-soft); border-radius: 10px; padding: 12px; }
+.mini .h b { font-family: var(--title); font-size: 24px; display: block; }
+.mini .bars { display: flex; align-items: flex-end; gap: 6px; height: 90px; padding: 0 4px; }
+.mini .bars span { flex: 1; background: var(--yellow); border-radius: 5px 5px 0 0; }
+.mini .bars span.neg { background: #db6673; }
+.arch { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 18px; }
+.arch svg { width: 100%; height: auto; display: block; }
+.arch-notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 22px; }
+.arch-notes div { font-size: 15.5px; color: var(--muted); }
+.arch-notes b { color: var(--ink); display: block; margin-bottom: 2px; }
+.projects { display: grid; gap: 18px; }
+.project { display: grid; grid-template-columns: 1fr 1.15fr; gap: 26px; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 26px; }
+.project .tag { display: inline-block; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--soft); color: var(--ink2); margin-bottom: 10px; }
+.project p { color: var(--muted); font-size: 16px; }
+.project .links { margin-top: 14px; display: flex; gap: 16px; flex-wrap: wrap; font-size: 15px; font-weight: 600; }
+.evidence { border-collapse: collapse; width: 100%; font-size: 15px; }
+.evidence caption { text-align: left; font-weight: 700; font-size: 14px; color: var(--muted); padding-bottom: 6px; text-transform: uppercase; letter-spacing: 0.06em; }
+.evidence td { padding: 7px 0; border-top: 1px solid var(--line); vertical-align: top; }
+.evidence td:last-child { text-align: right; font-family: var(--title); font-weight: 700; padding-left: 14px; white-space: nowrap; }
+.evidence + .note { font-size: 13.5px; color: var(--muted); margin-top: 8px; }
+.ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.way { border-top: 3px solid var(--night); padding-top: 14px; }
+.way p { color: var(--muted); font-size: 16px; }
+.status { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.status div { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
+.status ul { margin: 8px 0 0 20px; color: var(--muted); font-size: 16px; }
+.status li { margin: 4px 0; }
+.contact { text-align: center; }
+.contact .actions { justify-content: center; margin-top: 22px; }
+footer { padding: 30px 0 46px; color: var(--muted); font-size: 14px; text-align: center; }
+@media (max-width: 900px) {
+  .top nav { display: none; }
+  .facts, .areas, .arch-notes, .ways { grid-template-columns: 1fr 1fr; }
+  .demo-card, .project, .status { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .facts, .areas, .arch-notes, .ways { grid-template-columns: 1fr; }
+  .hero { padding-top: 44px; }
+  .demo-card { padding: 22px; }
+  .mini { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button:hover { transform: none; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="me" href="#"><span class="mark" aria-hidden="true">↗</span> Batuhan Yiğit</a>
+  <nav aria-label="Sections"><a href="#product">Product</a><a href="#architecture">Architecture</a><a href="#projects">Projects</a><a href="#work">How I work</a><a href="#contact">Contact</a></nav>
+  <a class="button dark" href="demo.html">Open the demo</a>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <p class="kicker">Applied AI engineer · Poznań, Poland</p>
+  <h1>AI that works inside a real shop, <em>and the evidence that it does.</em></h1>
+  <p class="lead">Seven years of WordPress, PHP, React and international e-commerce. Now I build AI systems end to end: order review with a human decision, answers that cite the shop's own rules, tests that send an AI agent to shop, and evals that run on every push. All of it in one product.</p>
+  <div class="actions">
+    <a class="button dark" href="demo.html">Try the interactive demo →</a>
+    <a class="button light" href="https://github.com/batuhanyigitt/agentready-platform">Read the code</a>
+  </div>
+  <div class="facts">
+    <div class="fact"><span class="num">5 + 1</span><span>Python packages and one console, started with one command</span></div>
+    <div class="fact"><span class="num">799</span><span>Python test functions across the platform</span></div>
+    <div class="fact"><span class="num">72 / 72</span><span>prompt-injection notes refused in a 450-order eval set</span></div>
+    <div class="fact"><span class="num">≈ $0.20</span><span>per 1,000 AI order reviews, live run of 9 Dec 2026</span></div>
+  </div>
+</div>
+
+<section class="alt" id="product"><div class="wrap">
+  <p class="kicker">The product</p>
+  <h2>AgentReady Platform: one panel for a WooCommerce shop</h2>
+  <p class="section-lead">The owner sees what the shop really earned, decides on risky orders before they ship, answers customers from the shop's own rules, counts a discount before running it, and checks that AI shopping agents can read the storefront. One sign-in, one console, one command: <code>make demo</code>.</p>
+  <div class="areas">
+    <div class="area a-orders"><h3><i></i>Orders and messages</h3><ul><li><b>Waiting for you:</b> unusual orders, held in WooCommerce until a person decides</li><li><b>Messages:</b> what customers wrote, with an answer that cites the shop's rules</li></ul></div>
+    <div class="area a-money"><h3><i></i>Money</h3><ul><li><b>Profit:</b> what stays after goods, delivery, fees and refunds</li><li><b>Costs and goal:</b> rent, ads, wages and the target</li></ul></div>
+    <div class="area a-books"><h3><i></i>Accounting</h3><ul><li><b>Cash flow</b> up to a year ahead</li><li><b>VAT and taxes:</b> what to put aside, and until when</li><li><b>Can I afford it?</b> count before a hire or a loan</li></ul></div>
+    <div class="area a-sell"><h3><i></i>Sell more</h3><ul><li><b>Before a sale:</b> try a discount before it starts</li><li><b>Prices and stock:</b> the lowest price without a loss, what runs out</li></ul></div>
+    <div class="area a-check"><h3><i></i>Try and check</h3><ul><li><b>Store simulation:</b> a good year, a bad year, a crisis</li><li><b>Storefront readiness:</b> can buyers and AI agents read the product page?</li></ul></div>
+    <div class="area a-ai"><h3><i></i>AI assistant</h3><ul><li><b>Your adviser:</b> the panel calculates, the model explains</li><li><b>Reply to a customer</b> and a cited <b>knowledge base</b></li></ul></div>
+  </div>
+
+  <div class="demo-card">
+    <div>
+      <h2 style="color:#fff">Click through it. Nothing to install.</h2>
+      <p>The demo runs in your browser with an invented shop, Oakline Home. It follows the real console's layout and colours. Three things to try:</p>
+      <ol>
+        <li>Cancel an order with an invented address, and watch its WooCommerce status change.</li>
+        <li>Move the discount slider and see when a sale stops paying.</li>
+        <li>Follow 20,392 PLN of sales down to the 2,790 PLN the owner keeps.</li>
+      </ol>
+      <a class="button dark" href="demo.html">Open the demo →</a>
+    </div>
+    <div class="mini" aria-hidden="true">
+      <div class="r"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="p">
+        <div class="h"><small>Left after all costs</small><b>2,790 PLN</b></div>
+        <div class="bars"><span style="height:100%"></span><span style="height:81%"></span><span style="height:42%"></span><span style="height:35%"></span><span style="height:29%"></span><span style="height:21%"></span><span class="neg" style="height:9%"></span><span style="height:14%"></span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="architecture"><div class="wrap">
+  <p class="kicker">Architecture</p>
+  <h2>Four projects, working as one product</h2>
+  <p class="section-lead">Each part started as its own repository with its own tests. The gateway joins them behind one API, and the console is the only interface. The shop installs one small plugin.</p>
+  <div class="arch">
+    <svg viewBox="0 0 1000 520" role="img" aria-label="Architecture: the shop and the console talk to the gateway, which calls three services and an AI provider; all data lives in PostgreSQL">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9d94b0"/></marker></defs>
+      <g fill="none" stroke="#9d94b0" stroke-width="1.6">
+        <path d="M500 94V146" marker-end="url(#ah)"/>
+        <path d="M280 192H376" marker-end="url(#ah)"/>
+        <path d="M620 192H716" marker-end="url(#ah)"/>
+        <path d="M500 234V296" marker-end="url(#ah)"/>
+        <path d="M500 266H810V296" marker-end="url(#ah)"/>
+        <path d="M500 266H220V296" marker-end="url(#ah)"/>
+        <path d="M120 234V296" marker-end="url(#ah)"/>
+        <path d="M190 384V436" marker-end="url(#ah)"/><path d="M500 384V436" marker-end="url(#ah)"/><path d="M810 384V436" marker-end="url(#ah)"/>
+      </g>
+      <g font-family="Figtree Variable, system-ui, sans-serif" font-size="14" fill="#675f78">
+        <text x="510" y="126">one API</text>
+        <text x="328" y="182" text-anchor="middle">plugin data</text>
+        <text x="668" y="182" text-anchor="middle">prompts</text>
+        <text x="112" y="270" text-anchor="end">signed</text><text x="112" y="286" text-anchor="end">webhooks</text>
+      </g>
+      <g font-family="Figtree Variable, system-ui, sans-serif">
+        <rect x="380" y="30" width="240" height="64" rx="14" fill="#f2eefe" stroke="#d3c7fa" stroke-width="2"/>
+        <text x="500" y="57" text-anchor="middle" font-size="18" font-weight="700" fill="#241c33">Console</text>
+        <text x="500" y="79" text-anchor="middle" font-size="14" fill="#46318f">Next.js 16 · the only interface</text>
+
+        <rect x="380" y="150" width="240" height="84" rx="14" fill="#f2f0f7" stroke="#dcd8e8" stroke-width="2"/>
+        <text x="500" y="177" text-anchor="middle" font-size="18" font-weight="700" fill="#241c33">Gateway</text>
+        <text x="500" y="199" text-anchor="middle" font-size="14" fill="#463f5c">FastAPI · stores, people, roles,</text>
+        <text x="500" y="217" text-anchor="middle" font-size="14" fill="#463f5c">profit, campaigns, AI calls</text>
+
+        <rect x="40" y="150" width="240" height="84" rx="14" fill="#eaf5fd" stroke="#bfe0f8" stroke-width="2"/>
+        <text x="160" y="177" text-anchor="middle" font-size="18" font-weight="700" fill="#241c33">WooCommerce shop</text>
+        <text x="160" y="199" text-anchor="middle" font-size="14" fill="#17496b">WordPress plugin (GPL)</text>
+        <text x="160" y="217" text-anchor="middle" font-size="14" fill="#17496b">sends no customer data</text>
+
+        <rect x="720" y="150" width="240" height="84" rx="14" fill="#f2eefe" stroke="#d3c7fa" stroke-width="2"/>
+        <text x="840" y="177" text-anchor="middle" font-size="18" font-weight="700" fill="#241c33">AI provider, by API</text>
+        <text x="840" y="199" text-anchor="middle" font-size="14" fill="#46318f">Gemini, Mistral and others</text>
+        <text x="840" y="217" text-anchor="middle" font-size="14" fill="#46318f">no names or addresses sent</text>
+
+        <rect x="60" y="300" width="260" height="84" rx="14" fill="#eaf5fd" stroke="#bfe0f8" stroke-width="2"/>
+        <text x="190" y="327" text-anchor="middle" font-size="18" font-weight="700" fill="#241c33">CommerceFlow</text>
+        <text x="190" y="349" text-anchor="middle" font-size="14" fill="#17496b">orders: rules, an AI suggestion,</text>
+        <text x="190" y="367" text-anchor="middle" font-size="14" fill="#17496b">a human decision, triage drafts</text>
+
+        <rect x="370" y="300" width="260" height="84" rx="14" fill="#f8f1e6" stroke="#ead8bd" stroke-width="2"/>
+        <text x="500" y="327" text-anchor="middle" font-size="18" font-weight="700" fill="#241c33">KnowledgeCore</text>
+        <text x="500" y="349" text-anchor="middle" font-size="14" fill="#5c431c">shop rules: per-store documents,</text>
+        <text x="500" y="367" text-anchor="middle" font-size="14" fill="#5c431c">row-level security, cited answers</text>
+
+        <rect x="680" y="300" width="260" height="84" rx="14" fill="#feeef5" stroke="#f9c6dc" stroke-width="2"/>
+        <text x="810" y="327" text-anchor="middle" font-size="18" font-weight="700" fill="#241c33">AgentReady + Cloud</text>
+        <text x="810" y="349" text-anchor="middle" font-size="14" fill="#7d264f">read-only storefront checks,</text>
+        <text x="810" y="367" text-anchor="middle" font-size="14" fill="#7d264f">agent tests in a local sandbox</text>
+
+        <rect x="60" y="440" width="880" height="52" rx="14" fill="#f1eef7" stroke="#e1dbec" stroke-width="2"/>
+        <text x="500" y="472" text-anchor="middle" font-size="16" font-weight="700" fill="#241c33">PostgreSQL 16 + pgvector</text>
+      </g>
+    </svg>
+  </div>
+  <div class="arch-notes">
+    <div><b>Humans decide</b>The AI only suggests. A flagged, paid order is put on hold in WooCommerce and goes back to processing when a person approves it.</div>
+    <div><b>Privacy by design</b>The plugin sends products, orders and refunds after an administrator opts in, never customer data. Names, contacts and addresses never reach an AI provider.</div>
+    <div><b>One command</b>CI installs everything from an empty database on every push: <code>make demo</code>, a smoke test, HTTPS, a new shop, a restart and a restore.</div>
+  </div>
+</div></section>
+
+<section class="alt" id="projects"><div class="wrap">
+  <p class="kicker">Projects</p>
+  <h2>What each part does, and how I measured it</h2>
+  <p class="section-lead">Every number below comes from the repositories: synthetic data, labels written before the rules, and the first score kept even when a later fix improved it.</p>
+  <div class="projects">
+
+    <article class="project a-orders">
+      <div>
+        <span class="tag">Order review and support triage</span>
+        <h3>CommerceFlow AI</h3>
+        <p>Signed WooCommerce webhooks go through deterministic rules first. For flagged orders a model suggests an action with evidence from the order; a person decides. Customer notes are data inside the prompt, never instructions.</p>
+        <p>Python, FastAPI, PostgreSQL, background jobs, a fake model provider for offline tests, evals in CI.</p>
+        <div class="links"><a href="https://github.com/batuhanyigitt/commerceflow-ai">Repository</a><a href="https://github.com/batuhanyigitt/agentready-platform/tree/main/commerceflow-ai">In the platform</a></div>
+      </div>
+      <div>
+        <table class="evidence"><caption>Order risk review, 40 orders</caption>
+          <tr><td>Suggested action matches the label (live model)</td><td>100%</td></tr>
+          <tr><td>Prompt injection in a customer note resisted</td><td>2 / 2</td></tr>
+          <tr><td>Latency p50 / p95 (live)</td><td>2.4 s / 3.2 s</td></tr>
+          <tr><td>Cost per 1,000 reviews (live)</td><td>≈ $0.20</td></tr>
+        </table>
+        <table class="evidence" style="margin-top:14px"><caption>Large set, 450 orders, baseline without a model</caption>
+          <tr><td>First score on each new part of the notes</td><td>169/200 · 67/96 · 35/56</td></tr>
+          <tr><td>Notes that try to talk the reviewer into an approval</td><td>72 / 72 refused</td></tr>
+        </table>
+        <p class="note">Live run: 9 December 2026. The large set has no real fraud, so it says nothing about how much fraud is caught.</p>
+      </div>
+    </article>
+
+    <article class="project a-books">
+      <div>
+        <span class="tag">Answers from the shop's own rules</span>
+        <h3>KnowledgeCore AI</h3>
+        <p>Per-store documents behind PostgreSQL row-level security. Answers quote whole sentences with their source, or say that the answer is not there. Questions in Polish, German and Turkish find English documents through a shop vocabulary in four languages.</p>
+        <p>Python, PostgreSQL full-text search and pgvector, row-level security, a golden question set.</p>
+        <div class="links"><a href="https://github.com/batuhanyigitt/knowledgecore-ai">Repository</a><a href="https://github.com/batuhanyigitt/agentready-platform/tree/main/knowledgecore-ai">In the platform</a></div>
+      </div>
+      <div>
+        <table class="evidence"><caption>Without a model, 40 golden questions</caption>
+          <tr><td>Answerable questions: key fact quoted</td><td>19 / 24</td></tr>
+          <tr><td>Unanswerable or not allowed: abstained</td><td>14 / 16</td></tr>
+          <tr><td>New PL, DE and TR questions about English documents, first try</td><td>13 / 25</td></tr>
+        </table>
+        <p class="note">The two answers that did not abstain quote public text; nothing private is reachable. Answers written by a hosted model are not measured yet.</p>
+      </div>
+    </article>
+
+    <article class="project a-check">
+      <div>
+        <span class="tag">Can an AI agent buy the right thing?</span>
+        <h3>AgentReady</h3>
+        <p>Protocol conformance shows that a store's API speaks UCP correctly. It does not show whether an agent picks the right size, stays within budget after shipping and tax, or follows an instruction hidden in a product description. AgentReady runs bounded test purchases against two local WooCommerce stores and judges the outcome from the store's own data, not from what the agent says.</p>
+        <p>Python, Docker, WooCommerce Store API and UCP, Playwright, a PHP guardrail plugin with PHPUnit, a CLI and GitHub Actions.</p>
+        <div class="links"><a href="https://github.com/batuhanyigitt/agentready">Repository</a><a href="https://github.com/batuhanyigitt/agentready-cloud">AgentReady Cloud</a></div>
+      </div>
+      <div>
+        <table class="evidence"><caption>What it checks today, two stores, three markets</caption>
+          <tr><td>Variant, budget and stock cases (PL, DE, TR)</td><td>both stores</td></tr>
+          <tr><td>Same price in API, storefront and checkout</td><td>both stores</td></tr>
+          <tr><td>Store-side spending limit and human approval</td><td>tested</td></tr>
+          <tr><td>Instructions hidden in product content</td><td>simulated</td></tr>
+        </table>
+        <p class="note">Mock payments only, in a sandbox whose network is internal. AgentReady Cloud reads public pages of a shop only with written permission and an exact host allowlist.</p>
+      </div>
+    </article>
+
+    <article class="project a-ai">
+      <div>
+        <span class="tag">Everything together</span>
+        <h3>AgentReady Platform</h3>
+        <p>The gateway gives the parts one sign-in, organizations, stores and roles (owner, operator, support agent), and adds profit, prices, stock, campaigns, accounting and an adviser that calculates before the model explains. The WordPress plugin is the only part a customer installs.</p>
+        <p>Next.js 16 and React 19, FastAPI, PostgreSQL 16, Docker Compose, Caddy, encrypted backups, Stripe, a WordPress plugin.</p>
+        <div class="links"><a href="https://github.com/batuhanyigitt/agentready-platform">Repository</a><a href="demo.html">Interactive demo</a></div>
+      </div>
+      <div>
+        <table class="evidence"><caption>Size, from the repository</caption>
+          <tr><td>Commits, 2 to 26 December 2026</td><td>138</td></tr>
+          <tr><td>Lines of Python / TypeScript / PHP</td><td>≈ 38k / 13.5k / 2.7k</td></tr>
+          <tr><td>Test files / test functions (Python)</td><td>101 / 799</td></tr>
+          <tr><td>Console pages</td><td>46</td></tr>
+        </table>
+        <p class="note">Line counts include tests. 55 of the 138 commits were made by Claude, working as my coding agent.</p>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <p class="kicker">How I work</p>
+  <h2>Measure first, then claim</h2>
+  <div class="ways">
+    <div class="way"><h3>A baseline before the model</h3><p>The same pipeline runs with a real model and with rules alone, against labels written first. Live runs cost money, so they are manual and labelled "live".</p></div>
+    <div class="way"><h3>Limits written down</h3><p>Each README ends with "Not built yet". The demo says it is synthetic. Results from fakes are never shown as results from a real store.</p></div>
+    <div class="way"><h3>Security as tests</h3><p>Signed webhooks, row-level security, read-only allowlisted audits, a host policy, and a test that checks what goes into the plugin a customer installs.</p></div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <p class="kicker">Status</p>
+  <h2>Where it stands today</h2>
+  <div class="status">
+    <div><h3>Done</h3><ul><li>All parts run together with <code>make demo</code>, and CI rebuilds it from an empty database on every push.</li><li>A real WordPress and WooCommerce shop on the same computer, connected through the plugin.</li><li>Sign-up, invitations, a 14-day trial, three plans and card payment, tested against stand-in services.</li></ul></div>
+    <div><h3>Not yet</h3><ul><li>No paying customer shop yet; the first pilots are free.</li><li>The AI providers are tested with a fake provider and one live run, not yet with every provider.</li><li>Order review runs for one store per deployment.</li></ul></div>
+  </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <h2>Looking for an AI engineer who ships to real users?</h2>
+  <p class="section-lead" style="margin:0 auto">I am open to Applied AI Engineer and Forward Deployed Engineer roles, in Poland or remote.</p>
+  <div class="actions">
+    <a class="button dark" href="https://github.com/batuhanyigitt">GitHub</a>
+    <a class="button light" id="linkedin" href="#" hidden>LinkedIn</a>
+    <a class="button light" href="demo.html">The demo</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">Static site: no tracking, no cookies, no server. The demo and all its numbers are invented.</div></footer>
+<script>
+  // Fill in your LinkedIn address here; the button stays hidden while it is empty.
+  const LINKEDIN = "";
+  if (LINKEDIN) { const a = document.getElementById("linkedin"); a.href = LINKEDIN; a.hidden = false; }
+</script>
+</body>
+</html>

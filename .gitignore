@@ -1,9 +1,0 @@
-.env
-.venv/
-data/
-__pycache__/
-.DS_Store
-*.egg-info/
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
