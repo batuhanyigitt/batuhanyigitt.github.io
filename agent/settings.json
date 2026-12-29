@@ -1,0 +1,28 @@
+{
+  "conversation_config.agent.first_message": "Merhaba, Örnek Kuaför'e hoş geldiniz. Ben salonun yapay zekâ asistanıyım, yani bir insan değilim. Randevu alabilir, randevunuza bakabilir ya da iptal edebilirim. Nasıl yardımcı olayım?",
+  "conversation_config.agent.prompt.llm": "gpt-6-luna",
+  "conversation_config.tts.model_id": "eleven_v4_turbo",
+  "conversation_config.tts.voice_id": "3TVN4XRI2DCgooGeRXCC",
+  "conversation_config.agent.language": "tr",
+  "conversation_config.agent.prompt.timezone": "Europe/Warsaw",
+  "conversation_config.conversation.client_events": [
+    "conversation_initiation_metadata",
+    "ping",
+    "audio",
+    "interruption",
+    "user_transcript",
+    "agent_response",
+    "agent_response_correction",
+    "client_tool_call",
+    "agent_tool_response",
+    "client_error"
+  ],
+  "conversation_config.conversation.max_duration_seconds": 240,
+  "platform_settings.privacy.record_voice": false,
+  "platform_settings.privacy.retention_days": 30,
+  "platform_settings.call_limits": {
+    "agent_concurrency_limit": 2,
+    "daily_limit": 40,
+    "bursting_enabled": false
+  }
+}
