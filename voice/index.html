@@ -1,148 +1,148 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sesli randevu asistanı · Örnek Kuaför</title>
-<meta name="description" content="A voice assistant that books hairdresser appointments in Turkish. Try it without AI, or talk to the real ElevenLabs agent.">
+<title>Ari · the voice assistant inside AgentReady</title>
+<meta name="description" content="Ari is a voice assistant for a shop owner. It reads the shop, explains held orders, decides with your yes, answers customers, writes texts and tests the storefront. Built on ElevenLabs with twelve tools that run in your browser.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/figtree@5/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/bricolage-grotesque@5/index.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23241c33'/%3E%3Cpath d='M10 22 22 10M13 10h9v9' stroke='%23d3c7fa' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%2314101f'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23b9a8ff'/%3E%3C/svg%3E">
 <style>
-:root { --night: #241c33; --bg: #f7f5fb; --surface: #fff; --sunken: #f1eef7; --ink: #241c33; --muted: #675f78; --line: #e1dbec;
-  --lilac: #d3c7fa; --lilac-soft: #f2eefe; --lilac-ink: #46318f; --pink: #f9c6dc; --pink-soft: #feeef5; --pink-ink: #7d264f;
-  --good: #1f4f86; --good-soft: #e3effc; --red: #9a2435; --red-soft: #fde4e6;
+:root { --bg: #0d0a16; --panel: #16121f; --panel-2: #1d1829; --line: #2c2540; --ink: #f1eef8; --muted: #a59cba; --dim: #8a81a0;
+  --lilac: #b9a8ff; --lilac-2: #8f78ff; --lilac-soft: #241d3d; --mint: #7fe0c0; --amber: #ffcf7a; --red: #ff8b94; --ok-soft: #12302a; --warn-soft: #33290f; --bad-soft: #3a1820;
   --title: "Bricolage Grotesque Variable", system-ui, sans-serif; --text: "Figtree Variable", system-ui, -apple-system, "Segoe UI", sans-serif; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 [hidden] { display: none !important; }
-body { font: 16px/1.5 var(--text); color: var(--ink); background: var(--bg); }
-a { color: var(--lilac-ink); }
-h1, h2, h3 { font-family: var(--title); letter-spacing: -0.02em; }
-h1 { font-size: 34px; line-height: 1.05; }
-h2 { font-size: 20px; margin-bottom: 10px; }
-button, input, select { font: inherit; color: inherit; }
-:focus-visible { outline: 3px solid var(--lilac-ink); outline-offset: 2px; }
-.top { background: var(--night); color: #f3f0f9; }
-.top .wrap { display: flex; align-items: center; gap: 18px; height: 56px; }
-.top a { color: #f3f0f9; text-decoration: none; font-weight: 650; }
-.top small { color: #ada3c0; margin-left: auto; font-size: 13.5px; }
-.wrap { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
-.intro { padding-top: 28px; padding-bottom: 18px; }
-.intro p { color: var(--muted); max-width: 72ch; margin-top: 8px; }
-main.wrap { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); grid-template-areas: "try cal" "sample cal"; align-items: start; gap: 18px; padding-bottom: 50px; }
-.try { grid-area: try; } .sample-card { grid-area: sample; } .cal { grid-area: cal; }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; min-width: 0; }
-.tabs { display: flex; gap: 6px; background: var(--sunken); padding: 4px; border-radius: 999px; margin-bottom: 16px; }
-.tabs button { flex: 1; border: 0; background: transparent; border-radius: 999px; padding: 8px 12px; cursor: pointer; font-weight: 650; color: var(--muted); }
-.tabs button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgb(36 28 51 / 0.12); }
-label { display: block; font-weight: 650; font-size: 14px; margin: 10px 0 4px; }
-select, input { width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; background: var(--surface); }
-.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-.row > * { flex: 1; min-width: 120px; }
-.button { display: inline-flex; justify-content: center; align-items: center; gap: 6px; border: 0; border-radius: 999px; padding: 10px 18px; background: var(--night); color: #fff; font-weight: 650; cursor: pointer; }
-.button.quiet { background: var(--sunken); color: var(--ink); }
-.button.live { background: var(--red); }
+html { background: var(--bg); }
+body { font: 15.5px/1.5 var(--text); color: var(--ink); background: radial-gradient(1200px 600px at 25% -10%, #2a1f52 0%, transparent 60%), var(--bg); min-height: 100vh; }
+a { color: var(--lilac); }
+h1, h2, h3 { font-family: var(--title); letter-spacing: -0.02em; line-height: 1.1; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--lilac); outline-offset: 3px; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+.top { border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; gap: 20px; align-items: center; height: 56px; font-size: 14.5px; }
+.top a { color: var(--muted); text-decoration: none; }
+.top a:hover { color: var(--ink); }
+.top .back { color: var(--ink); font-weight: 650; margin-right: auto; }
+main.wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 22px; padding-top: 26px; padding-bottom: 40px; align-items: start; }
+.stage { position: sticky; top: 16px; }
+.kicker { color: var(--lilac); font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+h1 { font-size: clamp(36px, 5vw, 58px); margin: 6px 0 10px; }
+h1 em { font-style: normal; background: linear-gradient(90deg, var(--lilac), var(--mint)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lead { color: var(--muted); font-size: 17px; max-width: 52ch; }
+.orb-box { display: grid; place-items: center; height: 250px; margin: 6px 0 4px; }
+.orb { --s: 1; width: 170px; height: 170px; border-radius: 50%; position: relative; transform: scale(var(--s)); transition: transform 90ms linear;
+  background: radial-gradient(circle at 35% 30%, #fff 0%, #d9ceff 12%, var(--lilac-2) 45%, #3b2a8a 80%, #1c1440 100%);
+  box-shadow: 0 0 60px 10px rgb(143 120 255 / 0.35), inset 0 -18px 40px rgb(10 6 30 / 0.55); }
+.orb::before, .orb::after { content: ""; position: absolute; inset: -18px; border-radius: 50%; border: 1px solid rgb(185 168 255 / 0.35); animation: ring 3.2s ease-out infinite; }
+.orb::after { animation-delay: 1.6s; }
+.orb.idle { filter: saturate(0.6) brightness(0.8); }
+.orb.idle::before, .orb.idle::after { animation-play-state: paused; opacity: 0.25; }
+.orb.listening { background: radial-gradient(circle at 35% 30%, #fff 0%, #d4fff0 12%, #4fc7a2 45%, #135646 80%, #0a2a22 100%); box-shadow: 0 0 60px 10px rgb(127 224 192 / 0.3), inset 0 -18px 40px rgb(10 6 30 / 0.5); }
+@keyframes ring { from { transform: scale(0.85); opacity: 0.8; } to { transform: scale(1.35); opacity: 0; } }
+.status { text-align: center; color: var(--muted); font-size: 14px; min-height: 21px; }
+.controls { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 14px 0; }
+.button { border-radius: 999px; padding: 12px 20px; font-weight: 650; cursor: pointer; background: var(--panel-2); color: var(--ink); border: 1px solid var(--line); }
+.button.primary { background: linear-gradient(135deg, var(--lilac), var(--lilac-2)); color: #140f26; border: 0; }
+.button.live { background: var(--red); color: #2a0b10; border: 0; }
 .button:disabled { opacity: 0.5; cursor: not-allowed; }
-.slots { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.slots button { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
-.slots button[aria-pressed="true"] { background: var(--lilac); border-color: var(--lilac-ink); font-weight: 650; }
-.notice { background: var(--pink-soft); color: var(--pink-ink); border-radius: 12px; padding: 10px 12px; font-size: 14px; margin-bottom: 12px; }
-.answer { border-radius: 12px; padding: 10px 12px; margin-top: 12px; font-size: 15px; }
-.answer.ok { background: var(--good-soft); color: var(--good); }
-.answer.no { background: var(--red-soft); color: var(--red); }
-#log { list-style: none; display: grid; gap: 8px; margin-top: 12px; max-height: 360px; overflow-y: auto; }
-#log li, .sample li { border-radius: 12px; padding: 8px 12px; font-size: 15px; }
-#log .user, .sample .user { background: var(--lilac-soft); justify-self: end; max-width: 85%; }
-#log .agent, .sample .agent { background: var(--sunken); max-width: 85%; }
-#log .tool, .sample .tool { font: 12.5px ui-monospace, Menlo, monospace; color: var(--muted); padding: 2px 12px; white-space: pre-wrap; word-break: break-word; }
-.sample { list-style: none; display: grid; gap: 8px; margin-top: 10px; }
-#status { margin-top: 10px; color: var(--muted); font-size: 14px; }
-.cal header { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
-.cal header .row { flex: 0 1 auto; }
-.cal header .row > * { min-width: 0; flex: none; }
-.cal input[type="date"] { width: auto; }
-.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.grid h3 { font-size: 16px; margin-bottom: 8px; }
-.visit { background: var(--lilac-soft); border-left: 4px solid var(--lilac); border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; font-size: 14.5px; }
-.visit.new { background: var(--pink-soft); border-left-color: var(--pink-ink); }
-.empty { color: var(--muted); font-size: 14px; }
-.closed { color: var(--muted); padding: 18px 0; }
-.services { list-style: none; margin-top: 14px; display: grid; gap: 4px; font-size: 14.5px; }
-.services li { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 4px; }
-.small { font-size: 13.5px; color: var(--muted); }
-details summary { cursor: pointer; font-weight: 650; }
-@media (max-width: 880px) { main.wrap { grid-template-columns: 1fr; grid-template-areas: "try" "cal" "sample"; } h1 { font-size: 28px; } .top small { display: none; } }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.chips button { background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer; color: var(--muted); font-size: 14px; }
+.chips button:hover { border-color: var(--lilac); color: var(--ink); }
+.say-hint { text-align: center; font-size: 13px; color: var(--dim); margin-top: 8px; }
+.notice { font-size: 13px; color: var(--dim); text-align: center; margin-top: 14px; max-width: 60ch; margin-inline: auto; }
+.chat { list-style: none; display: grid; gap: 8px; margin-top: 16px; max-height: 300px; overflow-y: auto; padding-right: 4px; }
+.chat li { padding: 8px 12px; border-radius: 14px; max-width: 88%; font-size: 15px; }
+.chat .user { justify-self: end; background: var(--lilac-soft); }
+.chat .agent { background: var(--panel-2); border: 1px solid var(--line); }
+.chat .tool { font: 12px ui-monospace, Menlo, monospace; color: var(--dim); padding: 0 12px; max-width: 100%; }
+#write { display: flex; gap: 8px; margin-top: 10px; }
+#write input { flex: 1; min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px; }
+.screen { display: grid; gap: 16px; }
+.panel { background: rgb(22 18 31 / 0.85); border: 1px solid var(--line); border-radius: 20px; padding: 18px; }
+.panel > h2 { font-size: 13.5px; font-family: var(--text); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.panel > h2 small { text-transform: none; letter-spacing: 0; font-weight: 500; color: var(--dim); font-size: 13px; }
+#view { min-height: 240px; border-radius: 12px; }
+#view.flash { animation: flash 900ms ease-out; }
+@keyframes flash { from { box-shadow: 0 0 0 3px var(--mint); } to { box-shadow: 0 0 0 0 transparent; } }
+.empty { color: var(--dim); }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+.tile { background: var(--panel-2); border-radius: 14px; padding: 12px; }
+.tile b { display: block; font-family: var(--title); font-size: 22px; }
+.tile span { color: var(--muted); font-size: 13px; }
+.rows { display: grid; gap: 8px; }
+.row { background: var(--panel-2); border-radius: 14px; padding: 10px 12px; display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: start; }
+.row strong { display: block; }
+.row small { color: var(--muted); }
+.pill { display: inline-block; border-radius: 999px; padding: 1px 9px; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+.p-high, .p-bad, .p-cancelled { background: var(--bad-soft); color: var(--red); }
+.p-medium, .p-warn, .p-on-hold { background: var(--warn-soft); color: var(--amber); }
+.p-ok, .p-processing, .p-completed { background: var(--ok-soft); color: var(--mint); }
+.p-plain, .p-pending { background: var(--panel); color: var(--muted); }
+.order-head { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.order-head h3 { font-size: 26px; }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 10px 0; font-size: 14.5px; }
+.kv dt { color: var(--muted); }
+.quote { border-left: 3px solid var(--amber); padding: 6px 10px; background: var(--panel-2); border-radius: 0 10px 10px 0; font-size: 14.5px; margin: 8px 0; }
+.notes { list-style: none; display: grid; gap: 6px; margin-top: 8px; font-size: 14px; }
+.notes li { background: var(--panel-2); border-radius: 10px; padding: 6px 10px; color: var(--muted); }
+.notes li b { color: var(--lilac); }
+.links { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 10px; font-size: 14px; font-weight: 650; }
+.product { display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: center; }
+.product svg { width: 64px; height: 64px; border-radius: 12px; }
+.draft { background: var(--panel-2); border-radius: 14px; padding: 12px; }
+.draft header { display: flex; justify-content: space-between; gap: 10px; align-items: center; margin-bottom: 6px; }
+.draft p { white-space: pre-wrap; color: #ddd6ec; font-size: 14.5px; }
+.draft button { background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; cursor: pointer; color: var(--muted); font-size: 13px; }
+#did { list-style: none; display: grid; gap: 6px; font: 12.5px/1.45 ui-monospace, Menlo, monospace; color: var(--muted); max-height: 180px; overflow-y: auto; word-break: break-word; }
+#did li span { color: var(--lilac); }
+#did li.no span { color: var(--red); }
+.how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding-bottom: 50px; }
+.how div { border-top: 2px solid var(--line); padding-top: 12px; color: var(--muted); font-size: 14.5px; }
+.how b { color: var(--ink); display: block; font-size: 16px; margin-bottom: 4px; }
+@media (max-width: 960px) { main.wrap { grid-template-columns: 1fr; } .stage { position: static; } .how { grid-template-columns: 1fr; } .top .hide-phone { display: none; } }
+@media (max-width: 480px) { .tiles { grid-template-columns: 1fr 1fr; } .orb-box { height: 210px; } .orb { width: 140px; height: 140px; } .wrap { padding: 0 16px; } }
+@media (prefers-reduced-motion: reduce) { .orb::before, .orb::after { animation: none; } .orb { transition: none; } }
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><a href="../index.html">← Portfolio</a><small>Turkish voice agent · ElevenLabs · rules in code</small></div></header>
-<div class="wrap intro">
-  <h1>Örnek Kuaför: sesli randevu asistanı</h1>
-  <p>An AI assistant that books, finds and cancels hairdresser appointments in Turkish. The model leads the conversation but cannot write to the calendar: it can only call four tools, and the booking rules decide. The salon is invented. Here the rules run in your browser; the same rules in Python are in <a href="https://github.com/batuhanyigitt/batuhanyigitt.github.io/tree/main/voice-booking-agent">voice-booking-agent</a>.</p>
-</div>
+<header class="top"><div class="wrap"><a class="back" href="../index.html">← Portfolio</a><a href="../shop/">Demo shop</a><a href="../shop/admin/">Shop admin</a><a class="hide-phone" href="../demo.html">AgentReady console</a></div></header>
 <main class="wrap">
-  <section class="card try" aria-labelledby="try">
-      <h2 id="try">Dene</h2>
-      <div class="tabs" role="tablist">
-        <button type="button" role="tab" id="tab-demo" aria-selected="true" aria-controls="demo">Kredisiz demo</button>
-        <button type="button" role="tab" id="tab-agent" aria-selected="false" aria-controls="agent">Gerçek asistan</button>
-      </div>
-
-      <div id="demo" role="tabpanel" aria-labelledby="tab-demo">
-        <p class="small">No AI here: you call the same four tools the assistant calls, and see the answers it would get.</p>
-        <div class="row"><div><label for="service">Hizmet</label><select id="service"></select></div>
-          <div><label for="staff">Çalışan</label><select id="staff"><option value="">Fark etmez</option></select></div></div>
-        <div class="row"><div><label for="when">Gün</label><input id="when" type="date"></div>
-          <div><label for="after">Saatten sonra</label><input id="after" placeholder="13:00" inputmode="numeric"></div></div>
-        <button class="button" type="button" id="look" style="margin-top:12px">Boş saatlere bak</button>
-        <div class="slots" id="slots"></div>
-        <form id="book-form" hidden>
-          <div class="row"><div><label for="name">Ad</label><input id="name" autocomplete="off" placeholder="Uydurma bir ad"></div>
-            <div><label for="phone">Telefon</label><input id="phone" autocomplete="off" inputmode="tel" placeholder="600 100 200"></div></div>
-          <button class="button" style="margin-top:12px">Randevuyu kaydet</button>
-        </form>
-        <div id="demo-answer"></div>
-        <details style="margin-top:16px"><summary>Randevuyu bul ya da iptal et</summary>
-          <div class="row"><div><label for="find-phone">Telefon</label><input id="find-phone" inputmode="tel" placeholder="600 100 200"></div></div>
-          <button class="button quiet" type="button" id="find" style="margin-top:10px">Randevularımı bul</button>
-          <div id="found"></div>
-        </details>
-      </div>
-
-      <div id="agent" role="tabpanel" aria-labelledby="tab-agent" hidden>
-        <p class="notice">Konuştuğun bir insan değil, yapay zekâ asistanı. Sesin ve yazdıkların ElevenLabs'e gider; ses kaydedilmez, yazılı döküm 30 gün tutulur. Uydurma bir ad ve numara kullan. Günde en fazla 40 konuşma, her biri en çok 4 dakika.</p>
-        <div class="row"><button id="voice" class="button" type="button">Konuşmaya başla</button><button id="text" class="button quiet" type="button">Yazarak dene</button></div>
-        <p id="status" role="status">Hazır</p>
-        <ol id="log" aria-live="polite" aria-label="Konuşma"></ol>
-        <form id="write" class="row" hidden style="margin-top:10px"><input id="message" autocomplete="off" aria-label="Mesajın" placeholder="Yarın saç kesimi için yer var mı?"><button class="button" style="flex:0 0 auto">Gönder</button></form>
-      </div>
+  <section class="stage" aria-labelledby="title">
+    <p class="kicker">Voice assistant · AgentReady</p>
+    <h1 id="title">Ari. <em>Talk to your shop.</em></h1>
+    <p class="lead">Ask what needs you today, why an order is on hold, or what a customer wrote. Ari decides orders with your yes, answers customers, writes texts and tests the storefront. Everything it does shows up in the demo shop's admin.</p>
+    <div class="orb-box"><div class="orb idle" id="orb" aria-hidden="true"></div></div>
+    <p class="status" id="status" role="status">Ready</p>
+    <div class="controls">
+      <button class="button primary" id="voice" type="button">Talk to Ari</button>
+      <button class="button" id="text" type="button">Type instead</button>
+      <button class="button" id="sample" type="button">Watch a sample · free</button>
+    </div>
+    <div class="chips" id="chips" aria-label="Things to try"></div>
+    <p class="say-hint" id="hint">Things to ask. In a call, say them; when typing, click one.</p>
+    <ol class="chat" id="log" aria-live="polite" aria-label="Conversation"></ol>
+    <form id="write" hidden><input id="message" autocomplete="off" aria-label="Your message" placeholder="What needs me today?"><button class="button primary">Send</button></form>
+    <p class="notice">Ari is an AI. Your voice and text go to ElevenLabs: the voice is not recorded, transcripts are kept for 30 days. Ari never hears customer names or addresses. Up to 4 minutes per conversation and 40 conversations a day for the whole site. The sample uses no AI and costs nothing.</p>
   </section>
 
-  <section class="card sample-card" aria-labelledby="sample-title">
-      <h2 id="sample-title">Örnek bir konuşma</h2>
-      <p class="small">Written to show how the tools are used; not a recording.</p>
-      <ol class="sample">
-        <li class="user">Merhaba, salı günü saç kesimi için yer var mı?</li>
-        <li class="tool">find_slots {"service":"saç kesimi","day":"2027-01-05"}</li>
-        <li class="agent">Salı için Ayla'da 10:00, 10:15 ve 10:30 boş. Size hangisi uyar?</li>
-        <li class="user">Öğleden sonra olsun.</li>
-        <li class="tool">find_slots {"service":"saç kesimi","day":"2027-01-05","after":"13:00"}</li>
-        <li class="agent">Öğleden sonra Ayla'da 13:00 ya da 13:15 boş.</li>
-        <li class="user">13:00 olsun. Adım Deniz, numaram 600 100 200.</li>
-        <li class="tool">book_appointment {"service":"saç kesimi","staff":"Ayla","start":"2027-01-05T13:00",…}</li>
-        <li class="agent">Kaydettim: Salı 05.01.2027, 13:00, Ayla ile saç kesimi. Görüşmek üzere, Deniz.</li>
-      </ol>
-  </section>
-
-  <section class="card cal" aria-labelledby="cal-title">
-    <header><h2 id="cal-title" style="margin:0">Takvim</h2>
-      <div class="row"><button id="prev" class="button quiet" type="button" aria-label="Önceki gün">←</button><input id="day" type="date" aria-label="Gün"><button id="next" class="button quiet" type="button" aria-label="Sonraki gün">→</button></div></header>
-    <div id="grid" class="grid"></div>
-    <ul class="services" id="services"></ul>
-    <p class="small" style="margin-top:12px">Rules: two appointments of one person never overlap; the same request twice gives one appointment; closed days, past times and off-step times are refused; an appointment is found or cancelled only with its phone number. Bookings stay in this browser. <button class="button quiet" type="button" id="reset" style="padding:4px 12px;font-size:13px">Takvimi temizle</button></p>
+  <section class="screen" aria-label="What Ari shows">
+    <div class="panel"><h2>On screen <small id="view-title"></small></h2><div id="view"><p class="empty">What Ari looks at appears here: orders, messages, products, the storefront check.</p></div></div>
+    <div class="panel"><h2>Drafts <small>written by Ari</small></h2><div id="drafts" class="rows"></div></div>
+    <div class="panel"><h2>What Ari did <small>tool calls, as they ran</small></h2><ol id="did"><li class="empty">Nothing yet.</li></ol></div>
   </section>
 </main>
-<script src="engine.js"></script>
+<section class="wrap how" aria-label="How it works">
+  <div><b>Ears and voice</b>ElevenLabs Conversational AI: speech recognition, an LLM and a calm British voice, in one session from your browser.</div>
+  <div><b>Twelve tools, no more</b>Ari can only call the tools the shop gives it. They run here, on the demo shop's data, and return facts; customer names and streets never reach the model.</div>
+  <div><b>Your yes, in code</b>Deciding an order, changing a status or sending an answer is refused unless the call says the owner confirmed it. The rules that flag orders run before any model. <a href="https://github.com/batuhanyigitt/batuhanyigitt.github.io/tree/main/voice">The code</a>.</div>
+</section>
+<script src="../shared/catalog.js"></script>
+<script src="../shared/oakline.js"></script>
+<script src="../shared/storefront.js"></script>
+<script src="tools.js"></script>
 <script src="vendor/elevenlabs-client-1.45.0.js"></script>
 <script src="app.js"></script>
 </body>

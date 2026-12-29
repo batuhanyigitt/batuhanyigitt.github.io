@@ -163,7 +163,7 @@ footer { padding: 30px 0 46px; color: var(--muted); font-size: 14px; text-align:
   <div class="actions">
     <a class="button dark" href="demo.html">Try the interactive demo →</a>
     <a class="button light" href="shop/">Open the demo shop</a>
-    <a class="button light" href="voice/">Talk to the voice agent</a>
+    <a class="button light" href="voice/">Talk to Ari, the voice agent</a>
     <a class="button light" href="https://github.com/batuhanyigitt/batuhanyigitt.github.io">Read the code</a>
   </div>
   <div class="facts">
@@ -301,7 +301,7 @@ footer { padding: 30px 0 46px; color: var(--muted); font-size: 14px; text-align:
     <div class="ai-row" role="row"><span role="cell"><b>Answers from shop rules</b><small>KnowledgeCore</small></span><span role="cell">Writes an answer from the passages that search found.</span><span role="cell">Search: bge-m3 on local Ollama or OpenAI embeddings, in pgvector. Answers: local Ollama (qwen3), or the owner's provider in the console. Also a read-only MCP server.</span><span role="cell">It may cite only the passages it got; an answer with a missing or wrong citation is rejected. It says so when the rules do not answer. Each store sees only its own documents.</span></div>
     <div class="ai-row" role="row"><span role="cell"><b>Adviser and writer</b><small>Console</small></span><span role="cell">Explains figures the panel calculated; drafts product texts, product ideas and customer replies.</span><span role="cell">The owner's provider, at most 1,000 calls a month.</span><span role="cell">Every number in an answer must come from the calculated figures, or the answer is not shown.</span></div>
     <div class="ai-row" role="row"><span role="cell"><b>Shopping agent tests</b><small>AgentReady</small></span><span role="cell">Reads a shopping request and decides to buy or to stop.</span><span role="cell">Local models on Ollama (qwen3 1.7B and 4B). Nothing goes to the cloud.</span><span role="cell">Prices and actions come from code, never from the model's words. The verdict comes from WooCommerce's own data.</span></div>
-    <div class="ai-row" role="row"><span role="cell"><b>Voice booking</b><small>Voice agent</small></span><span role="cell">Talks with the caller in Turkish and calls four booking tools.</span><span role="cell">ElevenLabs Conversational AI: speech recognition, an LLM and a voice, in one session from the browser.</span><span role="cell">Code decides what is free. Only this site may start a call; at most 2 at a time and 40 a day.</span></div>
+    <div class="ai-row" role="row"><span role="cell"><b>Voice assistant</b><small>Ari</small></span><span role="cell">Talks with the shop owner, calls twelve shop tools, and writes posts, descriptions and replies.</span><span role="cell">ElevenLabs Conversational AI: speech recognition, an LLM (gpt-6-luna) and a voice, in one session from the browser.</span><span role="cell">Tools return facts without names or streets. Decisions, status changes and answers are refused in code without the owner's yes. Only this site may start a call; at most 2 at a time and 40 a day.</span></div>
   </div>
   <p class="note-line">On this website no model runs, except when you start the voice agent's live mode. The demo's AI answers are written in advance, and its test agent is scripted.</p>
 </div></section>
@@ -393,20 +393,20 @@ footer { padding: 30px 0 46px; color: var(--muted); font-size: 14px; text-align:
 
     <article class="project a-sell" id="voice">
       <div>
-        <span class="tag">A separate project: voice</span>
-        <h3>Voice booking agent</h3>
-        <p>A Turkish phone-style assistant for an invented hairdresser. It books, finds and cancels appointments. The model leads the conversation but cannot touch the calendar: it calls four tools, and code decides what is free, what overlaps and what is refused. It says it is an AI at the start of every call.</p>
-        <p>ElevenLabs Conversational AI with client tools, Python, FastAPI, SQLite. On this site the same rules run in the browser, in JavaScript.</p>
-        <div class="links"><a href="voice/">Try it: without credits, or with the real agent</a><a href="https://github.com/batuhanyigitt/batuhanyigitt.github.io/tree/main/voice-booking-agent">Code</a></div>
+        <span class="tag">Voice agent</span>
+        <h3>Ari: talk to your shop</h3>
+        <p>A voice assistant for the shop owner, inside AgentReady. Ask what needs you today, why an order is on hold or what a customer wrote; Ari decides orders with your yes, answers customers, writes product texts and posts, checks the storefront and sends a test agent shopping. Every action lands in the demo shop's admin as a status or a note.</p>
+        <p>ElevenLabs Conversational AI with twelve client tools that run in the browser on the shop's data. Customer names and streets never reach the model, and actions are refused in code without the owner's confirmation.</p>
+        <div class="links"><a href="voice/">Talk to Ari, or watch the free sample</a><a href="https://github.com/batuhanyigitt/batuhanyigitt.github.io/tree/main/voice">Code</a></div>
       </div>
       <div>
         <table class="evidence"><caption>What is tested</caption>
-          <tr><td>Booking rules and API (Python test functions)</td><td>18</td></tr>
-          <tr><td>Browser rules give the same answers as Python, step by step</td><td>29 / 29</td></tr>
-          <tr><td>Overlaps, closed days, past and off-step times</td><td>refused</td></tr>
-          <tr><td>The same booking sent twice</td><td>one appointment</td></tr>
+          <tr><td>Tool tests: facts, privacy, confirmations, writes</td><td>9 / 9</td></tr>
+          <tr><td>Decide, change status or answer without the owner's yes</td><td>refused</td></tr>
+          <tr><td>Customer names or streets in any tool answer</td><td>none</td></tr>
+          <tr><td>Tools the model can call</td><td>12</td></tr>
         </table>
-        <p class="note">The live agent takes at most 2 conversations at a time and 40 a day, 4 minutes each, and only from this site. Voice is not recorded; transcripts are kept 30 days.</p>
+        <p class="note">The live agent takes at most 2 conversations at a time and 40 a day, 4 minutes each, and only from this site. Voice is not recorded; transcripts are kept 30 days. The free sample runs the same tools without a model.</p>
       </div>
     </article>
   </div>
@@ -442,7 +442,7 @@ footer { padding: 30px 0 46px; color: var(--muted); font-size: 14px; text-align:
 </div></section>
 </main>
 
-<footer><div class="wrap">Static site: no tracking, no cookies, no server of its own. The demos and their numbers are invented. Only the voice agent's live mode talks to an outside service (ElevenLabs), and only after you start it.</div></footer>
+<footer><div class="wrap">Static site: no tracking, no cookies, no server of its own. The demos and their numbers are invented. Only Ari's live mode talks to an outside service (ElevenLabs), and only after you start it.</div></footer>
 <script>
   // Fill in your LinkedIn address here; the button stays hidden while it is empty.
   const LINKEDIN = "";

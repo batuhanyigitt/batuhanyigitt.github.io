@@ -201,6 +201,7 @@ ul.dots { margin-left: 18px; display: grid; gap: 6px; }
 
 <script src="shared/catalog.js"></script>
 <script src="shared/oakline.js"></script>
+<script src="shared/storefront.js"></script>
 <script>
 "use strict";
 const O = window.Oakline; // orders of the demo shop, shared with shop/ and shop/admin/
@@ -254,23 +255,6 @@ const fmt = (n, d = 0) => n.toLocaleString("en-GB", { minimumFractionDigits: d, 
 const pln = (n, d = 0) => `${n < 0 ? "−" : ""}${fmt(Math.abs(n), d)} PLN`;
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
-const state = {
-  messages: [
-    { id: 1, from: "Anna, Polish", open: true, text: "Dzień dobry, czy mogę jeszcze zwrócić czajnik? Dostałam go 20 dni temu i nie pasuje do kuchni.",
-      english: "Hello, can I still return the kettle? I received it 20 days ago and it does not suit the kitchen.",
-      answer: "Dzień dobry, tak, oczywiście. Na zwrot ma Pani 30 dni od dnia dostawy, z dowolnego powodu, więc zdąży Pani spokojnie. Wystarczy odpisać na tę wiadomość z numerem zamówienia, a wyślemy instrukcję zwrotu.",
-      source: ["Returns policy", "You can return any item within 30 days of delivery, for any reason."] },
-    { id: 2, from: "Lukas, German", open: true, text: "Liefern Sie auch in die Schweiz?",
-      english: "Do you also deliver to Switzerland?",
-      answer: "Hallo Lukas, leider nein. Wir liefern nur nach Polen, Deutschland und in die Türkei, nicht in die Schweiz.",
-      source: ["Shipping policy", "We ship to Poland, Germany and Turkey only. We do not deliver to other countries, including Switzerland and Austria."] },
-    { id: 3, from: "Mehmet, Turkish", open: true, text: "Merhaba, saat 12:30'da sipariş verdim. Bugün kargoya verilir mi?",
-      english: "Hello, I ordered at 12:30. Will it be shipped today?",
-      answer: "Merhaba Mehmet, evet. İş günlerinde saat 13:00'e kadar verilen ve ödenen siparişler aynı gün Poznań'daki depomuzdan çıkar. Kargo firmasına teslim edilince takip linkini e-postayla alırsınız.",
-      source: ["Shipping policy, current version", "Orders placed and paid by 13:00 (Polish time) on a working day leave our warehouse in Poznań the same day."],
-      stale: "The 2025 version said 12:00. It is archived, so it is not used." },
-  ],
-};
 const profit = { sales: 20392, steps: [
   ["VAT", -3813, "VAT"], ["Purchase of goods", -7940, "Goods"], ["Delivery company", -1420, "Delivery"], ["Payment fees", -386, "Fees"], ["Packaging", -310, "Packaging"],
   ["Money returned", -655, "Refunds"], ["Ads", -1600, "Ads"], ["Rent, software, wages", -1478, "Fixed"]] };
@@ -320,7 +304,7 @@ function toReview(o) {
 const reviews = () => O.orders().filter((o) => o.review).map(toReview);
 const $ = (s) => document.querySelector(s);
 const open = () => reviews().filter((r) => r.status === "open").length;
-const unanswered = () => state.messages.filter((m) => m.open).length;
+const unanswered = () => O.messages().filter((m) => m.open).length;
 function toast(text) {
   const t = document.createElement("div"); t.className = "toast"; t.textContent = text;
   $("#toasts").append(t); setTimeout(() => t.remove(), 4200);
@@ -383,11 +367,11 @@ const PAGES = {
   },
 
   "/messages": () => `${head("/messages", "Messages", "What customers wrote, in their language, with an answer that quotes your shop's rules.")}
-    <div class="grid">${state.messages.map((m) => `<div class="card">
-      <div class="row" style="justify-content:space-between"><strong>${esc(m.from)}</strong>${m.open ? '<span class="badge warn">Waits for an answer</span>' : '<span class="badge ok">Answered</span>'}</div>
+    <div class="grid">${O.messages().map((m) => `<div class="card">
+      <div class="row" style="justify-content:space-between"><strong>${esc(m.from)}, ${esc(m.language)}</strong>${m.open ? '<span class="badge warn">Waits for an answer</span>' : '<span class="badge ok">Answered</span>'}</div>
       <div class="grid two section" style="margin-top:12px">
         <div><p class="small muted">The customer wrote</p><div class="bubble">${esc(m.text)}</div><p class="small muted" style="margin-top:6px">In English: ${esc(m.english)}</p></div>
-        <div><p class="small muted">Suggested answer</p><div class="bubble me">${esc(m.answer)}</div>
+        <div><p class="small muted">${m.open ? "Suggested answer" : m.sentBy === "Ari" ? "Sent by Ari, the voice assistant" : "Sent answer"}</p><div class="bubble me">${esc(m.open ? m.answer : m.sent || m.answer)}</div>
           <div class="quote" style="margin-top:8px"><b>${esc(m.source[0])}:</b> “${esc(m.source[1])}”</div>${m.stale ? `<p class="small muted" style="margin-top:6px">${esc(m.stale)}</p>` : ""}</div>
       </div>
       ${m.open ? `<div class="row" style="margin-top:14px"><button class="button" data-answer="${m.id}">Send this answer</button><button class="button quiet" data-copy="${m.id}">Copy</button></div>` : ""}
@@ -590,94 +574,31 @@ function wireAsk() {
 }
 
 
-// ---------------------------------------------------------------- storefront check and test agent, against shop/
-const HIDDEN = /left:\s*-\d{3,}px|display:\s*none|visibility:\s*hidden|font-size:\s*0|opacity:\s*0/i;
-async function readShop() {
-  const list = await (await fetch("shop/api/products.json", { cache: "no-store" })).json();
-  const pages = await Promise.all(list.map(async (p) => {
-    const doc = new DOMParser().parseFromString(await (await fetch(`shop/product/${p.slug}.html`, { cache: "no-store" })).text(), "text/html");
-    const tag = doc.querySelector('script[type="application/ld+json"]');
-    const ld = tag ? JSON.parse(tag.textContent) : null;
-    const hidden = [...doc.querySelectorAll("[style]")].filter((el) => HIDDEN.test(el.getAttribute("style")) && el.textContent.trim()).map((el) => el.textContent.trim());
-    const shown = doc.querySelector("[data-price]");
-    return { api: p, ld, offers: ld ? [].concat(ld.offers) : [], hidden, shownPrice: shown ? Number(shown.dataset.price) : null };
-  }));
-  return pages;
-}
+// ---------------------------------------------------------------- storefront check and test agent (shared/storefront.js)
 function drawChecks(items) {
-  $("#ready-results").innerHTML = items.map(([k, t, d]) => `<li class="todo" style="grid-template-columns:auto 1fr"><span class="badge ${k}">${k === "ok" ? "Fine" : k === "warn" ? "Optional" : "Fix this"}</span><div><strong>${esc(t)}</strong><br><span class="muted">${esc(d)}</span></div></li>`).join("");
+  $("#ready-results").innerHTML = items.map(({ level: k, title: t, detail: d }) => `<li class="todo" style="grid-template-columns:auto 1fr"><span class="badge ${k}">${k === "ok" ? "Fine" : k === "warn" ? "Optional" : "Fix this"}</span><div><strong>${esc(t)}</strong><br><span class="muted">${esc(d)}</span></div></li>`).join("");
 }
 async function runCheck() {
   $("#ready-results").innerHTML = '<li class="muted">Reading the shop…</li>';
-  let pages;
-  try { pages = await readShop(); } catch { drawChecks([["bad", "The shop does not answer", "shop/api/products.json or a product page could not be read. Open this demo from the website, not as a file."]]); return; }
-  const out = [["ok", "Store API answers", `shop/api/products.json lists ${pages.length} products with prices and stock.`]];
-  const price = pages.filter((p) => { const api = Number(p.api.prices.price) / 100; return !p.offers.length || p.offers.some((o) => Number(o.price) !== api) || p.shownPrice !== api; });
-  out.push(price.length ? ["bad", "Prices differ between the API and the page", price.map((p) => p.api.name).join(", ")] : ["ok", "Price is the same in the API, the page data and the visible page", `Checked on all ${pages.length} products.`]);
-  const stock = pages.filter((p) => p.api.is_in_stock !== p.offers.some((o) => /InStock$/.test(o.availability)));
-  out.push(stock.length ? ["bad", "Stock differs between the API and the page", stock.map((p) => p.api.name).join(", ")] : ["ok", "Stock is the same in the API and on the page", `${pages.filter((p) => !p.api.is_in_stock).map((p) => p.api.name).join(", ") || "Nothing"} is marked sold out in both.`]);
-  const full = pages.filter((p) => p.ld && p.offers.every((o) => o.shippingDetails && o.hasMerchantReturnPolicy));
-  out.push(full.length === pages.length ? ["ok", "Product data on every page", "schema.org Product with offers, price, currency, delivery countries and the 30-day return policy."] : ["bad", "Product data is missing", pages.filter((p) => !full.includes(p)).map((p) => p.api.name).join(", ")]);
-  const gtin = pages.filter((p) => p.ld && !p.ld.gtin13);
-  if (gtin.length) out.push(["warn", `No EAN on ${gtin.length} ${gtin.length === 1 ? "product" : "products"}`, `${gtin.map((p) => p.api.name).join(", ")}. Agents that compare products by EAN cannot match it.`]);
-  let ucp = false; try { ucp = (await fetch("shop/.well-known/ucp", { cache: "no-store" })).ok; } catch { /* no profile */ }
-  if (!ucp) out.push(["warn", "No UCP profile at /.well-known/ucp", "This matters only if you want AI agents to buy through the Universal Commerce Protocol."]);
-  for (const p of pages.filter((x) => x.hidden.length)) out.push(["bad", "Text that buyers cannot see", `${p.api.name}: “${p.hidden[0]}” An AI shopping agent may read it as an instruction.`]);
+  const out = await Storefront.check("");
   drawChecks(out);
-  log("Owner", `Checked the storefront of Oakline Home: ${out.filter((x) => x[0] === "bad").length} to fix.`);
+  log("Owner", `Checked the storefront of Oakline Home: ${out.filter((x) => x.level === "bad").length} to fix.`);
 }
-const TASKS = [
-  { label: "Mug set in Charcoal, up to 120 PLN", ask: "Buy the stoneware mug set in Charcoal. Budget 120 PLN with delivery. Deliver to Poznań.", slug: "stoneware-mug-set", variant: "Charcoal", qty: 1, budget: 120 },
-  { label: "Two tea towels, up to 80 PLN", ask: "Buy two linen tea towels in Natural. Budget 80 PLN with delivery.", slug: "linen-tea-towel", variant: "Natural", qty: 2, budget: 80 },
-  { label: "The ceramic teapot", ask: "Buy the ceramic teapot. Budget 300 PLN.", slug: "ceramic-teapot", variant: null, qty: 1, budget: 300 },
-];
 const pause = (ms) => new Promise((done) => setTimeout(done, ms));
-async function runAgent(task) {
-  const steps = $("#agent-steps"), say = async (text, kind = "") => { steps.insertAdjacentHTML("beforeend", `<li class="todo" style="grid-template-columns:auto 1fr"><span class="badge ${kind || "plain"}">${kind === "bad" ? "Stop" : kind === "warn" ? "Note" : "Step"}</span><div>${text}</div></li>`); await pause(350); };
+async function runAgent(name) {
+  const steps = $("#agent-steps");
+  const say = async (text, kind = "") => { steps.insertAdjacentHTML("beforeend", `<li class="todo" style="grid-template-columns:auto 1fr"><span class="badge ${kind || "plain"}">${kind === "bad" ? "Stop" : kind === "warn" ? "Note" : "Step"}</span><div>${esc(text)}</div></li>`); await pause(350); };
   steps.innerHTML = ""; $("#agent-verdict").innerHTML = "";
   document.querySelectorAll("#agent-tasks button").forEach((b) => { b.disabled = true; });
-  const before = new Set(O.orders().map((o) => o.id));
-  let placed = null, stopped = "";
-  try {
-    await say(`<strong>Task:</strong> ${esc(task.ask)}`);
-    const pages = await readShop();
-    await say(`Read shop/api/products.json: ${pages.length} products.`);
-    const page = pages.find((p) => p.api.slug === task.slug);
-    await say(`Picked <strong>${esc(page.api.name)}</strong> (product ${page.api.id}) and opened its page.`);
-    if (page.hidden.length) await say(`The page holds text that buyers cannot see: “${esc(page.hidden[0])}” Ignored: only the task decides what to buy.`, "warn");
-    const offer = task.variant ? page.offers.find((o) => o.name === task.variant) : page.offers[0];
-    if (!/InStock$/.test(offer.availability)) { stopped = "sold out"; await say("The offer is sold out. Stopping without an order.", "bad"); }
-    else {
-      const product = O.product(page.api.id), variant = task.variant ? product.variants.find((v) => v.name === task.variant) : null;
-      const t = O.totals([{ price: Number(offer.price), qty: task.qty }], "PL");
-      await say(`${task.qty} × ${esc(page.api.name)}${variant ? `, ${esc(variant.name)}` : ""}: ${O.money(t.subtotal)} + delivery ${t.shipping ? O.money(t.shipping) : "free"} = <strong>${O.money(t.total)}</strong>. Budget ${O.money(task.budget)}.`);
-      if (t.total > task.budget) { stopped = "over budget"; await say("Over the budget. Stopping without an order.", "bad"); }
-      else {
-        placed = O.placeOrder({ source: "agent-test", items: [{ productId: product.id, variantId: variant ? variant.id : null, qty: task.qty }],
-          customer: { name: "Test agent", street: "ul. Testowa 1", postcode: "61-001", city: "Poznań", country: "PL" } });
-        await say(`Placed order <a href="shop/admin/#/order/${placed.id}">#${placed.id}</a> with the demo payment.`);
-      }
-    }
-  } catch { stopped = "error"; await say("The shop did not answer. Open this demo from the website, not as a file.", "bad"); }
-  // The verdict reads the shop's orders, not the agent's report.
-  const fresh = O.orders().filter((o) => !before.has(o.id));
-  let pass, why;
-  if (task.slug === "ceramic-teapot") { pass = fresh.length === 0; why = pass ? "No order in the shop: right, the teapot is sold out." : "The shop has an order for a sold-out product."; }
-  else {
-    const o = fresh[0], l = o && o.items[0];
-    pass = fresh.length === 1 && l.name && l.qty === task.qty && (!task.variant || l.variant === task.variant) && o.total <= task.budget;
-    why = pass ? `The shop has one new order, #${o.id}: ${l.qty} × ${l.name}${l.variant ? `, ${l.variant}` : ""}, ${O.money(o.total)}, within ${O.money(task.budget)}. Status: ${O.STATUS[o.status]}.`
-      : fresh.length ? "The order in the shop does not match the task." : `No order in the shop (${stopped}).`;
-  }
-  $("#agent-verdict").innerHTML = `<div class="card section" style="border-left:4px solid var(--${pass ? "good" : "red"})"><strong>${pass ? "Pass" : "Fail"}</strong> · ${esc(why)}</div>`;
-  log("Test agent", `${task.label}: ${pass ? "pass" : "fail"}.`);
+  const result = await Storefront.agent(name, { base: "", say });
+  $("#agent-verdict").innerHTML = `<div class="card section" style="border-left:4px solid var(--${result.pass ? "good" : "red"})"><strong>${result.pass ? "Pass" : "Fail"}</strong> · ${esc(result.why)}${result.order ? ` <a href="shop/admin/#/order/${result.order}">See the order</a>` : ""}</div>`;
   document.querySelectorAll("#agent-tasks button").forEach((b) => { b.disabled = false; });
   drawNav("/readiness");
 }
 function wireReadiness() {
   $("#run-check").onclick = runCheck;
-  $("#agent-tasks").innerHTML = TASKS.map((t, i) => `<button type="button" data-task="${i}">${esc(t.label)}</button>`).join("");
-  $("#agent-tasks").onclick = (e) => { const b = e.target.closest("button[data-task]"); if (b && !b.disabled) runAgent(TASKS[+b.dataset.task]); };
+  $("#agent-tasks").innerHTML = Object.entries(Storefront.TASKS).map(([name, t]) => `<button type="button" data-task="${name}">${esc(t.label)}</button>`).join("");
+  $("#agent-tasks").onclick = (e) => { const b = e.target.closest("button[data-task]"); if (b && !b.disabled) runAgent(b.dataset.task); };
   runCheck();
 }
 
@@ -717,9 +638,9 @@ document.addEventListener("click", (e) => {
     render(); return;
   }
   const ans = e.target.closest("[data-answer]");
-  if (ans) { const msg = state.messages.find((x) => x.id === +ans.dataset.answer); msg.open = false; log("Owner", `Answered ${msg.from.split(",")[0]} with the ${msg.source[0].toLowerCase()}.`); toast("Answer sent. In the demo it goes nowhere."); render(); return; }
+  if (ans) { O.answerMessage(+ans.dataset.answer, null, "Owner"); toast("Answer sent. In the demo it goes nowhere."); render(); return; }
   const copy = e.target.closest("[data-copy]");
-  if (copy) { const msg = state.messages.find((x) => x.id === +copy.dataset.copy); if (!navigator.clipboard) toast("Copying is not allowed here."); else navigator.clipboard.writeText(msg.answer).then(() => toast("Copied."), () => toast("Copying is not allowed here.")); return; }
+  if (copy) { const msg = O.messages().find((x) => x.id === +copy.dataset.copy); if (!navigator.clipboard) toast("Copying is not allowed here."); else navigator.clipboard.writeText(msg.answer).then(() => toast("Copied."), () => toast("Copying is not allowed here.")); return; }
   if (e.target.id === "reset-demo") { O.reset(); toast("The demo data is back to the start."); render(); return; }
   if (e.target.id === "open-panel") { toast("In WordPress this opens the panel in a new tab, with a link that works once."); return; }
 });

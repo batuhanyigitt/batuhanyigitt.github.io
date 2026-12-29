@@ -11,8 +11,7 @@ repository. Site: https://batuhanyigitt.github.io
 | [shop/admin/](shop/admin) | A demo copy of the shop owner's admin screens: orders, statuses, AgentReady's notes, products, the plugin page. Not WordPress | [Admin](https://batuhanyigitt.github.io/shop/admin/) |
 | [shared/](shared) | The shop's orders, kept in the browser and shared by the shop, its admin and the console; the order rules | |
 | [agentready-platform/](agentready-platform) | AgentReady Platform: console, gateway, CommerceFlow (orders), KnowledgeCore (shop rules), AgentReady (storefront and agent tests) | `make demo` |
-| [voice-booking-agent/](voice-booking-agent) | A Turkish voice assistant that books hairdresser appointments: ElevenLabs agent, FastAPI, SQLite | `./start.command` |
-| [voice/](voice) | The voice agent on this site: the same booking rules in JavaScript, a credit-free demo, and the live agent | [Voice agent](https://batuhanyigitt.github.io/voice/) |
+| [voice/](voice) | Ari, the shop owner's voice assistant: an ElevenLabs agent with twelve tools that run in the browser on the demo shop's data, and a free scripted sample | [Ari](https://batuhanyigitt.github.io/voice/) |
 
 ## How the parts connect
 
@@ -22,17 +21,16 @@ repository. Site: https://batuhanyigitt.github.io
   data stays in the browser's localStorage; "Reset demo data" in the admin starts over.
 - The console's storefront page reads `shop/api/products.json` and every product page, as AgentReady does, and sends a
   scripted test agent to buy. The verdict is read from the shop's orders. `python3 shop/build.py` rebuilds these files.
-- `voice/engine.js` is the browser copy of `voice-booking-agent/src/bookingagent/engine.py`. `voice/parity.test.mjs`
-  sends 29 steps to both and checks that every answer is the same.
-- On the site, the live voice agent calls its four tools in the browser instead of the FastAPI server. ElevenLabs
-  accepts conversations for it only from this site and from localhost, at most 2 at a time and 40 a day.
+- Ari's tools (`voice/tools.js`) read and change the same shop data, so a decision made by voice shows up in the admin
+  and the console. Tool answers carry no customer names or streets, and a decision, a status change or an answer is
+  refused unless the call says the owner confirmed it. The agent's prompt and settings are in `voice/agent/`.
+- ElevenLabs accepts conversations for Ari only from this site and from localhost, at most 2 at a time and 40 a day.
 
 ## Checks
 
 ```sh
-PYTHON=python3.12 node --test voice/parity.test.mjs          # browser rules = Python rules
-cd voice-booking-agent && pip install -e '.[dev]' && pytest   # booking rules and API
-cd agentready-platform && make setup && make test            # platform, offline suites
+node --test voice/tools.test.mjs                       # Ari's tools: facts, privacy, confirmations
+cd agentready-platform && make setup && make test      # platform, offline suites
 ```
 
 ## Licences
@@ -41,6 +39,7 @@ cd agentready-platform && make setup && make test            # platform, offline
   without its history and without internal sales and contract notes. It is public to be read, not reused: see
   [its LICENSE](agentready-platform/LICENSE). Its WordPress plugin is GPL-2.0-or-later.
 - `voice/vendor/` holds the ElevenLabs browser client 1.45.0 (MIT, licence file beside it).
+- An earlier Turkish booking assistant is kept on the `voice-booking-agent` branch.
 - The fonts Figtree and Bricolage Grotesque (SIL Open Font License) load from jsDelivr; without them the pages fall back to
   system fonts.
 

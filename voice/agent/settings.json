@@ -1,0 +1,21 @@
+{
+  "agent_id": "agent_6801mb1eksztfqhbnqnac6j76rqv",
+  "name": "Ari · AgentReady voice assistant (demo shop)",
+  "language": "en",
+  "llm": "gpt-6-luna",
+  "temperature": 0.3,
+  "timezone": "Europe/Warsaw",
+  "tts": { "model_id": "eleven_v4_turbo", "voice": "Victor - Calm British & Professional", "voice_id": "gS4BKSmHgyvyOVE5NOZe" },
+  "first_message": "Hi, I'm Ari, the AI assistant inside AgentReady for Oakline Home. I can tell you what needs you today, look into orders, answer customers, write texts or check the storefront. Where shall we start?",
+  "client_tools": ["shop_overview", "list_orders", "get_order", "decide_order", "set_order_status", "add_order_note", "product_info",
+    "customer_messages", "answer_message", "save_draft", "check_storefront", "run_agent_test"],
+  "built_in_tools": ["end_call"],
+  "conversation": { "max_duration_seconds": 240, "warning_seconds_before_end": 20, "text_only_override_allowed": true, "file_input": false },
+  "platform_settings": {
+    "auth": { "enable_auth": false, "allowlist": ["batuhanyigitt.github.io", "localhost"], "require_origin_header": true },
+    "call_limits": { "agent_concurrency_limit": 2, "daily_limit": 40, "bursting_enabled": false },
+    "queueing": false,
+    "privacy": { "record_voice": false, "retention_days": 30 },
+    "trust_context": "low"
+  }
+}

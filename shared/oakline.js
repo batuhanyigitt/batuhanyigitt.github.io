@@ -3,7 +3,7 @@
    tabs. The order checks below are a small copy of CommerceFlow's deterministic rules; nothing here calls a model. */
 (function (root) {
   "use strict";
-  const KEY = "oakline-demo-v1";
+  const KEY = "oakline-demo-v2";
   const CART = "oakline-cart-v1";
   const C = root.OAKLINE_CATALOG;
   const USUAL_BASKET = 140.5;
@@ -103,14 +103,29 @@
       make(7441, "2026-12-29T08:15", "marta", [line(101, null, 1)]),
       make(7442, "2026-12-29T09:12", "jan", [line(102, null, 2), line(101, null, 1)]),
     ];
-    return { version: 1, next: 7443, orders, activity: [
+    const messages = [
+      { id: 1, from: "Anna", language: "Polish", open: true, text: "Dzień dobry, czy mogę jeszcze zwrócić czajnik? Dostałam go 20 dni temu i nie pasuje do kuchni.",
+        english: "Hello, can I still return the kettle? I received it 20 days ago and it does not suit the kitchen.",
+        answer: "Dzień dobry, tak, oczywiście. Na zwrot ma Pani 30 dni od dnia dostawy, z dowolnego powodu, więc zdąży Pani spokojnie. Wystarczy odpisać na tę wiadomość z numerem zamówienia, a wyślemy instrukcję zwrotu.",
+        source: ["Returns policy", "You can return any item within 30 days of delivery, for any reason."] },
+      { id: 2, from: "Lukas", language: "German", open: true, text: "Liefern Sie auch in die Schweiz?",
+        english: "Do you also deliver to Switzerland?",
+        answer: "Hallo Lukas, leider nein. Wir liefern nur nach Polen, Deutschland und in die Türkei, nicht in die Schweiz.",
+        source: ["Shipping policy", "We ship to Poland, Germany and Turkey only. We do not deliver to other countries, including Switzerland and Austria."] },
+      { id: 3, from: "Mehmet", language: "Turkish", open: true, text: "Merhaba, saat 12:30'da sipariş verdim. Bugün kargoya verilir mi?",
+        english: "Hello, I ordered at 12:30. Will it be shipped today?",
+        answer: "Merhaba Mehmet, evet. İş günlerinde saat 13:00'e kadar verilen ve ödenen siparişler aynı gün Poznań'daki depomuzdan çıkar. Kargo firmasına teslim edilince takip linkini e-postayla alırsınız.",
+        source: ["Shipping policy, current version", "Orders placed and paid by 13:00 (Polish time) on a working day leave our warehouse in Poznań the same day."],
+        stale: "The 2025 version said 12:00. It is archived, so it is not used." },
+    ];
+    return { version: 2, next: 7443, orders, messages, drafts: [], activity: [
       { at: "2026-12-29T09:12", who: "The panel", what: "Put order #7442 on hold in WooCommerce: the address does not exist." },
       { at: "2026-12-29T08:40", who: "Owner", what: "Changed the goal for January: 3,500 PLN left after all costs." },
       { at: "2026-12-28T17:05", who: "Support agent", what: "Answered a message about a broken mug with the returns policy." }] };
   }
   let memory = null; // used when localStorage is off
   function read() {
-    try { const raw = localStorage.getItem(KEY); if (raw) { const data = JSON.parse(raw); if (data.version === 1) return data; } } catch { /* storage off */ }
+    try { const raw = localStorage.getItem(KEY); if (raw) { const data = JSON.parse(raw); if (data.version === 2) return data; } } catch { /* storage off */ }
     if (!memory) memory = seed();
     return memory;
   }
@@ -166,6 +181,24 @@
       return change((data) => { const o = find(data, id); o.notes.push({ at: now(), by: who, text: String(text).slice(0, 500) }); return o; });
     },
     log(who, what) { change((data) => log(data, who, what)); },
+    messages: () => read().messages.slice(),
+    answerMessage(id, text, who = "Owner") {
+      return change((data) => {
+        const m = data.messages.find((x) => x.id === Number(id));
+        if (!m) throw new Error(`No message ${id}`);
+        m.open = false; m.sent = String(text || m.answer).slice(0, 2000); m.sentBy = who;
+        log(data, who, `Answered ${m.from}'s message${who === "Ari" ? " by voice" : ""}.`);
+        return m;
+      });
+    },
+    drafts: () => read().drafts.slice(),
+    saveDraft({ title, kind = "other", text }) {
+      return change((data) => {
+        const d = { id: (data.drafts.reduce((top, x) => Math.max(top, x.id), 0) + 1), at: now(), title: String(title).slice(0, 120), kind, text: String(text).slice(0, 4000) };
+        data.drafts.unshift(d); log(data, "Ari", `Saved a draft: ${d.title}.`);
+        return d;
+      });
+    },
     reset() { memory = null; try { localStorage.removeItem(KEY); localStorage.removeItem(CART); } catch { /* ignore */ } },
     onChange(fn) { root.addEventListener("storage", (e) => { if (e.key === KEY || e.key === CART || e.key === null) fn(); }); },
 
