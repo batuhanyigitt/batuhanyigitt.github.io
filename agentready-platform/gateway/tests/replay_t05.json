@@ -1,0 +1,32 @@
+{
+  "data": "order_id,line_id,sku,variation_id,qty,net_sales,unit_cost_at_sale,cost_source,cost_valid_from,occurred_at,currency,shipping_collected,carrier,payment,packaging\nA,1,a,,2,12000,3000,import,2026-01-01T00:00:00Z,2026-02-01T10:00:00+01:00,PLN,1000,1500,500,200\nA,2,b,,1,8000,7000,import,2026-01-01T00:00:00Z,2026-02-01T10:00:00+01:00,PLN,1000,1500,500,200\nB,1,a,,2,12000,4000,import,2026-01-01T00:00:00Z,2026-02-01T10:00:00+01:00,PLN,1000,1500,500,200",
+  "start": "2026-02-01",
+  "end": "2026-02-28",
+  "timezone": "Europe/Warsaw",
+  "cost_version": "feb-1",
+  "rules": "baseline-v1",
+  "returns": [
+    {
+      "order_id": "A",
+      "line_id": "1",
+      "refund_id": "R1",
+      "occurred_at": "2026-02-05T12:00:00Z",
+      "qty": 1,
+      "product_amount": 5000,
+      "shipping_amount": 0,
+      "extra_cost": 500,
+      "condition": "resalable"
+    },
+    {
+      "order_id": "A",
+      "line_id": "1",
+      "refund_id": "R1",
+      "occurred_at": "2026-02-05T12:00:00Z",
+      "qty": 1,
+      "product_amount": 5000,
+      "shipping_amount": 0,
+      "extra_cost": 500,
+      "condition": "resalable"
+    }
+  ]
+}

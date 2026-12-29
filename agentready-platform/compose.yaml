@@ -1,0 +1,232 @@
+# The whole AgentReady platform on one machine: `make up` (or `make demo` for synthetic data).
+# Only the console is published, on 127.0.0.1:3000. CommerceFlow's webhook receiver is on 127.0.0.1:8001.
+name: agentready
+
+x-python: &python
+  build:
+    context: .
+    dockerfile: deploy/python.Dockerfile
+  image: agentready-python:local
+  restart: unless-stopped
+  depends_on:
+    init:
+      condition: service_completed_successfully
+
+x-db: &db
+  POSTGRES_HOST: postgres
+  POSTGRES_PORT: "5432"
+
+# AI runs only through a provider's API: `make ai-key` sets these in .env. baseline means off.
+x-ai: &ai
+  LLM_PROVIDER: ${LLM_PROVIDER:-baseline}
+  LLM_MODEL: ${LLM_MODEL:-}
+  LLM_EFFORT: ${LLM_EFFORT:-}
+  OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+  OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
+  ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run make env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  init:
+    build:
+      context: .
+      dockerfile: deploy/python.Dockerfile
+    image: agentready-python:local
+    command: ["python", "deploy/platform_init.py", "--worker-token", "/run/platform/kc-token"]
+    environment:
+      <<: *db
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      COMMERCEFLOW_DB_PASSWORD: ${COMMERCEFLOW_DB_PASSWORD:?run make env}
+      KNOWLEDGECORE_DB_PASSWORD: ${KNOWLEDGECORE_DB_PASSWORD:?run make env}
+      KC_READER_DB_PASSWORD: ${KC_READER_DB_PASSWORD:?run make env}
+      GATEWAY_DB_PASSWORD: ${GATEWAY_DB_PASSWORD:?run make env}
+      KC_JWT_SECRET: ${KC_JWT_SECRET:?run make env}
+    volumes:
+      - platform-run:/run/platform
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  commerceflow-api:
+    <<: *python
+    working_dir: /app/commerceflow-ai
+    command: ["uvicorn", "commerceflow.api.app:app", "--host", "0.0.0.0", "--port", "8001"]
+    environment: &commerceflow
+      DATABASE_URL: postgresql://commerceflow:${COMMERCEFLOW_DB_PASSWORD}@postgres:5432/commerceflow
+      MIGRATIONS_DIR: /app/commerceflow-ai/migrations
+      EVAL_RESULTS_DIR: /app/commerceflow-ai/evals/results
+      WOO_WEBHOOK_SECRET: ${WOO_WEBHOOK_SECRET:?run make env}
+      DASHBOARD_API_KEY: ${DASHBOARD_API_KEY:?run make env}
+      TICKETS_API_KEY: ${TICKETS_API_KEY:?run make env}
+      <<: *ai
+      LLM_TICKET_TEXT: ${LLM_TICKET_TEXT:-masked}
+      LLM_PRICE_IN_PER_MTOK: ${LLM_PRICE_IN_PER_MTOK:-}
+      LLM_PRICE_OUT_PER_MTOK: ${LLM_PRICE_OUT_PER_MTOK:-}
+      WOO_BASE_URL: ${WOO_BASE_URL:-}
+      WOO_AUTH_USER: ${WOO_AUTH_USER:-}
+      WOO_AUTH_PASSWORD: ${WOO_AUTH_PASSWORD:-}
+      WOO_NOTES_USER: ${WOO_NOTES_USER:-}
+      WOO_NOTES_PASSWORD: ${WOO_NOTES_PASSWORD:-}
+      WOO_HOLD_FLAGGED: ${WOO_HOLD_FLAGGED:-true}
+    ports:
+      - "127.0.0.1:8001:8001"   # WooCommerce webhooks; the dashboard API needs DASHBOARD_API_KEY
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health/ready', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  woo-sync:
+    <<: *python
+    profiles: ["woo-sync"]
+    working_dir: /app/commerceflow-ai
+    command: ["python", "-m", "commerceflow.cli", "sync", "--cursor", "/app/.sync/orders"]
+    depends_on:
+      commerceflow-api:
+        condition: service_healthy
+    volumes:
+      - ./.platform/sync:/app/.sync
+    environment:
+      DATABASE_URL: postgresql://commerceflow:${COMMERCEFLOW_DB_PASSWORD}@postgres:5432/commerceflow
+      WOO_BASE_URL: ${WOO_BASE_URL:-}
+      WOO_AUTH_USER: ${WOO_AUTH_USER:-}
+      WOO_AUTH_PASSWORD: ${WOO_AUTH_PASSWORD:-}
+
+  commerceflow-worker:
+    <<: *python
+    working_dir: /app/commerceflow-ai
+    command: ["python", "-m", "commerceflow.cli", "worker"]
+    environment:
+      <<: *commerceflow
+      # The worker reads its KnowledgeCore token from a file; it never holds the signing secret.
+      KNOWLEDGECORE_TOKEN_FILE: /run/platform/kc-token
+      KNOWLEDGECORE_URL: http://knowledgecore-api:8002
+    volumes:
+      - platform-run:/run/platform:ro
+
+  knowledgecore-api:
+    <<: *python
+    working_dir: /app/knowledgecore-ai
+    command: ["uvicorn", "knowledgecore.api:app", "--host", "0.0.0.0", "--port", "8002"]
+    environment:
+      KC_READER_DATABASE_URL: postgresql://kc_app:${KC_READER_DB_PASSWORD}@postgres:5432/knowledgecore
+      KC_JWT_SECRET: ${KC_JWT_SECRET}
+      KC_TRACE: "1"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8002/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  scenario-api:
+    <<: *python
+    profiles: ["scenarios"]
+    command: ["uvicorn", "--factory", "agentready_gateway.scenarios:private_app", "--host", "0.0.0.0", "--port", "8010", "--no-access-log"]
+    environment:
+      AR_SCENARIO_STORES: ${AR_SCENARIO_STORES:-}
+      AR_SCENARIO_KEY: ${AR_SCENARIO_KEY:-}
+
+  gateway:
+    <<: *python
+    command: ["uvicorn", "--factory", "agentready_gateway.app:app", "--host", "0.0.0.0", "--port", "8000"]
+    volumes:
+      - store-data:/app/.platform/watch   # price history and watch schedules; owned by the app user, also on Linux
+      - ./.platform/qa:/app/.platform/qa:ro
+    environment:
+      AR_SCENARIO_STORES: ${AR_SCENARIO_STORES:-}
+      AR_SCENARIO_KEY: ${AR_SCENARIO_KEY:-}
+      AR_CATALOG_STORE_ID: ${AR_CATALOG_STORE_ID:-}
+      AR_CATALOG_OWNER_ID: ${AR_CATALOG_OWNER_ID:-}
+      AR_CATALOG_KEY: ${AR_CATALOG_KEY:-}
+      AR_PUBLIC_API_URL: ${AR_PUBLIC_API_URL:-}
+      <<: *ai
+      AI_MONTHLY_CALLS: ${AI_MONTHLY_CALLS:-1000}
+      AI_KEY_SECRET: ${AI_KEY_SECRET:-}
+      # E-mails for invitations and new passwords. Without a mail server owners pass links on by themselves.
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+      CONSOLE_PUBLIC_URL: ${CONSOLE_PUBLIC_URL:-http://localhost:3000}
+      # New customers open an account themselves (needs the mail server) and pay by card (needs Stripe).
+      SIGN_UP: ${SIGN_UP:-off}
+      SALES_EMAIL: ${SALES_EMAIL:-}
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+      STRIPE_PRICE_STARTER: ${STRIPE_PRICE_STARTER:-}
+      STRIPE_PRICE_GROWTH: ${STRIPE_PRICE_GROWTH:-}
+      STRIPE_PRICE_AGENCY: ${STRIPE_PRICE_AGENCY:-}
+      GATEWAY_DATABASE_URL: postgresql://gateway:${GATEWAY_DB_PASSWORD}@postgres:5432/platform
+      COMMERCEFLOW_API_URL: http://commerceflow-api:8001
+      COMMERCEFLOW_DASHBOARD_KEY: ${DASHBOARD_API_KEY}
+      KNOWLEDGECORE_API_URL: http://knowledgecore-api:8002
+      KC_JWT_SECRET: ${KC_JWT_SECRET}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  console:
+    build: ./console
+    image: agentready-console:local
+    restart: unless-stopped
+    environment:
+      GATEWAY_URL: http://gateway:8000
+      CONSOLE_PUBLIC_URL: ${CONSOLE_PUBLIC_URL:-http://localhost:3000}
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      gateway:
+        condition: service_healthy
+
+  # Daily encrypted backups. Runs with `make https`. On its own: make backup
+  backup:
+    build:
+      context: .
+      dockerfile: deploy/backup.Dockerfile
+    image: agentready-backup:local
+    profiles: ["backup"]
+    restart: unless-stopped
+    environment:
+      PGHOST: postgres
+      PGUSER: postgres
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      BACKUP_PASSWORD: ${BACKUP_PASSWORD:-}
+      # Another place is safer than this disk, for example s3:https://fsn1.your-objectstorage.com/agentready
+      BACKUP_REPOSITORY: ${BACKUP_REPOSITORY:-/backups}
+      AWS_ACCESS_KEY_ID: ${BACKUP_S3_KEY_ID:-}
+      AWS_SECRET_ACCESS_KEY: ${BACKUP_S3_SECRET:-}
+      BACKUP_PING_URL: ${BACKUP_PING_URL:-}
+    volumes:
+      - store-data:/store-data
+      - backup-state:/state
+      - ${BACKUP_DIR:-./backups}:/backups
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "ar-backup", "status"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 5m
+
+volumes:
+  pgdata:
+  platform-run:
+  store-data:
+  backup-state:

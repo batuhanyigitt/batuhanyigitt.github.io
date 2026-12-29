@@ -178,7 +178,7 @@ ul.dots { margin-left: 18px; display: grid; gap: 6px; }
 </style>
 </head>
 <body>
-<div class="demo-bar"><span><b>Interactive demo.</b> Oakline Home is an invented shop. Everything runs in your browser; nothing is sent anywhere.</span><a href="index.html">← Portfolio</a><a href="https://github.com/batuhanyigitt/agentready-platform/tree/main/console">The real console's code</a></div>
+<div class="demo-bar"><span><b>Interactive demo.</b> Oakline Home is an invented shop. Everything runs in your browser; nothing is sent anywhere.</span><a href="index.html">← Portfolio</a><a href="https://github.com/batuhanyigitt/batuhanyigitt.github.io/tree/main/agentready-platform/console">The real console's code</a></div>
 <div class="shell" id="shell" data-area="home">
   <aside class="rail">
     <div class="rail-top">
@@ -466,7 +466,7 @@ const PAGES = {
     return `${head("/readiness", "Storefront readiness", "Can buyers and AI assistants read your product page? Read-only checks of public pages, with your written permission.")}
     <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">oaklinehome.example</h2><span class="small muted">Sample report · checked 28 December</span></div>
     <ul class="clean section">${checks.map(([k, t, d]) => `<li class="todo" style="grid-template-columns:auto 1fr"><span class="badge ${k}">${k === "ok" ? "Fine" : k === "warn" ? "Optional" : "Fix this"}</span><div><strong>${esc(t)}</strong><br><span class="muted">${esc(d)}</span></div></li>`).join("")}</ul></div>
-    <div class="card section area-card"><h2>And can an agent actually buy?</h2><p>Test purchases by an AI agent run only in a local sandbox: two WooCommerce stores, three markets, mock payments, and a verdict taken from the store's own data, not from what the agent says. That part is the open-source <a href="https://github.com/batuhanyigitt/agentready">AgentReady</a>.</p></div>`;
+    <div class="card section area-card"><h2>And can an agent actually buy?</h2><p>Test purchases by an AI agent run only in a local sandbox: two WooCommerce stores, three markets, mock payments, and a verdict taken from the store's own data, not from what the agent says. That part is <a href="https://github.com/batuhanyigitt/batuhanyigitt.github.io/tree/main/agentready-platform/sandbox">AgentReady</a>.</p></div>`;
   },
 
   "/ask": () => `${head("/ask", "Your adviser", "The panel calculates; the AI provider explains. It sees totals, prices, stock and costs, never a customer's name.")}
@@ -525,7 +525,7 @@ function laterPage(path) {
   const built = Object.keys(PAGES).filter((p) => p !== "/" && here(p)).map((p) => here(p).page);
   return `${head(path, esc(now.page.label), esc(now.page.text))}
     <div class="not-built"><h2>This page is in the product, not in the demo</h2>
-    <p>The demo shows ${built.length} of the console's 46 pages, with invented data. The real page is a Next.js route in <a href="https://github.com/batuhanyigitt/agentready-platform/tree/main/console/app">console/app</a>.</p>
+    <p>The demo shows ${built.length} of the console's 46 pages, with invented data. The real page is a Next.js route in <a href="https://github.com/batuhanyigitt/batuhanyigitt.github.io/tree/main/agentready-platform/console/app">console/app</a>.</p>
     <p class="section" style="margin-top:14px">Pages you can try here:</p><div class="chips" style="margin-top:8px">${built.map((p) => `<a class="button quiet" href="#${p.href}">${esc(p.label)}</a>`).join("")}</div></div>`;
 }
 

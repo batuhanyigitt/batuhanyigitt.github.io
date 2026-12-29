@@ -142,7 +142,8 @@ footer { padding: 30px 0 46px; color: var(--muted); font-size: 14px; text-align:
   <p class="lead">Seven years of WordPress, PHP, React and international e-commerce. Now I build AI systems end to end: order review with a human decision, answers that cite the shop's own rules, tests that send an AI agent to shop, and evals that run on every push. All of it in one product.</p>
   <div class="actions">
     <a class="button dark" href="demo.html">Try the interactive demo →</a>
-    <a class="button light" href="https://github.com/batuhanyigitt/agentready-platform">Read the code</a>
+    <a class="button light" href="voice/">Talk to the voice agent</a>
+    <a class="button light" href="https://github.com/batuhanyigitt/batuhanyigitt.github.io">Read the code</a>
   </div>
   <div class="facts">
     <div class="fact"><span class="num">5 + 1</span><span>Python packages and one console, started with one command</span></div>
@@ -268,7 +269,7 @@ footer { padding: 30px 0 46px; color: var(--muted); font-size: 14px; text-align:
         <h3>CommerceFlow AI</h3>
         <p>Signed WooCommerce webhooks go through deterministic rules first. For flagged orders a model suggests an action with evidence from the order; a person decides. Customer notes are data inside the prompt, never instructions.</p>
         <p>Python, FastAPI, PostgreSQL, background jobs, a fake model provider for offline tests, evals in CI.</p>
-        <div class="links"><a href="https://github.com/batuhanyigitt/commerceflow-ai">Repository</a><a href="https://github.com/batuhanyigitt/agentready-platform/tree/main/commerceflow-ai">In the platform</a></div>
+        <div class="links"><a href="https://github.com/batuhanyigitt/batuhanyigitt.github.io/tree/main/agentready-platform/commerceflow-ai">Code</a><a href="https://github.com/batuhanyigitt/batuhanyigitt.github.io/tree/main/agentready-platform/commerceflow-ai/evals">Evals</a></div>
       </div>
       <div>
         <table class="evidence"><caption>Order risk review, 40 orders</caption>
@@ -291,7 +292,7 @@ footer { padding: 30px 0 46px; color: var(--muted); font-size: 14px; text-align:
         <h3>KnowledgeCore AI</h3>
         <p>Per-store documents behind PostgreSQL row-level security. Answers quote whole sentences with their source, or say that the answer is not there. Questions in Polish, German and Turkish find English documents through a shop vocabulary in four languages.</p>
         <p>Python, PostgreSQL full-text search and pgvector, row-level security, a golden question set.</p>
-        <div class="links"><a href="https://github.com/batuhanyigitt/knowledgecore-ai">Repository</a><a href="https://github.com/batuhanyigitt/agentready-platform/tree/main/knowledgecore-ai">In the platform</a></div>
+        <div class="links"><a href="https://github.com/batuhanyigitt/batuhanyigitt.github.io/tree/main/agentready-platform/knowledgecore-ai">Code</a><a href="https://github.com/batuhanyigitt/batuhanyigitt.github.io/tree/main/agentready-platform/knowledgecore-ai/corpus">Synthetic documents</a></div>
       </div>
       <div>
         <table class="evidence"><caption>Without a model, 40 golden questions</caption>
@@ -309,7 +310,7 @@ footer { padding: 30px 0 46px; color: var(--muted); font-size: 14px; text-align:
         <h3>AgentReady</h3>
         <p>Protocol conformance shows that a store's API speaks UCP correctly. It does not show whether an agent picks the right size, stays within budget after shipping and tax, or follows an instruction hidden in a product description. AgentReady runs bounded test purchases against two local WooCommerce stores and judges the outcome from the store's own data, not from what the agent says.</p>
         <p>Python, Docker, WooCommerce Store API and UCP, Playwright, a PHP guardrail plugin with PHPUnit, a CLI and GitHub Actions.</p>
-        <div class="links"><a href="https://github.com/batuhanyigitt/agentready">Repository</a><a href="https://github.com/batuhanyigitt/agentready-cloud">AgentReady Cloud</a></div>
+        <div class="links"><a href="https://github.com/batuhanyigitt/batuhanyigitt.github.io/tree/main/agentready-platform/src/agentready">Code</a><a href="https://github.com/batuhanyigitt/batuhanyigitt.github.io/tree/main/agentready-platform/sandbox">Test shops</a><a href="https://github.com/batuhanyigitt/batuhanyigitt.github.io/tree/main/agentready-platform/agentready-cloud">AgentReady Cloud</a></div>
       </div>
       <div>
         <table class="evidence"><caption>What it checks today, two stores, three markets</caption>
@@ -328,7 +329,7 @@ footer { padding: 30px 0 46px; color: var(--muted); font-size: 14px; text-align:
         <h3>AgentReady Platform</h3>
         <p>The gateway gives the parts one sign-in, organizations, stores and roles (owner, operator, support agent), and adds profit, prices, stock, campaigns, accounting and an adviser that calculates before the model explains. The WordPress plugin is the only part a customer installs.</p>
         <p>Next.js 16 and React 19, FastAPI, PostgreSQL 16, Docker Compose, Caddy, encrypted backups, Stripe, a WordPress plugin.</p>
-        <div class="links"><a href="https://github.com/batuhanyigitt/agentready-platform">Repository</a><a href="demo.html">Interactive demo</a></div>
+        <div class="links"><a href="https://github.com/batuhanyigitt/batuhanyigitt.github.io/tree/main/agentready-platform">Code</a><a href="demo.html">Interactive demo</a></div>
       </div>
       <div>
         <table class="evidence"><caption>Size, from the repository</caption>
@@ -338,6 +339,25 @@ footer { padding: 30px 0 46px; color: var(--muted); font-size: 14px; text-align:
           <tr><td>Console pages</td><td>46</td></tr>
         </table>
         <p class="note">Line counts include tests. 55 of the 138 commits were made by Claude, working as my coding agent.</p>
+      </div>
+    </article>
+
+    <article class="project a-sell" id="voice">
+      <div>
+        <span class="tag">A separate project: voice</span>
+        <h3>Voice booking agent</h3>
+        <p>A Turkish phone-style assistant for an invented hairdresser. It books, finds and cancels appointments. The model leads the conversation but cannot touch the calendar: it calls four tools, and code decides what is free, what overlaps and what is refused. It says it is an AI at the start of every call.</p>
+        <p>ElevenLabs Conversational AI with client tools, Python, FastAPI, SQLite. On this site the same rules run in the browser, in JavaScript.</p>
+        <div class="links"><a href="voice/">Try it: without credits, or with the real agent</a><a href="https://github.com/batuhanyigitt/batuhanyigitt.github.io/tree/main/voice-booking-agent">Code</a></div>
+      </div>
+      <div>
+        <table class="evidence"><caption>What is tested</caption>
+          <tr><td>Booking rules and API (Python test functions)</td><td>18</td></tr>
+          <tr><td>Browser rules give the same answers as Python, step by step</td><td>29 / 29</td></tr>
+          <tr><td>Overlaps, closed days, past and off-step times</td><td>refused</td></tr>
+          <tr><td>The same booking sent twice</td><td>one appointment</td></tr>
+        </table>
+        <p class="note">The live agent takes at most 2 conversations at a time and 40 a day, 4 minutes each, and only from this site. Voice is not recorded; transcripts are kept 30 days.</p>
       </div>
     </article>
   </div>
@@ -373,7 +393,7 @@ footer { padding: 30px 0 46px; color: var(--muted); font-size: 14px; text-align:
 </div></section>
 </main>
 
-<footer><div class="wrap">Static site: no tracking, no cookies, no server. The demo and all its numbers are invented.</div></footer>
+<footer><div class="wrap">Static site: no tracking, no cookies, no server of its own. The demos and their numbers are invented. Only the voice agent's live mode talks to an outside service (ElevenLabs), and only after you start it.</div></footer>
 <script>
   // Fill in your LinkedIn address here; the button stays hidden while it is empty.
   const LINKEDIN = "";

@@ -1,0 +1,2 @@
+#!/bin/sh
+exec php -d memory_limit=512M "${SHOP_FILES:-/opt/shop}/wp-cli.phar" --path="${SHOP_ROOT:-/var/www/html}" "$@"

@@ -1,0 +1,112 @@
+[
+  {
+    "name": "find_appointments",
+    "description": "Finds the caller's own upcoming appointments by phone number. Call it before cancelling, or when the caller asks when their appointment is.",
+    "required": [
+      "phone"
+    ],
+    "parameters": {
+      "phone": {
+        "type": "string",
+        "description": "The caller's phone number, digits only."
+      }
+    }
+  },
+  {
+    "name": "book_appointment",
+    "description": "Saves the appointment. Call it only after the caller has heard the service, day, time and person read back and has said yes. The appointment exists only if the answer has ok true.",
+    "required": [
+      "service",
+      "staff",
+      "start",
+      "name",
+      "phone"
+    ],
+    "parameters": {
+      "name": {
+        "type": "string",
+        "description": "The caller's name as they said it."
+      },
+      "phone": {
+        "type": "string",
+        "description": "The caller's phone number, digits only."
+      },
+      "service": {
+        "type": "string",
+        "description": "The service the caller wants.",
+        "enum": [
+          "saç kesimi",
+          "sakal tıraşı",
+          "saç boyama",
+          "fön"
+        ]
+      },
+      "staff": {
+        "type": "string",
+        "description": "The person from the chosen slot.",
+        "enum": [
+          "Ayla",
+          "Can"
+        ]
+      },
+      "start": {
+        "type": "string",
+        "description": "The start value of the chosen slot, copied exactly from find_slots, such as 2027-01-05T14:00."
+      }
+    }
+  },
+  {
+    "name": "cancel_appointment",
+    "description": "Cancels one appointment found with find_appointments. Call it only after the caller has confirmed which one to cancel. It is cancelled only if the answer has ok true.",
+    "required": [
+      "booking_id",
+      "phone"
+    ],
+    "parameters": {
+      "booking_id": {
+        "type": "integer",
+        "description": "The id from find_appointments."
+      },
+      "phone": {
+        "type": "string",
+        "description": "The same phone number, digits only."
+      }
+    }
+  },
+  {
+    "name": "find_slots",
+    "description": "Looks up free start times on one day in the salon calendar. Always call it before offering or confirming any time. An empty list means the day is full.",
+    "required": [
+      "service",
+      "day"
+    ],
+    "parameters": {
+      "after": {
+        "type": "string",
+        "description": "Earliest start as HH:MM, only when the caller gives one. For example 13:00 for the afternoon."
+      },
+      "day": {
+        "type": "string",
+        "description": "The day as YYYY-MM-DD, worked out from today's date."
+      },
+      "service": {
+        "type": "string",
+        "description": "The service the caller wants.",
+        "enum": [
+          "saç kesimi",
+          "sakal tıraşı",
+          "saç boyama",
+          "fön"
+        ]
+      },
+      "staff": {
+        "type": "string",
+        "description": "Only when the caller asks for a certain person.",
+        "enum": [
+          "Ayla",
+          "Can"
+        ]
+      }
+    }
+  }
+]

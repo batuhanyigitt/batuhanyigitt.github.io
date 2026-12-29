@@ -1,0 +1,67 @@
+import { getT } from "@/lib/locale";
+import { msg } from "@/lib/i18n";
+
+/** What to look at first, what the words mean, and what to do with it. */
+const PAGES = {
+  profit: [msg("Look at the first number: this is what stays with you after goods, delivery, packaging and payment fees."),
+    msg("Margin is what stays from each 100 PLN of sales. A margin of 12% means 12 PLN."),
+    msg("A bar below the line is a day with a loss. The tables below show which products and orders caused it.")],
+  months: [msg("Each bar is one calendar month. The pale bars on the right are a forecast, not real sales."),
+    msg("A forecast says what happens when nothing changes. The thin line shows how much better or worse it can be."),
+    msg("“What to buy” counts the pieces for the months ahead. Compare it with your supplier's delivery time.")],
+  books: [msg("Read the sheet from the top: what buyers paid, less the goods, less everything else. The last line is yours."),
+    msg("The column on the right is the month before. A cost that grows faster than the income is worth a look."),
+    msg("Returns stand in the month of the order here, and in the month of the return on the page VAT and taxes, as the law wants it.")],
+  cash: [msg("The line shows the money in the bank for each day. The dot is the lowest day."),
+    msg("It counts the money of new orders, your bills, monthly costs, new stock, VAT and income tax."),
+    msg("The thin line shows the same with 20% fewer orders. When it goes below zero, keep more money aside.")],
+  prices: [msg("Compare the price now with the lowest price without a loss. Below it, each piece costs you money."),
+    msg("The next column is the price for the margin you want. Change the margin above the numbers."),
+    msg("Start with the products marked in red or yellow, and change their price in your shop.")],
+  stock: [msg("“Lasts” says for how many days the stock is enough, if sales stay the same."),
+    msg("“Order” says how many pieces to buy. The most urgent products are at the top."),
+    msg("“Not selling” is money that lies on the shelf. A small discount can bring it back.")],
+  check: [msg("Choose a discount and press “Show the result”. Nothing changes in your shop."),
+    msg("A red result means that you would earn less than without the sale. Try a smaller discount."),
+    msg("“How far can you discount?” finds the highest discount for each product by itself.")],
+  results: [msg("Each sale is compared with the same number of days before it."),
+    msg("More orders are not always more money. Look at the profit, not at the orders."),
+    msg("Add the cost of ads to a sale, or the result looks better than it was.")],
+  reviews: [msg("Start at the top: paid orders with the highest risk come first."),
+    msg("Open an order, read why it was stopped and what the customer wrote. The suggestion helps, the decision is yours."),
+    msg("Approve when the reason is clear. Ask the customer when nothing explains it. Reject when the data looks wrong."),
+    msg("When the write access to WooCommerce is set up, a stopped order is on hold there too, and goes back when you approve it.")],
+  sales: [msg("“Sells more” and “Sells less” appear only when the change is large enough. A small change can be chance."),
+    msg("The last column says what to do next. Press it to open the right page."),
+    msg("A stronger colour in the table of hours means more orders.")],
+  orders: [msg("First choose the numbers: your shop, your own file, or the example."),
+    msg("Press an order number to see every cost of that order."),
+    msg("Move a slider to try another price or cost. Nothing changes in your shop.")],
+  shipping: [msg("Move the limit and read the sentence below it: more or less than now."),
+    msg("“Compare the limits” shows all choices next to each other. The best one has a label."),
+    msg("Take the result as a direction. Test a new limit for two weeks and compare.")],
+  analysis: [msg("Start with “What to do next”. The most urgent thing is on top."),
+    msg("The small text under each number compares it with the same number of days before."),
+    msg("“Stock lasts” needs the pieces in stock, from your shop or from a column of your file.")],
+  simulation: [msg("Each situation is tried 1,000 times with good and bad luck. The numbers say how often it ended well."),
+    msg("Blue: you earned money. Yellow: a loss, but your money was enough. Red: the money ran out."),
+    msg("Press a situation to see its months in the chart. Then change a number and look what happens.")],
+  find: [msg("Start with a product that already sells well, and look for something the same buyers need."),
+    msg("Open the links and write down two prices: what you would pay, and what others ask for."),
+    msg("Then press “Calculate the profit” before you order anything.")],
+  product: [msg("Type the price you pay and the price you want. The other fields come from your shop."),
+    msg("“Most you can spend on ads” is the limit: when you spend all of it, nothing is left for you."),
+    msg("Save two or three products and compare them in the list. Start with a small order.")],
+  together: [msg("The first set in the table was bought together most often."),
+    msg("“More” is the extra money compared with selling only one of the two."),
+    msg("Make a set in your shop, or show the second product in the basket.")],
+  ads: [msg("“Most for one sale” is all that stays with you from one piece. An ad must cost less."),
+    msg("Compare “Most for one click” with the price of a click in Google or Facebook."),
+    msg("Advertise products with the highest number first, and only when the stock is enough.")],
+} as const;
+
+export async function HowTo({ page }: { page: keyof typeof PAGES }) {
+  const t = await getT();
+  return <details className="more no-print"><summary>{t("How to read this page")}</summary>
+    <ul className="steps">{PAGES[page].map(text => <li key={text}>{t(text)}</li>)}</ul></details>;
+}

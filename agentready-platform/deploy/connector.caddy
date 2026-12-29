@@ -1,0 +1,32 @@
+# The only gateway addresses a shop needs. A store key can write products and orders, read the totals of this month,
+# and ask for a one-minute link to the panel. It can read no order.
+@connector {
+	path_regexp ^/stores/[1-9][0-9]{0,18}/insights/v1/(orders|catalog/daily)$
+	method PUT DELETE
+	header X-AgentReady-Catalog *
+}
+@summary {
+	path_regexp ^/stores/[1-9][0-9]{0,18}/insights/v1/summary$
+	method GET
+	header X-AgentReady-Catalog *
+}
+@open {
+	path_regexp ^/stores/[1-9][0-9]{0,18}/insights/v1/open$
+	method POST
+	header X-AgentReady-Catalog *
+}
+handle @summary {
+	reverse_proxy gateway:8000
+}
+handle @open {
+	request_body {
+		max_size 4KB
+	}
+	reverse_proxy gateway:8000
+}
+handle @connector {
+	request_body {
+		max_size 5MB
+	}
+	reverse_proxy gateway:8000
+}

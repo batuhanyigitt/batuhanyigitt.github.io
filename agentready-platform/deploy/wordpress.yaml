@@ -1,0 +1,100 @@
+# A WooCommerce example shop on this computer, connected to the panel: make wordpress
+# Only this computer can open it (127.0.0.1:8090). Never use it for a real shop.
+services:
+  # Another store of the panel can be connected to this shop too: its code carries the address inside Docker.
+  gateway:
+    environment:
+      AR_PUBLIC_API_URL: https://agentready.test
+
+  shop-db:
+    image: mariadb@sha256:f9c8e1499321d4fef75cd16828bfa6e64a108710ab50c27a27e27812f22afc24
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD: ${SHOP_DB_PASSWORD:?run make wordpress}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - shop-db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+
+  # AgentReady with HTTPS inside Docker, because the shop plugin accepts nothing else. Only the connector paths pass.
+  shop-api:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        root=/data/caddy/pki/authorities/local/root.crt
+        (until [ -s "$$root" ]; do sleep 0.2; done; cp "$$root" /ca/root.crt; chmod 644 /ca/root.crt) &
+        exec caddy run --config /etc/caddy/Caddyfile
+    volumes:
+      - ./deploy/wordpress/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./deploy/connector.caddy:/etc/caddy/connector.caddy:ro
+      - shop-ca:/ca
+    networks:
+      default:
+        aliases: ["agentready.test"]
+    depends_on:
+      gateway:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "cmp", "-s", "/data/caddy/pki/authorities/local/root.crt", "/ca/root.crt"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  wordpress:
+    build:
+      context: .
+      dockerfile: deploy/wordpress/Dockerfile
+    image: agentready-wordpress:local
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8090:80"
+    environment:
+      WORDPRESS_DB_HOST: shop-db
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: ${SHOP_DB_PASSWORD}
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_CONFIG_EXTRA: |
+        define( 'WP_ENVIRONMENT_TYPE', 'local' );
+        define( 'DISALLOW_FILE_EDIT', true );
+        define( 'WP_AUTO_UPDATE_CORE', false );
+        define( 'COMMERCEFLOW_DASHBOARD_URL', 'http://localhost:3000' );
+      SHOP_URL: http://localhost:8090
+      SHOP_INSIDE: http://127.0.0.1
+      SHOP_ADMIN_PASSWORD: ${SHOP_ADMIN_PASSWORD:?run make wordpress}
+      SHOP_HOSTS: agentready.test commerceflow-api
+      SHOP_CA: /ca/root.crt
+      SHOP_WEBHOOK_URL: http://commerceflow-api:8001/webhooks/woocommerce
+      SHOP_WEBHOOK_SECRET: ${WOO_WEBHOOK_SECRET}
+      # A real shop pastes a code from the panel. These three belong to the store that `make wordpress` connects.
+      AR_CATALOG_URL: https://agentready.test
+      AR_CATALOG_STORE_ID: ${SHOP_STORE_ID:-}
+      AR_CATALOG_KEY: ${SHOP_STORE_KEY:-}
+    volumes:
+      - shop-files:/var/www/html
+      - ./deploy/wordpress/shop.php:/var/www/html/wp-content/mu-plugins/shop.php:ro
+      - ./deploy/wordpress/orders.php:/var/www/html/wp-content/mu-plugins/orders.php:ro
+      - ./commerceflow-ai/woo/mu-plugins/commerceflow-review-notes.php:/var/www/html/wp-content/mu-plugins/commerceflow-review-notes.php:ro
+      - shop-ca:/ca:ro
+    depends_on:
+      shop-db:
+        condition: service_healthy
+      shop-api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-s", "-o", "/dev/null", "http://127.0.0.1/wp-includes/images/blank.gif"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+
+volumes:
+  shop-db:
+  shop-files:
+  shop-ca:

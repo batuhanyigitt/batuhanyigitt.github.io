@@ -1,0 +1,61 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: knowledgecore
+          POSTGRES_PASSWORD: knowledgecore
+          POSTGRES_DB: knowledgecore_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U knowledgecore"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      KC_DATABASE_URL: postgresql://knowledgecore:knowledgecore@localhost:5432/knowledgecore_test
+      KC_TEST_DATABASE_URL: postgresql://knowledgecore:knowledgecore@localhost:5432/knowledgecore_test
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: mypy src
+      - run: python -m pytest
+      - run: python -m knowledgecore.cli corpus validate
+      - run: python -m knowledgecore.cli corpus build-pdfs --check
+      - run: python -m knowledgecore.cli db migrate
+      - run: python -m knowledgecore.cli ingest
+      - name: a second ingest would change nothing
+        run: python -m knowledgecore.cli ingest --check
+
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "26.13.0"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci --prefix web
+      - run: npm run lint --prefix web
+      - run: node --test web/demo.test.mjs
+      - run: NEXT_PUBLIC_KC_DEMO=public npm run build --prefix web
+      - run: npm run build --prefix web

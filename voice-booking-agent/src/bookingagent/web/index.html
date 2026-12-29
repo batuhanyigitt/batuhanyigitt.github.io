@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sesli randevu asistanı</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<main>
+  <section class="talk" aria-labelledby="salon">
+    <h1 id="salon">Salon</h1>
+    <p class="notice">Konuştuğun bir insan değil, yapay zekâ asistanı. Sesin işlenmek üzere ElevenLabs'e gider.</p>
+    <button id="voice" class="call" type="button">Konuşmaya başla</button>
+    <button id="text" class="plain" type="button">Yazarak dene</button>
+    <p id="status" role="status">Hazır</p>
+    <ol id="log" aria-live="polite" aria-label="Konuşma"></ol>
+    <form id="write" hidden>
+      <label for="message">Mesajın</label>
+      <div class="row"><input id="message" autocomplete="off"><button type="submit">Gönder</button></div>
+    </form>
+    <h2>Hizmetler</h2>
+    <ul id="services"></ul>
+  </section>
+  <section class="calendar" aria-labelledby="caltitle">
+    <header>
+      <h2 id="caltitle">Takvim</h2>
+      <div class="row">
+        <button id="prev" class="plain" type="button" aria-label="Önceki gün">←</button>
+        <input id="day" type="date" aria-label="Gün">
+        <button id="next" class="plain" type="button" aria-label="Sonraki gün">→</button>
+      </div>
+    </header>
+    <div id="grid" class="grid"></div>
+  </section>
+</main>
+<script src="/web/vendor/elevenlabs-client-1.45.0.js"></script>
+<script src="/web/app.js"></script>
+</body>
+</html>
