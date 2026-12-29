@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Batuhan Yiğit · Applied AI engineer</title>
-<meta name="description" content="Applied AI engineer in Poznań. AgentReady Platform: one WooCommerce product built from order review, cited answers and agent tests, with an interactive demo.">
+<meta name="description" content="Applied AI engineer in Poznań. LLM tool calling with guardrails, cited retrieval, a voice agent and evals, shown in one working product with a demo shop.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/figtree@5/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/bricolage-grotesque@5/index.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23241c33'/%3E%3Cpath d='M10 22 22 10M13 10h9v9' stroke='%23d3c7fa' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -113,7 +113,25 @@ section.alt { background: var(--surface); border-block: 1px solid var(--line); }
 .contact { text-align: center; }
 .contact .actions { justify-content: center; margin-top: 22px; }
 footer { padding: 30px 0 46px; color: var(--muted); font-size: 14px; text-align: center; }
+.shop-flow { margin-top: 30px; border: 1px solid var(--line); border-radius: 26px; padding: 30px; background: var(--bg); }
+.shop-head { display: flex; justify-content: space-between; gap: 24px; align-items: end; flex-wrap: wrap; }
+.shop-head > div:first-child { max-width: 62ch; }
+.shop-head p { color: var(--muted); }
+.steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 24px; }
+.steps li { display: grid; grid-template-columns: 30px 1fr; gap: 10px; font-size: 15.5px; color: var(--muted); }
+.steps strong { color: var(--ink); }
+.steps b { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--peach); color: var(--peach-ink); font-family: var(--title); }
+.ai-table { display: grid; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: var(--surface); }
+.ai-row { display: grid; grid-template-columns: 0.8fr 1.1fr 1.3fr 1.3fr; gap: 18px; padding: 16px 20px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
+.ai-row:first-child { border-top: 0; }
+.ai-row b { color: var(--ink); display: block; font-size: 16px; }
+.ai-row small { color: var(--lilac-ink); font-weight: 650; }
+.ai-headrow { background: var(--sunken); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.note-line { margin-top: 16px; font-size: 15px; color: var(--muted); }
 @media (max-width: 900px) {
+  .steps { grid-template-columns: 1fr 1fr; }
+  .ai-row { grid-template-columns: 1fr 1fr; }
+  .ai-headrow { display: none; }
   .top nav { display: none; }
   .facts, .areas, .arch-notes, .ways { grid-template-columns: 1fr 1fr; }
   .demo-card, .project, .status { grid-template-columns: 1fr; }
@@ -124,6 +142,8 @@ footer { padding: 30px 0 46px; color: var(--muted); font-size: 14px; text-align:
   .hero { padding-top: 44px; }
   .demo-card { padding: 22px; }
   .mini { display: none; }
+  .steps, .ai-row { grid-template-columns: 1fr; gap: 6px; }
+  .shop-flow { padding: 22px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button:hover { transform: none; } }
 </style>
@@ -131,7 +151,7 @@ footer { padding: 30px 0 46px; color: var(--muted); font-size: 14px; text-align:
 <body>
 <header class="top"><div class="wrap">
   <a class="me" href="#"><span class="mark" aria-hidden="true">↗</span> Batuhan Yiğit</a>
-  <nav aria-label="Sections"><a href="#product">Product</a><a href="#architecture">Architecture</a><a href="#projects">Projects</a><a href="#work">How I work</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Sections"><a href="#product">Product</a><a href="#shop">Demo shop</a><a href="#ai">Where the AI is</a><a href="#projects">Projects</a><a href="#work">How I work</a><a href="#contact">Contact</a></nav>
   <a class="button dark" href="demo.html">Open the demo</a>
 </div></header>
 
@@ -139,9 +159,10 @@ footer { padding: 30px 0 46px; color: var(--muted); font-size: 14px; text-align:
 <div class="wrap hero">
   <p class="kicker">Applied AI engineer · Poznań, Poland</p>
   <h1>AI that works inside a real shop, <em>and the evidence that it does.</em></h1>
-  <p class="lead">Seven years of WordPress, PHP, React and international e-commerce. Now I build AI systems end to end: order review with a human decision, answers that cite the shop's own rules, tests that send an AI agent to shop, and evals that run on every push. All of it in one product.</p>
+  <p class="lead">I build AI systems end to end and make them checkable: models that call tools inside fixed limits, retrieval that cites its sources, a voice agent, and evals that run on every push. The model suggests; code and people decide. This site shows one product built that way, the shop it runs on, and what I measured.</p>
   <div class="actions">
     <a class="button dark" href="demo.html">Try the interactive demo →</a>
+    <a class="button light" href="shop/">Open the demo shop</a>
     <a class="button light" href="voice/">Talk to the voice agent</a>
     <a class="button light" href="https://github.com/batuhanyigitt/batuhanyigitt.github.io">Read the code</a>
   </div>
@@ -184,6 +205,18 @@ footer { padding: 30px 0 46px; color: var(--muted); font-size: 14px; text-align:
         <div class="bars"><span style="height:100%"></span><span style="height:81%"></span><span style="height:42%"></span><span style="height:35%"></span><span style="height:29%"></span><span style="height:21%"></span><span class="neg" style="height:9%"></span><span style="height:14%"></span></div>
       </div>
     </div>
+  </div>
+
+  <div class="shop-flow" id="shop">
+    <div class="shop-head"><div><h3>The shop it connects to</h3>
+      <p>Oakline Home is an invented shop with its own storefront and admin. Orders placed there go through AgentReady's checks and show up in the console; decisions made in the console come back to the shop as a status and a note.</p></div>
+      <div class="actions"><a class="button dark" href="shop/">Open the shop</a><a class="button light" href="shop/admin/">Open its admin</a></div></div>
+    <ol class="steps">
+      <li><b>1</b><span><strong>Order in the shop.</strong> At checkout, pick “an address that does not exist” or “a note that gives orders”.</span></li>
+      <li><b>2</b><span><strong>See it held.</strong> The admin shows the order on hold, with AgentReady's private note saying why.</span></li>
+      <li><b>3</b><span><strong>Decide in the console.</strong> Approve or cancel; the admin's status and notes change with it.</span></li>
+      <li><b>4</b><span><strong>Send an agent shopping.</strong> On the console's <a href="demo.html#/readiness">storefront page</a>, check the shop's pages and let a test agent buy.</span></li>
+    </ol>
   </div>
 </div></section>
 
@@ -257,7 +290,23 @@ footer { padding: 30px 0 46px; color: var(--muted); font-size: 14px; text-align:
   </div>
 </div></section>
 
-<section class="alt" id="projects"><div class="wrap">
+<section class="alt" id="ai"><div class="wrap">
+  <p class="kicker">Where the AI is</p>
+  <h2>Six places use a model. Each has one job and a check after it.</h2>
+  <p class="section-lead">Every page of the platform also works without a model. Where one is used, it gets a narrow task, a fixed answer format, and code that checks the answer before anyone sees it.</p>
+  <div class="ai-table" role="table" aria-label="Where the AI is">
+    <div class="ai-row ai-headrow" role="row"><span role="columnheader">Part</span><span role="columnheader">What the model does</span><span role="columnheader">Model and connection</span><span role="columnheader">What keeps it in line</span></div>
+    <div class="ai-row" role="row"><span role="cell"><b>Order review</b><small>CommerceFlow</small></span><span role="cell">Suggests approve, ask or cancel for an order the rules flagged, with evidence from the order.</span><span role="cell">The shop owner's own provider through one API: OpenAI, Anthropic, Gemini, Mistral, OpenRouter, DeepSeek, Groq and others. The key is stored encrypted.</span><span role="cell">Rules run first. Names, contacts and addresses are masked before the call. The answer must match a JSON schema. A person decides.</span></div>
+    <div class="ai-row" role="row"><span role="cell"><b>Support triage</b><small>CommerceFlow</small></span><span role="cell">Sorts a customer message by topic and drafts an answer.</span><span role="cell">The same provider.</span><span role="cell">The same masking. A person sends the answer.</span></div>
+    <div class="ai-row" role="row"><span role="cell"><b>Answers from shop rules</b><small>KnowledgeCore</small></span><span role="cell">Writes an answer from the passages that search found.</span><span role="cell">Search: bge-m3 on local Ollama or OpenAI embeddings, in pgvector. Answers: local Ollama (qwen3), or the owner's provider in the console. Also a read-only MCP server.</span><span role="cell">It may cite only the passages it got; an answer with a missing or wrong citation is rejected. It says so when the rules do not answer. Each store sees only its own documents.</span></div>
+    <div class="ai-row" role="row"><span role="cell"><b>Adviser and writer</b><small>Console</small></span><span role="cell">Explains figures the panel calculated; drafts product texts, product ideas and customer replies.</span><span role="cell">The owner's provider, at most 1,000 calls a month.</span><span role="cell">Every number in an answer must come from the calculated figures, or the answer is not shown.</span></div>
+    <div class="ai-row" role="row"><span role="cell"><b>Shopping agent tests</b><small>AgentReady</small></span><span role="cell">Reads a shopping request and decides to buy or to stop.</span><span role="cell">Local models on Ollama (qwen3 1.7B and 4B). Nothing goes to the cloud.</span><span role="cell">Prices and actions come from code, never from the model's words. The verdict comes from WooCommerce's own data.</span></div>
+    <div class="ai-row" role="row"><span role="cell"><b>Voice booking</b><small>Voice agent</small></span><span role="cell">Talks with the caller in Turkish and calls four booking tools.</span><span role="cell">ElevenLabs Conversational AI: speech recognition, an LLM and a voice, in one session from the browser.</span><span role="cell">Code decides what is free. Only this site may start a call; at most 2 at a time and 40 a day.</span></div>
+  </div>
+  <p class="note-line">On this website no model runs, except when you start the voice agent's live mode. The demo's AI answers are written in advance, and its test agent is scripted.</p>
+</div></section>
+
+<section id="projects"><div class="wrap">
   <p class="kicker">Projects</p>
   <h2>What each part does, and how I measured it</h2>
   <p class="section-lead">Every number below comes from the repositories: synthetic data, labels written before the rules, and the first score kept even when a later fix improved it.</p>
@@ -363,7 +412,7 @@ footer { padding: 30px 0 46px; color: var(--muted); font-size: 14px; text-align:
   </div>
 </div></section>
 
-<section id="work"><div class="wrap">
+<section class="alt" id="work"><div class="wrap">
   <p class="kicker">How I work</p>
   <h2>Measure first, then claim</h2>
   <div class="ways">
@@ -373,7 +422,7 @@ footer { padding: 30px 0 46px; color: var(--muted); font-size: 14px; text-align:
   </div>
 </div></section>
 
-<section class="alt"><div class="wrap">
+<section><div class="wrap">
   <p class="kicker">Status</p>
   <h2>Where it stands today</h2>
   <div class="status">
@@ -382,7 +431,7 @@ footer { padding: 30px 0 46px; color: var(--muted); font-size: 14px; text-align:
   </div>
 </div></section>
 
-<section class="contact" id="contact"><div class="wrap">
+<section class="alt contact" id="contact"><div class="wrap">
   <h2>Looking for an AI engineer who ships to real users?</h2>
   <p class="section-lead" style="margin:0 auto">I am open to Applied AI Engineer and Forward Deployed Engineer roles, in Poland or remote.</p>
   <div class="actions">

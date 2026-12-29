@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout · Oakline Home (demo shop)</title>
+<meta name="description" content="Oakline Home is an invented shop for home and tea goods, built to show how AgentReady works with WooCommerce.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/figtree@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/bricolage-grotesque@5/index.css">
+<link rel="stylesheet" href="shop.css">
+<meta name="robots" content="noindex">
+</head>
+<body data-page="checkout">
+<div id="top"></div>
+<main class="wrap">
+  <h1 class="page-title">Checkout</h1>
+  <form id="checkout" class="two" novalidate>
+    <div class="panel">
+      <p class="notice">Use invented details only. This order stays in your browser: nothing is sent anywhere, and no money moves.</p>
+      <p class="note" style="margin-top:14px">Or fill in an invented customer:</p>
+      <div class="presets" id="presets">
+        <button type="button" data-preset="usual">A usual order</button>
+        <button type="button" data-preset="wrong">An address that does not exist</button>
+        <button type="button" data-preset="gift">A gift to another city</button>
+        <button type="button" data-preset="trick">A note that gives orders</button>
+      </div>
+      <div class="fields">
+        <div class="full"><label for="name">Name</label><input id="name" autocomplete="off"></div>
+        <div class="full"><label for="street">Street and number</label><input id="street" autocomplete="off"></div>
+        <div><label for="postcode">Postcode</label><input id="postcode" autocomplete="off"></div>
+        <div><label for="city">City</label><input id="city" autocomplete="off"></div>
+        <div class="full"><label for="country">Country</label><select id="country"><option value="PL">Poland</option><option value="DE">Germany</option><option value="TR">Turkey</option></select></div>
+        <div class="full"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="other"> Deliver to another address</label></div>
+      </div>
+      <div class="fields" id="ship" hidden style="margin-top:12px">
+        <div class="full"><label for="s-street">Delivery street and number</label><input id="s-street" autocomplete="off"></div>
+        <div><label for="s-postcode">Delivery postcode</label><input id="s-postcode" autocomplete="off"></div>
+        <div><label for="s-city">Delivery city</label><input id="s-city" autocomplete="off"></div>
+        <div class="full"><label for="s-country">Delivery country</label><select id="s-country"><option value="PL">Poland</option><option value="DE">Germany</option><option value="TR">Turkey</option></select></div>
+      </div>
+      <div style="margin-top:12px"><label for="note">Note for the shop (optional)</label><textarea id="note" rows="3"></textarea></div>
+    </div>
+    <div class="panel"><h2 style="font-size:20px;margin-bottom:12px">Your order</h2><div class="sum" id="sums"></div>
+      <p style="margin:16px 0 8px;font-weight:650">Payment</p>
+      <label class="pay"><input type="radio" checked> Demo payment: no card, no money</label>
+      <p class="error" id="problem" role="alert"></p>
+      <button class="button" style="width:100%;margin-top:14px">Place the order</button></div>
+  </form>
+</main>
+<div id="bottom"></div>
+<script src="../shared/catalog.js"></script>
+<script src="../shared/oakline.js"></script>
+<script src="shop.js"></script>
+</body>
+</html>

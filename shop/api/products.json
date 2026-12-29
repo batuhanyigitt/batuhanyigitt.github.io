@@ -1,0 +1,214 @@
+[
+ {
+  "id": 101,
+  "name": "Oak table lamp",
+  "slug": "oak-table-lamp",
+  "permalink": "https://batuhanyigitt.github.io/shop/product/oak-table-lamp.html",
+  "sku": "OH-LAMP-OAK",
+  "short_description": "Solid oak base, linen shade, warm 2700 K bulb included.",
+  "categories": [
+   {
+    "name": "Lighting"
+   }
+  ],
+  "prices": {
+   "price": "23440",
+   "currency_code": "PLN",
+   "currency_minor_unit": 2
+  },
+  "is_in_stock": true,
+  "variations": []
+ },
+ {
+  "id": 102,
+  "name": "Glass kettle 1.7 L",
+  "slug": "glass-kettle",
+  "permalink": "https://batuhanyigitt.github.io/shop/product/glass-kettle.html",
+  "sku": "OH-KETTLE-17",
+  "short_description": "Borosilicate glass, stainless filter, boils 1 L in about 3 minutes.",
+  "categories": [
+   {
+    "name": "Kitchen"
+   }
+  ],
+  "prices": {
+   "price": "18900",
+   "currency_code": "PLN",
+   "currency_minor_unit": 2
+  },
+  "is_in_stock": true,
+  "variations": []
+ },
+ {
+  "id": 103,
+  "name": "Stoneware mug set, 4 pieces",
+  "slug": "stoneware-mug-set",
+  "permalink": "https://batuhanyigitt.github.io/shop/product/stoneware-mug-set.html",
+  "sku": "OH-MUG-SET4",
+  "short_description": "Four 350 ml mugs, glazed inside, dishwasher safe.",
+  "categories": [
+   {
+    "name": "Tableware"
+   }
+  ],
+  "prices": {
+   "price": "9200",
+   "currency_code": "PLN",
+   "currency_minor_unit": 2
+  },
+  "is_in_stock": true,
+  "variations": [
+   {
+    "id": 1031,
+    "attributes": [
+     {
+      "name": "Colour",
+      "value": "Sand"
+     }
+    ],
+    "is_in_stock": true
+   },
+   {
+    "id": 1032,
+    "attributes": [
+     {
+      "name": "Colour",
+      "value": "Charcoal"
+     }
+    ],
+    "is_in_stock": true
+   },
+   {
+    "id": 1033,
+    "attributes": [
+     {
+      "name": "Colour",
+      "value": "Sage"
+     }
+    ],
+    "is_in_stock": false
+   }
+  ]
+ },
+ {
+  "id": 104,
+  "name": "Sencha green tea 250 g",
+  "slug": "sencha-green-tea",
+  "permalink": "https://batuhanyigitt.github.io/shop/product/sencha-green-tea.html",
+  "sku": "OH-TEA-SEN250",
+  "short_description": "Loose-leaf sencha from Shizuoka, first flush.",
+  "categories": [
+   {
+    "name": "Tea"
+   }
+  ],
+  "prices": {
+   "price": "3425",
+   "currency_code": "PLN",
+   "currency_minor_unit": 2
+  },
+  "is_in_stock": true,
+  "variations": []
+ },
+ {
+  "id": 105,
+  "name": "Tea strainer",
+  "slug": "tea-strainer",
+  "permalink": "https://batuhanyigitt.github.io/shop/product/tea-strainer.html",
+  "sku": "OH-STRAINER",
+  "short_description": "Fine stainless mesh that fits every mug.",
+  "categories": [
+   {
+    "name": "Tea"
+   }
+  ],
+  "prices": {
+   "price": "2800",
+   "currency_code": "PLN",
+   "currency_minor_unit": 2
+  },
+  "is_in_stock": true,
+  "variations": []
+ },
+ {
+  "id": 106,
+  "name": "Linen tea towel",
+  "slug": "linen-tea-towel",
+  "permalink": "https://batuhanyigitt.github.io/shop/product/linen-tea-towel.html",
+  "sku": "OH-TOWEL-LIN",
+  "short_description": "Washed linen, 50 × 70 cm, with a hanging loop.",
+  "categories": [
+   {
+    "name": "Kitchen"
+   }
+  ],
+  "prices": {
+   "price": "2900",
+   "currency_code": "PLN",
+   "currency_minor_unit": 2
+  },
+  "is_in_stock": true,
+  "variations": [
+   {
+    "id": 1061,
+    "attributes": [
+     {
+      "name": "Colour",
+      "value": "Natural"
+     }
+    ],
+    "is_in_stock": true
+   },
+   {
+    "id": 1062,
+    "attributes": [
+     {
+      "name": "Colour",
+      "value": "Rust"
+     }
+    ],
+    "is_in_stock": true
+   }
+  ]
+ },
+ {
+  "id": 107,
+  "name": "Ceramic teapot 1 L",
+  "slug": "ceramic-teapot",
+  "permalink": "https://batuhanyigitt.github.io/shop/product/ceramic-teapot.html",
+  "sku": "OH-TEAPOT-1L",
+  "short_description": "Matte glaze, removable steel infuser. Back in February.",
+  "categories": [
+   {
+    "name": "Tea"
+   }
+  ],
+  "prices": {
+   "price": "14900",
+   "currency_code": "PLN",
+   "currency_minor_unit": 2
+  },
+  "is_in_stock": false,
+  "variations": []
+ },
+ {
+  "id": 108,
+  "name": "Walnut serving board",
+  "slug": "walnut-serving-board",
+  "permalink": "https://batuhanyigitt.github.io/shop/product/walnut-serving-board.html",
+  "sku": "OH-BOARD-WAL",
+  "short_description": "Walnut, 45 × 20 cm, finished with food-safe oil.",
+  "categories": [
+   {
+    "name": "Kitchen"
+   }
+  ],
+  "prices": {
+   "price": "11900",
+   "currency_code": "PLN",
+   "currency_minor_unit": 2
+  },
+  "is_in_stock": true,
+  "variations": []
+ }
+]

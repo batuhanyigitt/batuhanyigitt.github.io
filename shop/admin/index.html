@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Shop admin (demo) · Oakline Home</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/figtree@5/index.css">
+<style>
+:root { --side: #23262b; --side-ink: #e6e7e9; --side-muted: #9ea3aa; --side-on: #3a5f8f; --bg: #f2f3f5; --surface: #fff; --ink: #1f2328;
+  --muted: #5c636b; --line: #dcdfe3; --link: #2459a8; --agent: #5b3fb3; --agent-soft: #f1edfd;
+  --text: "Figtree Variable", system-ui, -apple-system, "Segoe UI", sans-serif; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+body { font: 14.5px/1.5 var(--text); color: var(--ink); background: var(--bg); }
+a { color: var(--link); }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.bar { background: #15171a; color: #d6d8db; height: 38px; display: flex; align-items: center; gap: 18px; padding: 0 14px; font-size: 13.5px; }
+.bar a { color: #d6d8db; text-decoration: none; }
+.bar .site { font-weight: 700; color: #fff; }
+.bar .tag { margin-left: auto; background: #f0b849; color: #1f2328; border-radius: 4px; padding: 1px 8px; font-weight: 700; font-size: 12px; }
+.layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); min-height: calc(100vh - 38px); }
+.side { background: var(--side); color: var(--side-ink); padding: 10px 0; }
+.side a { display: flex; justify-content: space-between; align-items: center; color: var(--side-ink); text-decoration: none; padding: 8px 14px; }
+.side a:hover { background: #2e3238; }
+.side a[aria-current="page"] { background: var(--side-on); color: #fff; font-weight: 650; }
+.side .sub { padding-left: 26px; font-size: 13.5px; }
+.side .group { color: var(--side-muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; padding: 14px 14px 4px; }
+.side .count { background: #d63638; color: #fff; border-radius: 999px; font-size: 11.5px; padding: 0 7px; font-weight: 700; }
+.side button { margin: 18px 14px 0; background: transparent; color: var(--side-muted); border: 1px solid #3c4148; border-radius: 4px; padding: 4px 10px; cursor: pointer; font-size: 13px; }
+main { padding: 20px 26px 50px; min-width: 0; }
+h1 { font-size: 23px; font-weight: 500; margin-bottom: 12px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+h2 { font-size: 15px; font-weight: 650; margin-bottom: 10px; }
+.notice { background: var(--surface); border-left: 4px solid #72aee6; padding: 10px 12px; margin-bottom: 16px; box-shadow: 0 1px 1px rgb(0 0 0 / 0.04); }
+.notice.agent { border-left-color: var(--agent); }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 14px 16px; margin-bottom: 16px; }
+.boxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 16px; }
+.stat b { display: block; font-size: 24px; font-weight: 650; }
+.stat span { color: var(--muted); }
+table { width: 100%; border-collapse: collapse; background: var(--surface); }
+.list { border: 1px solid var(--line); }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #eceef0; vertical-align: top; }
+th { font-weight: 650; font-size: 13.5px; }
+tr.link { cursor: pointer; }
+tr.link:hover td { background: #f6f7f9; }
+.num { text-align: right; white-space: nowrap; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.status { display: inline-block; border-radius: 4px; padding: 1px 9px; font-size: 13px; white-space: nowrap; }
+.s-processing { background: #c6e1c6; color: #2c4f12; }
+.s-on-hold { background: #f8dda7; color: #7a5208; }
+.s-completed { background: #c8d7e1; color: #2e4453; }
+.s-cancelled, .s-pending { background: #e5e5e5; color: #555; }
+.origin { display: inline-block; font-size: 12px; border-radius: 4px; padding: 0 6px; background: var(--agent-soft); color: var(--agent); margin-left: 6px; }
+.filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; font-size: 13.5px; }
+.filters a { text-decoration: none; }
+.filters a[aria-current="page"] { color: var(--ink); font-weight: 700; }
+.order { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: start; }
+.cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.cols h3 { font-size: 14px; margin-bottom: 6px; }
+label { display: block; font-weight: 600; font-size: 13px; margin-bottom: 4px; }
+select, input, textarea { border: 1px solid #8c8f94; border-radius: 4px; padding: 5px 8px; background: #fff; width: 100%; }
+.btn { border: 1px solid var(--link); background: var(--link); color: #fff; border-radius: 4px; padding: 6px 12px; cursor: pointer; text-decoration: none; display: inline-block; font-size: 13.5px; }
+.btn.light { background: #f6f7f7; color: var(--link); }
+.notes { list-style: none; display: grid; gap: 10px; }
+.notes li { background: #efefef; border-radius: 4px; padding: 8px 10px; position: relative; }
+.notes li.agent { background: var(--agent-soft); }
+.notes li small { display: block; color: var(--muted); margin-top: 4px; font-size: 12px; }
+.notes li .by { font-weight: 700; color: var(--agent); }
+.review { border-top: 3px solid var(--agent); }
+.risk-high { color: #b32d2e; font-weight: 700; }
+.risk-medium { color: #996800; font-weight: 700; }
+.thumb svg { width: 40px; height: 40px; border-radius: 6px; display: block; }
+.ok { color: #2c6e2f; font-weight: 650; }
+.no { color: #b32d2e; font-weight: 650; }
+.menu-button { display: none; }
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  .side { display: none; }
+  .side.shown { display: block; }
+  .menu-button { display: inline-block; background: transparent; border: 1px solid #555; color: #fff; border-radius: 4px; padding: 0 8px; cursor: pointer; }
+  .order, .cols { grid-template-columns: 1fr; }
+  main { padding: 16px 14px 40px; }
+  .bar { gap: 10px; font-size: 12.5px; padding: 0 10px; }
+  .hide-phone { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="bar"><button class="menu-button" id="menu-button" aria-expanded="false" aria-controls="side">Menu</button>
+  <span class="site">Oakline Home</span><a href="../index.html">Visit the shop</a><a class="hide-phone" href="../../demo.html">AgentReady console</a><a class="hide-phone" href="../../index.html">Portfolio</a>
+  <span class="tag" title="A copy of the screens a shop owner uses, built for this portfolio. It is not WordPress.">Demo admin</span></div>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Admin"></nav>
+  <main id="page"></main>
+</div>
+<script src="../../shared/catalog.js"></script>
+<script src="../../shared/oakline.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
