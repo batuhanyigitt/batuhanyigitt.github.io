@@ -2,6 +2,8 @@
 
 Portfolio of Batuhan Yiğit, applied AI engineer in Poznań. **Live site: https://batuhanyigitt.github.io**
 
+**Contact: abatuhanyigitt@gmail.com** · open to Applied AI Engineer and Forward Deployed Engineer roles, in Poland or remote.
+
 This repository holds only the built website. The source code of the products is private; I walk through it in a call,
 or give read access to the private repositories, on request.
 
