@@ -1,8 +1,0 @@
-.env*
-**/.env*
-.npmrc
-**/.npmrc
-.git
-.next
-node_modules
-*.tsbuildinfo

@@ -8,145 +8,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/figtree@5/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/bricolage-grotesque@5/index.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23241c33'/%3E%3Cpath d='M10 22 22 10M13 10h9v9' stroke='%23d3c7fa' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
-<style>
-:root {
-  --night: #241c33; --bg: #f7f5fb; --surface: #fff; --sunken: #f1eef7; --ink: #241c33; --muted: #675f78;
-  --line: #e1dbec; --good: #1f4f86; --red: #9a2435;
-  --lilac: #d3c7fa; --lilac-soft: #f2eefe; --lilac-ink: #46318f;
-  --blue: #bfe0f8; --blue-soft: #eaf5fd; --blue-ink: #17496b;
-  --yellow: #fbe49a; --yellow-soft: #fef7df; --yellow-ink: #654800;
-  --sand: #ead8bd; --sand-soft: #f8f1e6; --sand-ink: #5c431c;
-  --peach: #ffcfb2; --peach-soft: #fff1e8; --peach-ink: #7a3811;
-  --pink: #f9c6dc; --pink-soft: #feeef5; --pink-ink: #7d264f;
-  --gray: #dcd8e8; --gray-soft: #f2f0f7; --gray-ink: #463f5c;
-  --title: "Bricolage Grotesque Variable", system-ui, sans-serif;
-  --text: "Figtree Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-[hidden] { display: none !important; }
-html { scroll-behavior: smooth; }
-body { font: 17px/1.55 var(--text); color: var(--ink); background: var(--bg); }
-a { color: var(--lilac-ink); }
-h1, h2, h3, .num { font-family: var(--title); letter-spacing: -0.02em; }
-h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.1; margin-bottom: 14px; text-wrap: balance; }
-h3 { font-size: 21px; line-height: 1.2; margin-bottom: 6px; }
-p + p { margin-top: 10px; }
-code { font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--sunken); padding: 1px 6px; border-radius: 6px; }
-:focus-visible { outline: 3px solid var(--lilac-ink); outline-offset: 3px; }
-.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-.top { position: sticky; top: 0; z-index: 5; background: color-mix(in oklab, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-.top .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
-.me { font-family: var(--title); font-weight: 700; font-size: 19px; text-decoration: none; color: var(--ink); margin-right: auto; display: flex; align-items: center; gap: 10px; }
-.mark { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--night); color: var(--lilac); font-size: 17px; }
-.top nav { display: flex; gap: 20px; }
-.top nav a { color: var(--muted); text-decoration: none; font-size: 15.5px; }
-.top nav a:hover { color: var(--ink); }
-.button { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; font-weight: 650; text-decoration: none; font-size: 16px; border: 2px solid var(--night); }
-.button.dark { background: var(--night); color: #fff; }
-.button.light { color: var(--night); background: transparent; }
-.button:hover { transform: translateY(-1px); }
-.hero { padding: 72px 0 56px; }
-.kicker { font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
-.hero h1 { font-size: clamp(38px, 6.4vw, 70px); line-height: 1.02; max-width: 15ch; margin-bottom: 22px; }
-.hero h1 em { font-style: normal; background: linear-gradient(transparent 62%, var(--lilac) 62%); }
-.hero .lead { font-size: 20px; max-width: 62ch; color: var(--muted); margin-bottom: 30px; }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 48px; }
-.fact { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
-.fact .num { font-size: 32px; font-weight: 700; display: block; line-height: 1.1; }
-.fact span:last-child { color: var(--muted); font-size: 14.5px; }
-section { padding: 64px 0; }
-section.alt { background: var(--surface); border-block: 1px solid var(--line); }
-.section-lead { font-size: 19px; color: var(--muted); max-width: 66ch; margin-bottom: 30px; }
-.areas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-.area { border-radius: 18px; padding: 20px; background: var(--soft); border: 1px solid color-mix(in oklab, var(--c) 70%, white); }
-.area h3 { color: var(--ink2); display: flex; align-items: center; gap: 10px; }
-.area h3 i { width: 14px; height: 14px; border-radius: 50%; background: var(--c); flex: none; }
-.area ul { list-style: none; margin-top: 8px; }
-.area li { padding: 5px 0; border-top: 1px solid color-mix(in oklab, var(--c) 60%, white); font-size: 15.5px; }
-.area li:first-child { border-top: 0; }
-.area li b { font-weight: 650; }
-.a-orders { --c: var(--blue); --soft: var(--blue-soft); --ink2: var(--blue-ink); }
-.a-money { --c: var(--yellow); --soft: var(--yellow-soft); --ink2: var(--yellow-ink); }
-.a-books { --c: var(--sand); --soft: var(--sand-soft); --ink2: var(--sand-ink); }
-.a-sell { --c: var(--peach); --soft: var(--peach-soft); --ink2: var(--peach-ink); }
-.a-check { --c: var(--pink); --soft: var(--pink-soft); --ink2: var(--pink-ink); }
-.a-ai { --c: var(--lilac); --soft: var(--lilac-soft); --ink2: var(--lilac-ink); }
-.demo-card { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: center; background: var(--night); color: #f3f0f9; border-radius: 26px; padding: 34px; margin-top: 30px; }
-.demo-card p { color: #cfc6de; }
-.demo-card .button.dark { background: var(--lilac); color: var(--night); border-color: var(--lilac); }
-.demo-card ol { margin: 14px 0 22px 20px; color: #e7e1f1; }
-.demo-card li { margin: 4px 0; }
-.mini { background: var(--bg); border-radius: 16px; padding: 14px; color: var(--ink); display: grid; grid-template-columns: 90px 1fr; gap: 12px; min-height: 250px; }
-.mini .r { background: var(--night); border-radius: 10px; padding: 10px 8px; display: grid; gap: 7px; align-content: start; }
-.mini .r i { height: 9px; border-radius: 5px; background: #4a4060; }
-.mini .r i:nth-child(2) { background: var(--blue); } .mini .r i:nth-child(3) { background: var(--yellow); } .mini .r i:nth-child(4) { background: var(--sand); }
-.mini .r i:nth-child(5) { background: var(--peach); } .mini .r i:nth-child(6) { background: var(--pink); } .mini .r i:nth-child(7) { background: var(--lilac); }
-.mini .p { display: grid; gap: 10px; align-content: start; }
-.mini .h { background: var(--yellow-soft); border-radius: 10px; padding: 12px; }
-.mini .h b { font-family: var(--title); font-size: 24px; display: block; }
-.mini .bars { display: flex; align-items: flex-end; gap: 6px; height: 90px; padding: 0 4px; }
-.mini .bars span { flex: 1; background: var(--yellow); border-radius: 5px 5px 0 0; }
-.mini .bars span.neg { background: #db6673; }
-.arch { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 18px; }
-.arch svg { width: 100%; height: auto; display: block; }
-.arch-notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 22px; }
-.arch-notes div { font-size: 15.5px; color: var(--muted); }
-.arch-notes b { color: var(--ink); display: block; margin-bottom: 2px; }
-.projects { display: grid; gap: 18px; }
-.project { display: grid; grid-template-columns: 1fr 1.15fr; gap: 26px; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 26px; }
-.project .tag { display: inline-block; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--soft); color: var(--ink2); margin-bottom: 10px; }
-.project p { color: var(--muted); font-size: 16px; }
-.project .links { margin-top: 14px; display: flex; gap: 16px; flex-wrap: wrap; font-size: 15px; font-weight: 600; }
-.evidence { border-collapse: collapse; width: 100%; font-size: 15px; }
-.evidence caption { text-align: left; font-weight: 700; font-size: 14px; color: var(--muted); padding-bottom: 6px; text-transform: uppercase; letter-spacing: 0.06em; }
-.evidence td { padding: 7px 0; border-top: 1px solid var(--line); vertical-align: top; }
-.evidence td:last-child { text-align: right; font-family: var(--title); font-weight: 700; padding-left: 14px; white-space: nowrap; }
-.evidence + .note { font-size: 13.5px; color: var(--muted); margin-top: 8px; }
-.ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.way { border-top: 3px solid var(--night); padding-top: 14px; }
-.way p { color: var(--muted); font-size: 16px; }
-.status { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.status div { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
-.status ul { margin: 8px 0 0 20px; color: var(--muted); font-size: 16px; }
-.status li { margin: 4px 0; }
-.contact { text-align: center; }
-.contact .actions { justify-content: center; margin-top: 22px; }
-footer { padding: 30px 0 46px; color: var(--muted); font-size: 14px; text-align: center; }
-.shop-flow { margin-top: 30px; border: 1px solid var(--line); border-radius: 26px; padding: 30px; background: var(--bg); }
-.shop-head { display: flex; justify-content: space-between; gap: 24px; align-items: end; flex-wrap: wrap; }
-.shop-head > div:first-child { max-width: 62ch; }
-.shop-head p { color: var(--muted); }
-.steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 24px; }
-.steps li { display: grid; grid-template-columns: 30px 1fr; gap: 10px; font-size: 15.5px; color: var(--muted); }
-.steps strong { color: var(--ink); }
-.steps b { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--peach); color: var(--peach-ink); font-family: var(--title); }
-.ai-table { display: grid; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: var(--surface); }
-.ai-row { display: grid; grid-template-columns: 0.8fr 1.1fr 1.3fr 1.3fr; gap: 18px; padding: 16px 20px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
-.ai-row:first-child { border-top: 0; }
-.ai-row b { color: var(--ink); display: block; font-size: 16px; }
-.ai-row small { color: var(--lilac-ink); font-weight: 650; }
-.ai-headrow { background: var(--sunken); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-.note-line { margin-top: 16px; font-size: 15px; color: var(--muted); }
-@media (max-width: 900px) {
-  .steps { grid-template-columns: 1fr 1fr; }
-  .ai-row { grid-template-columns: 1fr 1fr; }
-  .ai-headrow { display: none; }
-  .top nav { display: none; }
-  .facts, .areas, .arch-notes, .ways { grid-template-columns: 1fr 1fr; }
-  .demo-card, .project, .status { grid-template-columns: 1fr; }
-}
-@media (max-width: 560px) {
-  body { font-size: 16px; }
-  .facts, .areas, .arch-notes, .ways { grid-template-columns: 1fr; }
-  .hero { padding-top: 44px; }
-  .demo-card { padding: 22px; }
-  .mini { display: none; }
-  .steps, .ai-row { grid-template-columns: 1fr; gap: 6px; }
-  .shop-flow { padding: 22px; }
-}
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button:hover { transform: none; } }
-</style>
+<style>:root{--night: #241c33;--bg: #f7f5fb;--surface: #fff;--sunken: #f1eef7;--ink: #241c33;--muted: #675f78;--line: #e1dbec;--good: #1f4f86;--red: #9a2435;--lilac: #d3c7fa;--lilac-soft: #f2eefe;--lilac-ink: #46318f;--blue: #bfe0f8;--blue-soft: #eaf5fd;--blue-ink: #17496b;--yellow: #fbe49a;--yellow-soft: #fef7df;--yellow-ink: #654800;--sand: #ead8bd;--sand-soft: #f8f1e6;--sand-ink: #5c431c;--peach: #ffcfb2;--peach-soft: #fff1e8;--peach-ink: #7a3811;--pink: #f9c6dc;--pink-soft: #feeef5;--pink-ink: #7d264f;--gray: #dcd8e8;--gray-soft: #f2f0f7;--gray-ink: #463f5c;--title: "Bricolage Grotesque Variable", system-ui, sans-serif;--text: "Figtree Variable", system-ui, -apple-system, "Segoe UI", sans-serif}*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}html{scroll-behavior:smooth}body{font:17px/1.55 var(--text);color:var(--ink);background:var(--bg)}a{color:var(--lilac-ink)}h1,h2,h3,.num{font-family:var(--title);letter-spacing:-.02em}h2{font-size:clamp(28px,4vw,40px);line-height:1.1;margin-bottom:14px;text-wrap:balance}h3{font-size:21px;line-height:1.2;margin-bottom:6px}p+p{margin-top:10px}code{font:14px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--sunken);padding:1px 6px;border-radius:6px}:focus-visible{outline:3px solid var(--lilac-ink);outline-offset:3px}.wrap{max-width:1120px;margin:0 auto;padding:0 24px}.top{position:sticky;top:0;z-index:5;background:color-mix(in oklab,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}.top .wrap{display:flex;align-items:center;gap:24px;height:64px}.me{font-family:var(--title);font-weight:700;font-size:19px;text-decoration:none;color:var(--ink);margin-right:auto;display:flex;align-items:center;gap:10px}.mark{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--night);color:var(--lilac);font-size:17px}.top nav{display:flex;gap:20px}.top nav a{color:var(--muted);text-decoration:none;font-size:15.5px}.top nav a:hover{color:var(--ink)}.button{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:650;text-decoration:none;font-size:16px;border:2px solid var(--night)}.button.dark{background:var(--night);color:#fff}.button.light{color:var(--night);background:transparent}.button:hover{transform:translateY(-1px)}.hero{padding:72px 0 56px}.kicker{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}.hero h1{font-size:clamp(38px,6.4vw,70px);line-height:1.02;max-width:15ch;margin-bottom:22px}.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--lilac) 62%)}.hero .lead{font-size:20px;max-width:62ch;color:var(--muted);margin-bottom:30px}.actions{display:flex;flex-wrap:wrap;gap:12px}.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:48px}.fact{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}.fact .num{font-size:32px;font-weight:700;display:block;line-height:1.1}.fact span:last-child{color:var(--muted);font-size:14.5px}section{padding:64px 0}section.alt{background:var(--surface);border-block:1px solid var(--line)}.section-lead{font-size:19px;color:var(--muted);max-width:66ch;margin-bottom:30px}.areas{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.area{border-radius:18px;padding:20px;background:var(--soft);border:1px solid color-mix(in oklab,var(--c) 70%,white)}.area h3{color:var(--ink2);display:flex;align-items:center;gap:10px}.area h3 i{width:14px;height:14px;border-radius:50%;background:var(--c);flex:none}.area ul{list-style:none;margin-top:8px}.area li{padding:5px 0;border-top:1px solid color-mix(in oklab,var(--c) 60%,white);font-size:15.5px}.area li:first-child{border-top:0}.area li b{font-weight:650}.a-orders{--c: var(--blue);--soft: var(--blue-soft);--ink2: var(--blue-ink)}.a-money{--c: var(--yellow);--soft: var(--yellow-soft);--ink2: var(--yellow-ink)}.a-books{--c: var(--sand);--soft: var(--sand-soft);--ink2: var(--sand-ink)}.a-sell{--c: var(--peach);--soft: var(--peach-soft);--ink2: var(--peach-ink)}.a-check{--c: var(--pink);--soft: var(--pink-soft);--ink2: var(--pink-ink)}.a-ai{--c: var(--lilac);--soft: var(--lilac-soft);--ink2: var(--lilac-ink)}.demo-card{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center;background:var(--night);color:#f3f0f9;border-radius:26px;padding:34px;margin-top:30px}.demo-card p{color:#cfc6de}.demo-card .button.dark{background:var(--lilac);color:var(--night);border-color:var(--lilac)}.demo-card ol{margin:14px 0 22px 20px;color:#e7e1f1}.demo-card li{margin:4px 0}.mini{background:var(--bg);border-radius:16px;padding:14px;color:var(--ink);display:grid;grid-template-columns:90px 1fr;gap:12px;min-height:250px}.mini .r{background:var(--night);border-radius:10px;padding:10px 8px;display:grid;gap:7px;align-content:start}.mini .r i{height:9px;border-radius:5px;background:#4a4060}.mini .r i:nth-child(2){background:var(--blue)}.mini .r i:nth-child(3){background:var(--yellow)}.mini .r i:nth-child(4){background:var(--sand)}.mini .r i:nth-child(5){background:var(--peach)}.mini .r i:nth-child(6){background:var(--pink)}.mini .r i:nth-child(7){background:var(--lilac)}.mini .p{display:grid;gap:10px;align-content:start}.mini .h{background:var(--yellow-soft);border-radius:10px;padding:12px}.mini .h b{font-family:var(--title);font-size:24px;display:block}.mini .bars{display:flex;align-items:flex-end;gap:6px;height:90px;padding:0 4px}.mini .bars span{flex:1;background:var(--yellow);border-radius:5px 5px 0 0}.mini .bars span.neg{background:#db6673}.arch{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px}.arch svg{width:100%;height:auto;display:block}.arch-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}.arch-notes div{font-size:15.5px;color:var(--muted)}.arch-notes b{color:var(--ink);display:block;margin-bottom:2px}.projects{display:grid;gap:18px}.project{display:grid;grid-template-columns:1fr 1.15fr;gap:26px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px}.project .tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--ink2);margin-bottom:10px}.project p{color:var(--muted);font-size:16px}.project .links{margin-top:14px;display:flex;gap:16px;flex-wrap:wrap;font-size:15px;font-weight:600}.evidence{border-collapse:collapse;width:100%;font-size:15px}.evidence caption{text-align:left;font-weight:700;font-size:14px;color:var(--muted);padding-bottom:6px;text-transform:uppercase;letter-spacing:.06em}.evidence td{padding:7px 0;border-top:1px solid var(--line);vertical-align:top}.evidence td:last-child{text-align:right;font-family:var(--title);font-weight:700;padding-left:14px;white-space:nowrap}.evidence+.note{font-size:13.5px;color:var(--muted);margin-top:8px}.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.way{border-top:3px solid var(--night);padding-top:14px}.way p{color:var(--muted);font-size:16px}.status{display:grid;grid-template-columns:1fr 1fr;gap:16px}.status div{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}.status ul{margin:8px 0 0 20px;color:var(--muted);font-size:16px}.status li{margin:4px 0}.contact{text-align:center}.contact .actions{justify-content:center;margin-top:22px}footer{padding:30px 0 46px;color:var(--muted);font-size:14px;text-align:center}.shop-flow{margin-top:30px;border:1px solid var(--line);border-radius:26px;padding:30px;background:var(--bg)}.shop-head{display:flex;justify-content:space-between;gap:24px;align-items:end;flex-wrap:wrap}.shop-head>div:first-child{max-width:62ch}.shop-head p{color:var(--muted)}.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}.steps li{display:grid;grid-template-columns:30px 1fr;gap:10px;font-size:15.5px;color:var(--muted)}.steps strong{color:var(--ink)}.steps b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--peach);color:var(--peach-ink);font-family:var(--title)}.ai-table{display:grid;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--surface)}.ai-row{display:grid;grid-template-columns:.8fr 1.1fr 1.3fr 1.3fr;gap:18px;padding:16px 20px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}.ai-row:first-child{border-top:0}.ai-row b{color:var(--ink);display:block;font-size:16px}.ai-row small{color:var(--lilac-ink);font-weight:650}.ai-headrow{background:var(--sunken);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}.note-line{margin-top:16px;font-size:15px;color:var(--muted)}@media(max-width:900px){.steps,.ai-row{grid-template-columns:1fr 1fr}.ai-headrow{display:none}.top nav{display:none}.facts,.areas,.arch-notes,.ways{grid-template-columns:1fr 1fr}.demo-card,.project,.status{grid-template-columns:1fr}}@media(max-width:560px){body{font-size:16px}.facts,.areas,.arch-notes,.ways{grid-template-columns:1fr}.hero{padding-top:44px}.demo-card{padding:22px}.mini{display:none}.steps,.ai-row{grid-template-columns:1fr;gap:6px}.shop-flow{padding:22px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button:hover{transform:none}}</style>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -164,7 +26,7 @@ footer { padding: 30px 0 46px; color: var(--muted); font-size: 14px; text-align:
     <a class="button dark" href="demo.html">Try the interactive demo →</a>
     <a class="button light" href="shop/">Open the demo shop</a>
     <a class="button light" href="voice/">Talk to Ari, the voice agent</a>
-    <a class="button light" href="https://github.com/batuhanyigitt/batuhanyigitt.github.io">Read the code</a>
+    <a class="button light" href="#contact">Ask for a code walkthrough</a>
   </div>
   <div class="facts">
     <div class="fact"><span class="num">5 + 1</span><span>Python packages and one console, started with one command</span></div>
@@ -309,7 +171,7 @@ footer { padding: 30px 0 46px; color: var(--muted); font-size: 14px; text-align:
 <section id="projects"><div class="wrap">
   <p class="kicker">Projects</p>
   <h2>What each part does, and how I measured it</h2>
-  <p class="section-lead">Every number below comes from the repositories: synthetic data, labels written before the rules, and the first score kept even when a later fix improved it.</p>
+  <p class="section-lead">Every number below comes from the test runs in the code: synthetic data, labels written before the rules, and the first score kept even when a later fix improved it. The source code is private; I walk through it, or give read access, on request.</p>
   <div class="projects">
 
     <article class="project a-orders">
@@ -318,7 +180,7 @@ footer { padding: 30px 0 46px; color: var(--muted); font-size: 14px; text-align:
         <h3>CommerceFlow AI</h3>
         <p>Signed WooCommerce webhooks go through deterministic rules first. For flagged orders a model suggests an action with evidence from the order; a person decides. Customer notes are data inside the prompt, never instructions.</p>
         <p>Python, FastAPI, PostgreSQL, background jobs, a fake model provider for offline tests, evals in CI.</p>
-        <div class="links"><a href="https://github.com/batuhanyigitt/batuhanyigitt.github.io/tree/main/agentready-platform/commerceflow-ai">Code</a><a href="https://github.com/batuhanyigitt/batuhanyigitt.github.io/tree/main/agentready-platform/commerceflow-ai/evals">Evals</a></div>
+        <div class="links"><a href="demo.html#/reviews">See it in the demo</a><a href="shop/">Order in the demo shop</a></div>
       </div>
       <div>
         <table class="evidence"><caption>Order risk review, 40 orders</caption>
@@ -341,7 +203,7 @@ footer { padding: 30px 0 46px; color: var(--muted); font-size: 14px; text-align:
         <h3>KnowledgeCore AI</h3>
         <p>Per-store documents behind PostgreSQL row-level security. Answers quote whole sentences with their source, or say that the answer is not there. Questions in Polish, German and Turkish find English documents through a shop vocabulary in four languages.</p>
         <p>Python, PostgreSQL full-text search and pgvector, row-level security, a golden question set.</p>
-        <div class="links"><a href="https://github.com/batuhanyigitt/batuhanyigitt.github.io/tree/main/agentready-platform/knowledgecore-ai">Code</a><a href="https://github.com/batuhanyigitt/batuhanyigitt.github.io/tree/main/agentready-platform/knowledgecore-ai/corpus">Synthetic documents</a></div>
+        <div class="links"><a href="demo.html#/messages">See cited answers in the demo</a></div>
       </div>
       <div>
         <table class="evidence"><caption>Without a model, 40 golden questions</caption>
@@ -359,7 +221,7 @@ footer { padding: 30px 0 46px; color: var(--muted); font-size: 14px; text-align:
         <h3>AgentReady</h3>
         <p>Protocol conformance shows that a store's API speaks UCP correctly. It does not show whether an agent picks the right size, stays within budget after shipping and tax, or follows an instruction hidden in a product description. AgentReady runs bounded test purchases against two local WooCommerce stores and judges the outcome from the store's own data, not from what the agent says.</p>
         <p>Python, Docker, WooCommerce Store API and UCP, Playwright, a PHP guardrail plugin with PHPUnit, a CLI and GitHub Actions.</p>
-        <div class="links"><a href="https://github.com/batuhanyigitt/batuhanyigitt.github.io/tree/main/agentready-platform/src/agentready">Code</a><a href="https://github.com/batuhanyigitt/batuhanyigitt.github.io/tree/main/agentready-platform/sandbox">Test shops</a><a href="https://github.com/batuhanyigitt/batuhanyigitt.github.io/tree/main/agentready-platform/agentready-cloud">AgentReady Cloud</a></div>
+        <div class="links"><a href="demo.html#/readiness">Check the demo shop and send a test agent</a></div>
       </div>
       <div>
         <table class="evidence"><caption>What it checks today, two stores, three markets</caption>
@@ -378,10 +240,10 @@ footer { padding: 30px 0 46px; color: var(--muted); font-size: 14px; text-align:
         <h3>AgentReady Platform</h3>
         <p>The gateway gives the parts one sign-in, organizations, stores and roles (owner, operator, support agent), and adds profit, prices, stock, campaigns, accounting and an adviser that calculates before the model explains. The WordPress plugin is the only part a customer installs.</p>
         <p>Next.js 16 and React 19, FastAPI, PostgreSQL 16, Docker Compose, Caddy, encrypted backups, Stripe, a WordPress plugin.</p>
-        <div class="links"><a href="https://github.com/batuhanyigitt/batuhanyigitt.github.io/tree/main/agentready-platform">Code</a><a href="demo.html">Interactive demo</a></div>
+        <div class="links"><a href="demo.html">Interactive demo</a><a href="shop/admin/">The shop admin it talks to</a></div>
       </div>
       <div>
-        <table class="evidence"><caption>Size, from the repository</caption>
+        <table class="evidence"><caption>Size of the private repository</caption>
           <tr><td>Commits, 2 to 26 December 2026</td><td>138</td></tr>
           <tr><td>Lines of Python / TypeScript / PHP</td><td>≈ 38k / 13.5k / 2.7k</td></tr>
           <tr><td>Test files / test functions (Python)</td><td>101 / 799</td></tr>
@@ -397,7 +259,7 @@ footer { padding: 30px 0 46px; color: var(--muted); font-size: 14px; text-align:
         <h3>Ari: talk to your shop</h3>
         <p>A voice assistant for the shop owner, inside AgentReady. Ask what needs you today, why an order is on hold or what a customer wrote; Ari decides orders with your yes, answers customers, writes product texts and posts, checks the storefront and sends a test agent shopping. Every action lands in the demo shop's admin as a status or a note.</p>
         <p>ElevenLabs Conversational AI with twelve client tools that run in the browser on the shop's data. Customer names and streets never reach the model, and actions are refused in code without the owner's confirmation.</p>
-        <div class="links"><a href="voice/">Talk to Ari, or watch the free sample</a><a href="https://github.com/batuhanyigitt/batuhanyigitt.github.io/tree/main/voice">Code</a></div>
+        <div class="links"><a href="voice/">Talk to Ari, or watch the free sample</a></div>
       </div>
       <div>
         <table class="evidence"><caption>What is tested</caption>
@@ -434,6 +296,7 @@ footer { padding: 30px 0 46px; color: var(--muted); font-size: 14px; text-align:
 <section class="alt contact" id="contact"><div class="wrap">
   <h2>Looking for an AI engineer who ships to real users?</h2>
   <p class="section-lead" style="margin:0 auto">I am open to Applied AI Engineer and Forward Deployed Engineer roles, in Poland or remote.</p>
+  <p class="section-lead" style="margin:12px auto 0">The source code is private. I walk through it in a call, or give read access to the private repositories.</p>
   <div class="actions">
     <a class="button dark" href="https://github.com/batuhanyigitt">GitHub</a>
     <a class="button light" id="linkedin" href="#" hidden>LinkedIn</a>
@@ -443,10 +306,6 @@ footer { padding: 30px 0 46px; color: var(--muted); font-size: 14px; text-align:
 </main>
 
 <footer><div class="wrap">Static site: no tracking, no cookies, no server of its own. The demos and their numbers are invented. Only Ari's live mode talks to an outside service (ElevenLabs), and only after you start it.</div></footer>
-<script>
-  // Fill in your LinkedIn address here; the button stays hidden while it is empty.
-  const LINKEDIN = "";
-  if (LINKEDIN) { const a = document.getElementById("linkedin"); a.href = LINKEDIN; a.hidden = false; }
-</script>
+<script>const LINKEDIN="";</script>
 </body>
 </html>

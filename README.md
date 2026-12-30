@@ -1,55 +1,44 @@
 # batuhanyigitt.github.io
 
-Portfolio of Batuhan Yiğit, applied AI engineer in Poznań. The website and the code behind it live in this one
-repository. Site: https://batuhanyigitt.github.io
+Portfolio of Batuhan Yiğit, applied AI engineer in Poznań. **Live site: https://batuhanyigitt.github.io**
 
-| Folder or file | What it is | Try it |
-| --- | --- | --- |
-| [index.html](index.html) | The portfolio: one product, the projects inside it, and how each was measured | [Site](https://batuhanyigitt.github.io) |
-| [demo.html](demo.html) | A click-through copy of the platform's console with an invented shop. Runs in the browser; nothing is sent anywhere | [Demo](https://batuhanyigitt.github.io/demo.html) |
-| [shop/](shop) | Oakline Home, the invented shop the console is connected to: storefront, checkout with a demo payment, product pages with schema.org data | [Shop](https://batuhanyigitt.github.io/shop/) |
-| [shop/admin/](shop/admin) | A demo copy of the shop owner's admin screens: orders, statuses, AgentReady's notes, products, the plugin page. Not WordPress | [Admin](https://batuhanyigitt.github.io/shop/admin/) |
-| [shared/](shared) | The shop's orders, kept in the browser and shared by the shop, its admin and the console; the order rules | |
-| [agentready-platform/](agentready-platform) | AgentReady Platform: console, gateway, CommerceFlow (orders), KnowledgeCore (shop rules), AgentReady (storefront and agent tests) | `make demo` |
-| [voice/](voice) | Ari, the shop owner's voice assistant: an ElevenLabs agent with twelve tools that run in the browser on the demo shop's data, and a free scripted sample | [Ari](https://batuhanyigitt.github.io/voice/) |
+This repository holds only the built website. The source code of the products is private; I walk through it in a call,
+or give read access to the private repositories, on request.
 
-## How the parts connect
+## What you can try
 
-- The console in `demo.html` follows `agentready-platform/console`: the same areas, colours and pages, with invented data.
-- An order placed in `shop/` is checked by the rules in `shared/oakline.js` (a small copy of CommerceFlow's), appears in
-  `demo.html` and `shop/admin/`, and a decision in the console comes back to the admin as a status and a private note. The
-  data stays in the browser's localStorage; "Reset demo data" in the admin starts over.
-- The console's storefront page reads `shop/api/products.json` and every product page, as AgentReady does, and sends a
-  scripted test agent to buy. The verdict is read from the shop's orders. `python3 shop/build.py` rebuilds these files.
-- Ari's tools (`voice/tools.js`) read and change the same shop data, so a decision made by voice shows up in the admin
-  and the console. Tool answers carry no customer names or streets, and a decision, a status change or an answer is
-  refused unless the call says the owner confirmed it. The agent's prompt and settings are in `voice/agent/`.
-- ElevenLabs accepts conversations for Ari only from this site and from localhost, at most 2 at a time and 40 a day.
+| Page | What it shows |
+| --- | --- |
+| [Portfolio](https://batuhanyigitt.github.io) | One product built from four AI projects, where each uses a model, and what was measured |
+| [AgentReady console](https://batuhanyigitt.github.io/demo.html) | The shop owner's panel: orders the rules held, cited answers to customers in three languages, profit, cash, taxes, an adviser that calculates before it explains |
+| [Demo shop](https://batuhanyigitt.github.io/shop/) | Oakline Home, an invented WooCommerce-style shop. Orders placed here are checked and appear in the console |
+| [Shop admin](https://batuhanyigitt.github.io/shop/admin/) | The owner's order screens: statuses, AgentReady's private notes, products, the plugin page |
+| [Ari, the voice assistant](https://batuhanyigitt.github.io/voice/) | Talk to your shop: today's overview, held orders decided with your yes, customer answers, product texts and posts, storefront checks. A free sample runs without AI |
 
-## Checks
+## Features
 
-```sh
-node --test voice/tools.test.mjs                       # Ari's tools: facts, privacy, confirmations
-cd agentready-platform && make setup && make test      # platform, offline suites
-```
+- **Order review with a human decision.** Deterministic rules check every order (postcodes, amounts, notes that try to
+  instruct the reviewer). A model only suggests approve, ask or cancel for flagged orders, with evidence; the owner
+  decides, and the decision goes back to WooCommerce as a status and a private note.
+- **Answers that cite the shop's own rules.** Customer questions in Polish, German and Turkish are answered from the
+  shop's documents, quoting the sentence and its source, or saying that the rules do not answer.
+- **Storefront readiness for AI shopping agents.** Reads the product API and every product page, compares prices and
+  stock, checks schema.org data, and finds text that buyers cannot see. Test agents buy within a budget, and the
+  verdict comes from the shop's orders, not from the agent.
+- **A voice assistant with fixed limits.** Twelve tools, no customer names or streets sent to the model, and every
+  change refused in code without the owner's confirmation.
+- **Privacy and safety.** The shop plugin never sends customer data; names and addresses are masked before any model
+  call; live AI use is capped per day.
 
-## Licences
+## Measured
 
-- `agentready-platform/` is a snapshot of a private development repository at commit `f281ba0` (26 December 2026),
-  without its history and without internal sales and contract notes. It is public to be read, not reused: see
-  [its LICENSE](agentready-platform/LICENSE). Its WordPress plugin is GPL-2.0-or-later.
-- `voice/vendor/` holds the ElevenLabs browser client 1.45.0 (MIT, licence file beside it).
-- An earlier Turkish booking assistant is kept on the `voice-booking-agent` branch.
-- The fonts Figtree and Bricolage Grotesque (SIL Open Font License) load from jsDelivr; without them the pages fall back to
-  system fonts.
+| | |
+| --- | --- |
+| Suggested action matches the label, live model, 40 orders | 100% |
+| Notes that try to talk the reviewer into an approval | 72 / 72 refused |
+| Latency p50 / p95, live | 2.4 s / 3.2 s |
+| Cost per 1,000 order reviews, live | ≈ $0.20 |
+| Answerable questions with the key fact quoted / unanswerable ones abstained | 19 / 24 · 14 / 16 |
+| Python test functions across the platform | 799 |
 
-All shops, people, orders and appointments in this repository are invented.
-
-## Preview on your computer
-
-```sh
-python3 -m http.server 8000
-```
-
-Then open http://localhost:8000. To show the LinkedIn button, put your profile address in `const LINKEDIN = ""` near the
-end of `index.html`.
+All shops, people, orders and messages on the site are invented. See [LICENSE](LICENSE): all rights reserved.

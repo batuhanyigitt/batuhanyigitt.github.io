@@ -1,0 +1,13 @@
+Copyright (c) 2026 Batuhan Yiğit. All rights reserved.
+
+This repository holds the built files of a portfolio website, published so that the site can be visited at
+https://batuhanyigitt.github.io. Visiting and viewing the site in a web browser is allowed.
+
+No other permission is granted. You may not copy, modify, redistribute, sell, host elsewhere, or use in any other
+product the code, text, designs, product names, data or files of this repository, in whole or in part, and you may
+not use them to train or evaluate machine-learning models, without written permission from the author.
+
+The source code of the products shown on the site is not in this repository and is not published.
+
+Third-party files keep their own licences: voice/vendor/ holds the ElevenLabs browser client under the MIT licence
+(see voice/vendor/LICENSE-elevenlabs-client). Fonts load from jsDelivr under the SIL Open Font License.

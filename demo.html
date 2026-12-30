@@ -8,179 +8,10 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/figtree@5/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/bricolage-grotesque@5/index.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23241c33'/%3E%3Cpath d='M10 22 22 10M13 10h9v9' stroke='%23d3c7fa' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
-<style>
-/* Tokens copied from console/app/globals.css of agentready-platform */
-:root {
-  color-scheme: light;
-  --night: #241c33; --bg: #f7f5fb; --surface: #fff; --sunken: #f1eef7; --raised: #e9e4f3; --ink: #241c33; --muted: #675f78;
-  --line: #e1dbec; --line-strong: #9d94b0; --good: #1f4f86; --good-soft: #e3effc; --amber: #6b4a00; --amber-soft: #fdefc4;
-  --red: #9a2435; --red-soft: #fde4e6; --chart-up: #5b82da; --chart-down: #db6673; --shadow: 0 10px 30px rgb(36 28 51 / 0.16);
-  --radius: 16px;
-  --title: "Bricolage Grotesque Variable", system-ui, sans-serif;
-  --text: "Figtree Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --area: #d3c7fa; --area-soft: #f2eefe; --area-ink: #46318f;
-}
-[data-area="home"], [data-area="ai"] { --area: #d3c7fa; --area-soft: #f2eefe; --area-ink: #46318f; }
-[data-area="orders"] { --area: #bfe0f8; --area-soft: #eaf5fd; --area-ink: #17496b; }
-[data-area="money"] { --area: #fbe49a; --area-soft: #fef7df; --area-ink: #654800; }
-[data-area="books"] { --area: #ead8bd; --area-soft: #f8f1e6; --area-ink: #5c431c; }
-[data-area="sell"] { --area: #ffcfb2; --area-soft: #fff1e8; --area-ink: #7a3811; }
-[data-area="check"] { --area: #f9c6dc; --area-soft: #feeef5; --area-ink: #7d264f; }
-[data-area="settings"] { --area: #dcd8e8; --area-soft: #f2f0f7; --area-ink: #463f5c; }
-:root, [data-area] { --accent: var(--area-ink); --accent-soft: var(--area-soft); --button: var(--night); --on-button: #fff; }
-[data-theme="dark"] {
-  color-scheme: dark; --bg: #1f1a29; --surface: #292336; --sunken: #231d2f; --raised: #362e46; --ink: #f0ecf7; --muted: #b7adc9;
-  --line: #3b334b; --line-strong: #6d6382; --good: #a9ccf2; --good-soft: #26364a; --amber: #f2d38b; --amber-soft: #40361f;
-  --red: #f6b4ba; --red-soft: #4a2830; --chart-up: #7898dd; --chart-down: #d5767f; --shadow: 0 10px 30px rgb(0 0 0 / 0.5);
-}
-[data-theme="dark"], [data-theme="dark"] [data-area] { --accent: var(--area); --accent-soft: color-mix(in oklab, var(--area) 16%, var(--surface)); --button: var(--area); --on-button: var(--night); }
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-[hidden] { display: none !important; }
-html, body { min-height: 100%; }
-body { font: 15.5px/1.5 var(--text); color: var(--ink); background: var(--bg); }
-a { color: var(--accent); }
-h1, h2, .value, .big { font-family: var(--title); }
-h1 { font-size: 36px; font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
-h2 { font-size: 20px; font-weight: 650; line-height: 1.25; margin-bottom: 12px; }
-p + p { margin-top: 8px; }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-button, input, select { font: inherit; color: inherit; }
-
-.demo-bar { background: #f4c542; color: #241c33; font-size: 14px; padding: 7px 16px; display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; align-items: center; }
-.demo-bar a { color: #241c33; font-weight: 700; }
-.shell { display: grid; grid-template-columns: 286px minmax(0, 1fr); min-height: calc(100vh - 35px); }
-.rail { --ink: #f3f0f9; --muted: #ada3c0; --line: #3a3149; color: var(--ink); background: var(--night); position: sticky; top: 0; height: 100vh; overflow-y: auto; scrollbar-width: thin; }
-[data-theme="dark"] .rail { background: #17131f; }
-.rail-top { display: flex; align-items: center; justify-content: space-between; padding: 20px 20px 10px; }
-.brand { color: #fff; text-decoration: none; font-family: var(--title); font-weight: 700; font-size: 21px; display: flex; align-items: center; gap: 9px; }
-.brand-mark { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: #d3c7fa; color: var(--night); font-size: 17px; }
-.menu-button { display: none; background: #342b45; border: 0; border-radius: 999px; padding: 7px 14px; color: #fff; cursor: pointer; }
-.rail-body { padding: 4px 12px 20px; display: flex; flex-direction: column; gap: 12px; }
-.store-box { background: #342b45; border-radius: 14px; padding: 10px 12px; }
-.store-box b { display: block; } .store-box small { color: var(--muted); }
-.finder { position: relative; }
-.finder input { width: 100%; border: 1px solid var(--line); background: transparent; border-radius: 12px; padding: 8px 12px; color: #fff; }
-.finder input::placeholder { color: var(--muted); }
-.found { list-style: none; margin-top: 6px; display: grid; gap: 2px; }
-.found a { display: block; padding: 6px 10px; border-radius: 10px; color: #fff; text-decoration: none; font-size: 14.5px; }
-.found a:hover { background: #342b45; }
-.found small { display: block; color: var(--muted); }
-nav { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
-.area, .rail-body > * { min-width: 0; }
-.area-link { display: flex; align-items: center; gap: 11px; padding: 9px 10px; border-radius: 13px; color: var(--ink); text-decoration: none; }
-.area-link:hover, .area.open > .area-link, .area-link[aria-current="page"] { background: #342b45; }
-.chip { width: 30px; height: 30px; border-radius: 9px; background: var(--area); flex: none; display: grid; place-items: center; color: var(--night); font-size: 15px; font-weight: 700; }
-.area-text { min-width: 0; flex: 1; }
-.area-text strong { display: block; font-weight: 650; }
-.area-text small { display: block; color: var(--muted); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.count { margin-left: auto; background: #f4c542; color: var(--night); border-radius: 999px; font-size: 12px; font-weight: 700; padding: 1px 8px; }
-.pages { display: grid; padding: 2px 0 8px 51px; }
-.pages a { color: var(--muted); text-decoration: none; padding: 5px 8px; border-radius: 9px; font-size: 14.5px; display: flex; gap: 8px; align-items: center; }
-.pages a:hover { color: #fff; }
-.pages a[aria-current="page"] { color: var(--night); background: var(--area); font-weight: 650; }
-.pages a .count { margin-left: auto; }
-.who { margin-top: auto; border-top: 1px solid var(--line); padding: 12px 10px 0; display: grid; gap: 8px; font-size: 14px; }
-.who button { justify-self: start; background: #342b45; border: 0; border-radius: 999px; padding: 5px 12px; cursor: pointer; }
-.who a { color: var(--muted); }
-
-.main { min-width: 0; }
-.page { max-width: 1100px; margin: 0 auto; padding: 0 32px 60px; }
-.head { background: var(--accent-soft); margin: 0 -32px 26px; padding: 30px 32px 0; border-bottom: 1px solid var(--line); }
-.area-name { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
-.area-name i { width: 11px; height: 11px; border-radius: 50%; background: var(--area); outline: 2px solid var(--accent); outline-offset: -2px; }
-.lead { color: var(--muted); max-width: 70ch; margin-top: 8px; font-size: 16.5px; }
-.tabs { display: flex; gap: 4px; margin-top: 22px; overflow-x: auto; scrollbar-width: none; }
-.tabs a { padding: 9px 14px; border-radius: 12px 12px 0 0; text-decoration: none; color: var(--muted); white-space: nowrap; font-size: 14.5px; }
-.tabs a[aria-current="page"] { background: var(--bg); color: var(--ink); font-weight: 650; border: 1px solid var(--line); border-bottom-color: var(--bg); margin-bottom: -1px; }
-.grid { display: grid; gap: 16px; }
-.grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; min-width: 0; }
-.card.area-card { background: var(--accent-soft); border-color: color-mix(in oklab, var(--area) 60%, var(--line)); }
-.tile .label { color: var(--muted); font-size: 14px; }
-.tile .value { font-size: 30px; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; display: block; }
-.tile small { color: var(--muted); }
-.section { margin-top: 26px; }
-.button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: 999px; padding: 9px 16px; background: var(--button); color: var(--on-button); font-weight: 650; cursor: pointer; text-decoration: none; }
-.button.quiet { background: var(--sunken); color: var(--ink); }
-.button.danger { background: var(--red); color: #fff; }
-[data-theme="dark"] .button.danger { color: var(--night); }
-.button:disabled { opacity: 0.5; cursor: not-allowed; }
-.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
-th { text-align: left; font-weight: 650; color: var(--muted); font-size: 13px; padding: 8px 10px; border-bottom: 1px solid var(--line); }
-td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
-td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-tr.link { cursor: pointer; } tr.link:hover td { background: var(--sunken); }
-.badge { display: inline-block; border-radius: 999px; padding: 1px 9px; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
-.badge.high, .badge.bad { background: var(--red-soft); color: var(--red); }
-.badge.medium, .badge.warn { background: var(--amber-soft); color: var(--amber); }
-.badge.low, .badge.ok { background: var(--good-soft); color: var(--good); }
-.badge.plain { background: var(--sunken); color: var(--muted); }
-.neg { color: var(--red); } .pos { color: var(--good); }
-.muted { color: var(--muted); }
-.small { font-size: 13.5px; }
-ul.clean { list-style: none; display: grid; gap: 8px; }
-ul.dots { margin-left: 18px; display: grid; gap: 6px; }
-.todo { display: grid; grid-template-columns: 28px 1fr auto; gap: 10px; align-items: start; padding: 12px 0; border-top: 1px solid var(--line); }
-.todo:first-child { border-top: 0; }
-.todo .n { width: 28px; height: 28px; border-radius: 50%; background: var(--area); display: grid; place-items: center; font-weight: 700; color: var(--night); }
-.features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.feature-area { border-radius: 14px; padding: 14px 16px; background: var(--accent-soft); }
-.feature-area h3 { font-size: 15px; display: flex; gap: 8px; align-items: center; margin-bottom: 6px; color: var(--accent); }
-.feature-area h3 i { width: 10px; height: 10px; border-radius: 50%; background: var(--area); }
-.feature-area a { display: block; padding: 4px 0; font-size: 14px; color: var(--ink); text-decoration: none; }
-.feature-area a:hover { text-decoration: underline; }
-.feature-area a small { color: var(--muted); display: block; font-size: 12.5px; }
-.slider { display: grid; gap: 4px; margin-bottom: 14px; }
-.slider label { display: flex; justify-content: space-between; font-weight: 650; }
-.slider input { width: 100%; accent-color: var(--accent); }
-.verdict { border-radius: 14px; padding: 16px 18px; font-size: 17px; font-weight: 650; }
-.verdict.good { background: var(--good-soft); color: var(--good); }
-.verdict.bad { background: var(--red-soft); color: var(--red); }
-.verdict.warn { background: var(--amber-soft); color: var(--amber); }
-.quote { border-left: 3px solid var(--area); padding: 8px 12px; background: var(--sunken); border-radius: 0 10px 10px 0; font-size: 14.5px; }
-.bubble { background: var(--sunken); border-radius: 14px; padding: 12px 14px; }
-.bubble.me { background: var(--accent-soft); }
-.chips { display: flex; gap: 8px; flex-wrap: wrap; }
-.chips button { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 7px 13px; cursor: pointer; }
-.chips button:hover { border-color: var(--accent); }
-.wp { border: 1px solid #c3c4c7; border-radius: 6px; overflow: hidden; background: #f0f0f1; color: #1d2327; font-family: -apple-system, "Segoe UI", system-ui, sans-serif; }
-.wp-bar { background: #1d2327; color: #f0f0f1; padding: 6px 12px; font-size: 13px; }
-.wp-body { display: grid; grid-template-columns: 150px 1fr; }
-.wp-side { background: #2c3338; color: #f0f0f1; font-size: 13px; padding: 8px 0; }
-.wp-side div { padding: 6px 12px; } .wp-side .on { background: #2271b1; }
-.wp-main { padding: 18px; }
-.wp-main h3 { font-size: 20px; font-weight: 400; margin-bottom: 12px; }
-.wp-box { background: #fff; border: 1px solid #c3c4c7; padding: 14px; }
-.wp-btn { background: #2271b1; color: #fff; border: 0; border-radius: 3px; padding: 7px 12px; font-size: 13px; cursor: pointer; }
-.toasts { position: fixed; right: 18px; bottom: 18px; display: grid; gap: 8px; z-index: 20; }
-.toast { background: var(--night); color: #fff; border-radius: 14px; padding: 12px 16px; box-shadow: var(--shadow); max-width: 360px; font-size: 14.5px; animation: in 0.25s ease-out; }
-@keyframes in { from { transform: translateY(8px); opacity: 0; } }
-.bar-anim { transition: height 0.7s ease, y 0.7s ease; }
-@media (prefers-reduced-motion: reduce) { .bar-anim { transition: none; } .toast { animation: none; } }
-.not-built { border: 2px dashed var(--line-strong); border-radius: 16px; padding: 22px; }
-.wrap-cell .badge { white-space: normal; }
-@media (max-width: 600px) { table td, table th { padding-left: 4px; padding-right: 4px; } .num { white-space: normal; } }
-@media (max-width: 900px) {
-  .shell { grid-template-columns: 1fr; }
-  .rail { position: static; height: auto; }
-  .menu-button { display: inline-flex; gap: 6px; align-items: center; }
-  .rail-body { display: none; }
-  .rail-body.shown { display: flex; }
-  .page { padding: 0 18px 50px; }
-  .head { margin: 0 -18px 22px; padding: 22px 18px 0; }
-  h1 { font-size: 29px; }
-  .grid.two, .grid.three, .grid.four, .features { grid-template-columns: 1fr; }
-  .wp-body { grid-template-columns: 1fr; } .wp-side { display: none; }
-  .hide-phone { display: none; }
-}
-</style>
+<style>:root{color-scheme:light;--night: #241c33;--bg: #f7f5fb;--surface: #fff;--sunken: #f1eef7;--raised: #e9e4f3;--ink: #241c33;--muted: #675f78;--line: #e1dbec;--line-strong: #9d94b0;--good: #1f4f86;--good-soft: #e3effc;--amber: #6b4a00;--amber-soft: #fdefc4;--red: #9a2435;--red-soft: #fde4e6;--chart-up: #5b82da;--chart-down: #db6673;--shadow: 0 10px 30px rgb(36 28 51 / .16);--radius: 16px;--title: "Bricolage Grotesque Variable", system-ui, sans-serif;--text: "Figtree Variable", system-ui, -apple-system, "Segoe UI", sans-serif;--area: #d3c7fa;--area-soft: #f2eefe;--area-ink: #46318f}[data-area=home],[data-area=ai]{--area: #d3c7fa;--area-soft: #f2eefe;--area-ink: #46318f}[data-area=orders]{--area: #bfe0f8;--area-soft: #eaf5fd;--area-ink: #17496b}[data-area=money]{--area: #fbe49a;--area-soft: #fef7df;--area-ink: #654800}[data-area=books]{--area: #ead8bd;--area-soft: #f8f1e6;--area-ink: #5c431c}[data-area=sell]{--area: #ffcfb2;--area-soft: #fff1e8;--area-ink: #7a3811}[data-area=check]{--area: #f9c6dc;--area-soft: #feeef5;--area-ink: #7d264f}[data-area=settings]{--area: #dcd8e8;--area-soft: #f2f0f7;--area-ink: #463f5c}:root,[data-area]{--accent: var(--area-ink);--accent-soft: var(--area-soft);--button: var(--night);--on-button: #fff}[data-theme=dark]{color-scheme:dark;--bg: #1f1a29;--surface: #292336;--sunken: #231d2f;--raised: #362e46;--ink: #f0ecf7;--muted: #b7adc9;--line: #3b334b;--line-strong: #6d6382;--good: #a9ccf2;--good-soft: #26364a;--amber: #f2d38b;--amber-soft: #40361f;--red: #f6b4ba;--red-soft: #4a2830;--chart-up: #7898dd;--chart-down: #d5767f;--shadow: 0 10px 30px rgb(0 0 0 / .5)}[data-theme=dark],[data-theme=dark] [data-area]{--accent: var(--area);--accent-soft: color-mix(in oklab, var(--area) 16%, var(--surface));--button: var(--area);--on-button: var(--night)}*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}html,body{min-height:100%}body{font:15.5px/1.5 var(--text);color:var(--ink);background:var(--bg)}a{color:var(--accent)}h1,h2,.value,.big{font-family:var(--title)}h1{font-size:36px;font-weight:700;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}h2{font-size:20px;font-weight:650;line-height:1.25;margin-bottom:12px}p+p{margin-top:8px}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}button,input,select{font:inherit;color:inherit}.demo-bar{background:#f4c542;color:#241c33;font-size:14px;padding:7px 16px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:center}.demo-bar a{color:#241c33;font-weight:700}.shell{display:grid;grid-template-columns:286px minmax(0,1fr);min-height:calc(100vh - 35px)}.rail{--ink: #f3f0f9;--muted: #ada3c0;--line: #3a3149;color:var(--ink);background:var(--night);position:sticky;top:0;height:100vh;overflow-y:auto;scrollbar-width:thin}[data-theme=dark] .rail{background:#17131f}.rail-top{display:flex;align-items:center;justify-content:space-between;padding:20px 20px 10px}.brand{color:#fff;text-decoration:none;font-family:var(--title);font-weight:700;font-size:21px;display:flex;align-items:center;gap:9px}.brand-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#d3c7fa;color:var(--night);font-size:17px}.menu-button{display:none;background:#342b45;border:0;border-radius:999px;padding:7px 14px;color:#fff;cursor:pointer}.rail-body{padding:4px 12px 20px;display:flex;flex-direction:column;gap:12px}.store-box{background:#342b45;border-radius:14px;padding:10px 12px}.store-box b{display:block}.store-box small{color:var(--muted)}.finder{position:relative}.finder input{width:100%;border:1px solid var(--line);background:transparent;border-radius:12px;padding:8px 12px;color:#fff}.finder input::placeholder{color:var(--muted)}.found{list-style:none;margin-top:6px;display:grid;gap:2px}.found a{display:block;padding:6px 10px;border-radius:10px;color:#fff;text-decoration:none;font-size:14.5px}.found a:hover{background:#342b45}.found small{display:block;color:var(--muted)}nav{display:grid;grid-template-columns:minmax(0,1fr);gap:2px}.area,.rail-body>*{min-width:0}.area-link{display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:13px;color:var(--ink);text-decoration:none}.area-link:hover,.area.open>.area-link,.area-link[aria-current=page]{background:#342b45}.chip{width:30px;height:30px;border-radius:9px;background:var(--area);flex:none;display:grid;place-items:center;color:var(--night);font-size:15px;font-weight:700}.area-text{min-width:0;flex:1}.area-text strong{display:block;font-weight:650}.area-text small{display:block;color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.count{margin-left:auto;background:#f4c542;color:var(--night);border-radius:999px;font-size:12px;font-weight:700;padding:1px 8px}.pages{display:grid;padding:2px 0 8px 51px}.pages a{color:var(--muted);text-decoration:none;padding:5px 8px;border-radius:9px;font-size:14.5px;display:flex;gap:8px;align-items:center}.pages a:hover{color:#fff}.pages a[aria-current=page]{color:var(--night);background:var(--area);font-weight:650}.pages a .count{margin-left:auto}.who{margin-top:auto;border-top:1px solid var(--line);padding:12px 10px 0;display:grid;gap:8px;font-size:14px}.who button{justify-self:start;background:#342b45;border:0;border-radius:999px;padding:5px 12px;cursor:pointer}.who a{color:var(--muted)}.main{min-width:0}.page{max-width:1100px;margin:0 auto;padding:0 32px 60px}.head{background:var(--accent-soft);margin:0 -32px 26px;padding:30px 32px 0;border-bottom:1px solid var(--line)}.area-name{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}.area-name i{width:11px;height:11px;border-radius:50%;background:var(--area);outline:2px solid var(--accent);outline-offset:-2px}.lead{color:var(--muted);max-width:70ch;margin-top:8px;font-size:16.5px}.tabs{display:flex;gap:4px;margin-top:22px;overflow-x:auto;scrollbar-width:none}.tabs a{padding:9px 14px;border-radius:12px 12px 0 0;text-decoration:none;color:var(--muted);white-space:nowrap;font-size:14.5px}.tabs a[aria-current=page]{background:var(--bg);color:var(--ink);font-weight:650;border:1px solid var(--line);border-bottom-color:var(--bg);margin-bottom:-1px}.grid{display:grid;gap:16px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;min-width:0}.card.area-card{background:var(--accent-soft);border-color:color-mix(in oklab,var(--area) 60%,var(--line))}.tile .label{color:var(--muted);font-size:14px}.tile .value{font-size:30px;font-weight:700;line-height:1.15;letter-spacing:-.02em;display:block}.tile small{color:var(--muted)}.section{margin-top:26px}.button{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:999px;padding:9px 16px;background:var(--button);color:var(--on-button);font-weight:650;cursor:pointer;text-decoration:none}.button.quiet{background:var(--sunken);color:var(--ink)}.button.danger{background:var(--red);color:#fff}[data-theme=dark] .button.danger{color:var(--night)}.button:disabled{opacity:.5;cursor:not-allowed}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}table{width:100%;border-collapse:collapse;font-size:14.5px}th{text-align:left;font-weight:650;color:var(--muted);font-size:13px;padding:8px 10px;border-bottom:1px solid var(--line)}td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}tr.link{cursor:pointer}tr.link:hover td{background:var(--sunken)}.badge{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12.5px;font-weight:700;white-space:nowrap}.badge.high,.badge.bad{background:var(--red-soft);color:var(--red)}.badge.medium,.badge.warn{background:var(--amber-soft);color:var(--amber)}.badge.low,.badge.ok{background:var(--good-soft);color:var(--good)}.badge.plain{background:var(--sunken);color:var(--muted)}.neg{color:var(--red)}.pos{color:var(--good)}.muted{color:var(--muted)}.small{font-size:13.5px}ul.clean{list-style:none;display:grid;gap:8px}ul.dots{margin-left:18px;display:grid;gap:6px}.todo{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}.todo:first-child{border-top:0}.todo .n{width:28px;height:28px;border-radius:50%;background:var(--area);display:grid;place-items:center;font-weight:700;color:var(--night)}.features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.feature-area{border-radius:14px;padding:14px 16px;background:var(--accent-soft)}.feature-area h3{font-size:15px;display:flex;gap:8px;align-items:center;margin-bottom:6px;color:var(--accent)}.feature-area h3 i{width:10px;height:10px;border-radius:50%;background:var(--area)}.feature-area a{display:block;padding:4px 0;font-size:14px;color:var(--ink);text-decoration:none}.feature-area a:hover{text-decoration:underline}.feature-area a small{color:var(--muted);display:block;font-size:12.5px}.slider{display:grid;gap:4px;margin-bottom:14px}.slider label{display:flex;justify-content:space-between;font-weight:650}.slider input{width:100%;accent-color:var(--accent)}.verdict{border-radius:14px;padding:16px 18px;font-size:17px;font-weight:650}.verdict.good{background:var(--good-soft);color:var(--good)}.verdict.bad{background:var(--red-soft);color:var(--red)}.verdict.warn{background:var(--amber-soft);color:var(--amber)}.quote{border-left:3px solid var(--area);padding:8px 12px;background:var(--sunken);border-radius:0 10px 10px 0;font-size:14.5px}.bubble{background:var(--sunken);border-radius:14px;padding:12px 14px}.bubble.me{background:var(--accent-soft)}.chips{display:flex;gap:8px;flex-wrap:wrap}.chips button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 13px;cursor:pointer}.chips button:hover{border-color:var(--accent)}.wp{border:1px solid #c3c4c7;border-radius:6px;overflow:hidden;background:#f0f0f1;color:#1d2327;font-family:-apple-system,Segoe UI,system-ui,sans-serif}.wp-bar{background:#1d2327;color:#f0f0f1;padding:6px 12px;font-size:13px}.wp-body{display:grid;grid-template-columns:150px 1fr}.wp-side{background:#2c3338;color:#f0f0f1;font-size:13px;padding:8px 0}.wp-side div{padding:6px 12px}.wp-side .on{background:#2271b1}.wp-main{padding:18px}.wp-main h3{font-size:20px;font-weight:400;margin-bottom:12px}.wp-box{background:#fff;border:1px solid #c3c4c7;padding:14px}.wp-btn{background:#2271b1;color:#fff;border:0;border-radius:3px;padding:7px 12px;font-size:13px;cursor:pointer}.toasts{position:fixed;right:18px;bottom:18px;display:grid;gap:8px;z-index:20}.toast{background:var(--night);color:#fff;border-radius:14px;padding:12px 16px;box-shadow:var(--shadow);max-width:360px;font-size:14.5px;animation:in .25s ease-out}@keyframes in{0%{transform:translateY(8px);opacity:0}}.bar-anim{transition:height .7s ease,y .7s ease}@media(prefers-reduced-motion:reduce){.bar-anim{transition:none}.toast{animation:none}}.not-built{border:2px dashed var(--line-strong);border-radius:16px;padding:22px}.wrap-cell .badge{white-space:normal}@media(max-width:600px){table td,table th{padding-left:4px;padding-right:4px}.num{white-space:normal}}@media(max-width:900px){.shell{grid-template-columns:1fr}.rail{position:static;height:auto}.menu-button{display:inline-flex;gap:6px;align-items:center}.rail-body{display:none}.rail-body.shown{display:flex}.page{padding:0 18px 50px}.head{margin:0 -18px 22px;padding:22px 18px 0}h1{font-size:29px}.grid.two,.grid.three,.grid.four,.features,.wp-body{grid-template-columns:1fr}.wp-side,.hide-phone{display:none}}</style>
 </head>
 <body>
-<div class="demo-bar"><span><b>Interactive demo.</b> Oakline Home is an invented shop. Everything runs in your browser; nothing is sent anywhere.</span><a href="index.html">← Portfolio</a><a href="shop/">The demo shop</a><a href="shop/admin/">Its admin</a><a href="https://github.com/batuhanyigitt/batuhanyigitt.github.io/tree/main/agentready-platform/console">The real console's code</a></div>
+<div class="demo-bar"><span><b>Interactive demo.</b> Oakline Home is an invented shop. Everything runs in your browser; nothing is sent anywhere.</span><a href="index.html">← Portfolio</a><a href="shop/">The demo shop</a><a href="shop/admin/">Its admin</a></div>
 <div class="shell" id="shell" data-area="home">
   <aside class="rail">
     <div class="rail-top">
@@ -202,234 +33,65 @@ ul.dots { margin-left: 18px; display: grid; gap: 6px; }
 <script src="shared/catalog.js"></script>
 <script src="shared/oakline.js"></script>
 <script src="shared/storefront.js"></script>
-<script>
-"use strict";
-const O = window.Oakline; // orders of the demo shop, shared with shop/ and shop/admin/
-// ---------------------------------------------------------------- the menu, as in console/lib/areas.ts
-const AREAS = [
-  { id: "orders", label: "Orders and messages", icon: "⇄", pages: [
-    ["/orders", "Orders", "Every order, with its name and address checked."],
-    ["/reviews", "Waiting for you", "Unusual orders. Send them or cancel them.", "reviews"],
-    ["/messages", "Messages", "What customers wrote, with a suggested answer.", "messages"]] },
-  { id: "money", label: "Money", icon: "zł", pages: [
-    ["/profit", "Profit", "What stays with you after every cost."],
-    ["/profit/months", "Months and forecast", "The last year, and what the next months may bring."],
-    ["/profit/sales", "Sales check", "Products that sell better or worse than before."],
-    ["/costs", "Costs and goal", "Rent, ads and wages, and how much you want to earn."],
-    ["/costs/orders", "Costs of an order", "Goods, delivery, packaging and payment fees."]] },
-  { id: "books", label: "Accounting", icon: "≡", pages: [
-    ["/books", "Income and costs", "Each month on one sheet, down to what is left for you."],
-    ["/books/cash", "Cash flow", "Will the money in the bank be enough? Up to a year ahead."],
-    ["/books/bills", "Bills", "What you have to pay, and who has to pay you."],
-    ["/books/taxes", "VAT and taxes", "How much to put aside, and until when to pay it."],
-    ["/books/figures", "Key figures", "Break-even, margins and stock, in plain words."],
-    ["/books/afford", "Can I afford it?", "A new employee, a big purchase or a loan. Count first."]] },
-  { id: "sell", label: "Sell more", icon: "↑", pages: [
-    ["/products", "Products and test orders", "Change the products of the test shop and make orders."],
-    ["/pricing", "Prices", "The lowest price without a loss, for each product."],
-    ["/campaigns/check", "Before a sale", "Try a discount or a coupon before you start it."],
-    ["/campaigns", "After a sale", "Did the sale bring money, or only orders?"],
-    ["/grow", "Find a product", "Ideas for new products, and where to buy them."],
-    ["/grow/ads", "Ad budget", "The most an ad may cost for one sale."]] },
-  { id: "check", label: "Try and check", icon: "✓", pages: [
-    ["/simulation", "Store simulation", "Twelve situations: a good year, a bad year, a crisis."],
-    ["/calculator", "Order profitability", "Profit or loss, order by order."],
-    ["/calculator/shipping", "Free shipping", "From which amount can delivery be free?"],
-    ["/readiness", "Storefront readiness", "Can buyers and AI assistants read your product page?"],
-    ["/analyzer", "Store analyzer", "What any shop shows to the public. Yours, or another one."]] },
-  { id: "ai", label: "AI assistant", icon: "✦", pages: [
-    ["/ask", "Your adviser", "The next steps that bring money, and an answer to any question."],
-    ["/reply", "Reply to a customer", "Paste a message and get an answer that follows your rules."],
-    ["/writer", "Write a text", "Product descriptions, posts and newsletters."],
-    ["/knowledge", "Knowledge base", "Ask about returns, delivery and your other shop rules."]] },
-  { id: "settings", label: "Settings", icon: "⚙", pages: [
-    ["/stores", "Stores", "Add a store, or open another one."],
-    ["/connection", "Shop connection", "The WordPress plugin and its key."],
-    ["/ai", "AI connection", "The key of your AI provider."],
-    ["/people", "People", "Invite your team and choose what they may do."],
-    ["/activity", "Activity", "Who decided what, and when."]] },
-].map((a) => ({ ...a, pages: a.pages.map(([href, label, text, count]) => ({ href, label, text, count })) }));
-
-// ---------------------------------------------------------------- the invented shop
-const fmt = (n, d = 0) => n.toLocaleString("en-GB", { minimumFractionDigits: d, maximumFractionDigits: d });
-const pln = (n, d = 0) => `${n < 0 ? "−" : ""}${fmt(Math.abs(n), d)} PLN`;
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-
-const profit = { sales: 20392, steps: [
-  ["VAT", -3813, "VAT"], ["Purchase of goods", -7940, "Goods"], ["Delivery company", -1420, "Delivery"], ["Payment fees", -386, "Fees"], ["Packaging", -310, "Packaging"],
-  ["Money returned", -655, "Refunds"], ["Ads", -1600, "Ads"], ["Rent, software, wages", -1478, "Fixed"]] };
-const lossOrders = [
-  ["Demo-1", "Glass kettle 1.7 L, 15% coupon, free delivery", -18.00],
-  ["#7418", "Tea strainer only, paid with a card", -6.40],
-  ["#7402", "Mug returned after free delivery both ways", -2.10],
-];
-const products = { best: [["Oak table lamp", 1840], ["Glass kettle 1.7 L", 1215], ["Stoneware mug set, 4 pieces", 980]],
-  worst: [["Tea strainer", -42], ["Linen tea towel", 31], ["Sencha green tea 250 g", 64]] };
-
-// cash: 13 weeks from Monday 4 January 2027; money in each week, and the payments
-const WEEK0 = Date.UTC(2027, 0, 4);
-const weekly = [5200, 4600, 4300, 4900, 4100, 4400, 4700, 5100, 4800, 4500, 4900, 5300, 5600];
-const payments = [
-  ["2027-01-04", "Rent and software", 2900], ["2027-01-22", "Goods from the supplier", 6200], ["2027-01-20", "Social insurance (ZUS)", 1780],
-  ["2027-01-20", "Income tax advance", 610], ["2027-01-25", "VAT for December", 3813], ["2027-02-01", "Rent and software", 2900],
-  ["2027-02-05", "Goods from the supplier", 5900], ["2027-02-20", "Social insurance (ZUS)", 1780], ["2027-02-22", "Income tax advance", 540],
-  ["2027-02-25", "VAT for January", 3240], ["2027-03-01", "Rent and software", 2900], ["2027-03-05", "Goods from the supplier", 6400],
-  ["2027-03-22", "Social insurance (ZUS)", 1780], ["2027-03-22", "Income tax advance", 590], ["2027-03-25", "VAT for February", 2950]];
-const START_CASH = 11000, SAFETY = 6000, OPS = 1010;
-payments.sort((a, b) => a[0].localeCompare(b[0]));
-const day = (iso) => new Date(iso + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
-function cashSeries(extraMonthly = 0, oneOff = 0) {
-  let balance = START_CASH - oneOff;
-  const points = [];
-  for (let w = 0; w < 13; w++) {
-    const from = WEEK0 + w * 7 * 864e5, to = from + 7 * 864e5;
-    balance += weekly[w] - OPS;
-    for (const [iso, , amount] of payments) { const t = Date.parse(iso + "T12:00:00Z"); if (t >= from && t < to) balance -= amount; }
-    if (w % 4 === 3) balance -= extraMonthly;
-    points.push({ week: w, start: new Date(from).toISOString().slice(0, 10), balance });
-  }
-  return points;
-}
-
-// ---------------------------------------------------------------- helpers
-
-// Orders that the rules flagged, in the shape the pages below use.
-function toReview(o) {
-  const ship = o.shipTo || o.customer;
-  return { id: o.id, amount: o.total, risk: o.review.risk, status: o.review.status, woo: O.STATUS[o.status], customer: o.customer.name,
-    address: `${ship.street}, ${ship.postcode} ${ship.city}${o.shipTo ? ` (billing in ${o.customer.city})` : ""}`, why: o.review.why,
-    rules: o.review.rules, suggestion: o.review.suggestion, note: o.note, source: o.source,
-    items: o.items.map((l) => [l.name + (l.variant ? `, ${l.variant}` : ""), l.qty, l.price]) };
-}
-const reviews = () => O.orders().filter((o) => o.review).map(toReview);
-const $ = (s) => document.querySelector(s);
-const open = () => reviews().filter((r) => r.status === "open").length;
-const unanswered = () => O.messages().filter((m) => m.open).length;
-function toast(text) {
-  const t = document.createElement("div"); t.className = "toast"; t.textContent = text;
-  $("#toasts").append(t); setTimeout(() => t.remove(), 4200);
-}
-function log(who, what) { O.log(who, what); }
-const ago = (iso) => (iso.slice(0, 10) === O.now().slice(0, 10) ? `Today ${iso.slice(11, 16)}` : O.when(iso));
-function here(path) {
-  let best = null;
-  for (const area of AREAS) for (const page of area.pages) {
-    if (path === page.href || path.startsWith(page.href + "/")) if (!best || page.href.length > best.page.href.length) best = { area, page };
-  }
-  return best;
-}
-function head(path, title, lead) {
-  const now = here(path);
-  const tabs = now ? `<div class="tabs" role="tablist">${now.area.pages.map((p) => `<a href="#${p.href}" ${p.href === now.page.href ? 'aria-current="page"' : ""}>${esc(p.label)}</a>`).join("")}</div>` : `<div style="height:22px"></div>`;
-  return `<div class="head">${now ? `<p class="area-name"><i></i>${esc(now.area.label)}</p>` : ""}<h1>${title}</h1>${lead ? `<p class="lead">${lead}</p>` : ""}${tabs}</div>`;
-}
-
-// ---------------------------------------------------------------- pages
-const PAGES = {
-  "/": () => {
-    const left = profit.sales + profit.steps.reduce((s, [, v]) => s + v, 0);
-    const todo = [];
-    const first = reviews().filter((r) => r.status === "open").sort((a, b) => (a.risk === "high" ? 0 : 1) - (b.risk === "high" ? 0 : 1) || b.id - a.id)[0];
-    if (first) todo.push([`Order #${first.id}: ${first.why.charAt(0).toLowerCase()}${first.why.slice(1)}`, `It is on hold in WooCommerce. ${first.suggestion[0]} is the suggestion.`, `#/reviews/${first.id}`, "Decide"]);
-    todo.push(["One kettle order lost 18 PLN.", "A 15% coupon and free delivery on a low-margin product.", "#/profit", "See profit"]);
-    todo.push(["The bank balance drops under the safety line in the week of 1 February.", "Rent and the supplier are paid in the same week, right after VAT.", "#/books/cash", "See cash flow"]);
-    if (unanswered()) todo.push([`${unanswered()} customer ${unanswered() === 1 ? "message waits" : "messages wait"} for an answer.`, "Each has a suggested answer that quotes your rules.", "#/messages", "Answer"]);
-    return `${head("/", "Today at Oakline Home", "What needs you today, and every feature of the panel.")}
+<script>"use strict";const O=window.Oakline,AREAS=[{id:"orders",label:"Orders and messages",icon:"\u21C4",pages:[["/orders","Orders","Every order, with its name and address checked."],["/reviews","Waiting for you","Unusual orders. Send them or cancel them.","reviews"],["/messages","Messages","What customers wrote, with a suggested answer.","messages"]]},{id:"money",label:"Money",icon:"z\u0142",pages:[["/profit","Profit","What stays with you after every cost."],["/profit/months","Months and forecast","The last year, and what the next months may bring."],["/profit/sales","Sales check","Products that sell better or worse than before."],["/costs","Costs and goal","Rent, ads and wages, and how much you want to earn."],["/costs/orders","Costs of an order","Goods, delivery, packaging and payment fees."]]},{id:"books",label:"Accounting",icon:"\u2261",pages:[["/books","Income and costs","Each month on one sheet, down to what is left for you."],["/books/cash","Cash flow","Will the money in the bank be enough? Up to a year ahead."],["/books/bills","Bills","What you have to pay, and who has to pay you."],["/books/taxes","VAT and taxes","How much to put aside, and until when to pay it."],["/books/figures","Key figures","Break-even, margins and stock, in plain words."],["/books/afford","Can I afford it?","A new employee, a big purchase or a loan. Count first."]]},{id:"sell",label:"Sell more",icon:"\u2191",pages:[["/products","Products and test orders","Change the products of the test shop and make orders."],["/pricing","Prices","The lowest price without a loss, for each product."],["/campaigns/check","Before a sale","Try a discount or a coupon before you start it."],["/campaigns","After a sale","Did the sale bring money, or only orders?"],["/grow","Find a product","Ideas for new products, and where to buy them."],["/grow/ads","Ad budget","The most an ad may cost for one sale."]]},{id:"check",label:"Try and check",icon:"\u2713",pages:[["/simulation","Store simulation","Twelve situations: a good year, a bad year, a crisis."],["/calculator","Order profitability","Profit or loss, order by order."],["/calculator/shipping","Free shipping","From which amount can delivery be free?"],["/readiness","Storefront readiness","Can buyers and AI assistants read your product page?"],["/analyzer","Store analyzer","What any shop shows to the public. Yours, or another one."]]},{id:"ai",label:"AI assistant",icon:"\u2726",pages:[["/ask","Your adviser","The next steps that bring money, and an answer to any question."],["/reply","Reply to a customer","Paste a message and get an answer that follows your rules."],["/writer","Write a text","Product descriptions, posts and newsletters."],["/knowledge","Knowledge base","Ask about returns, delivery and your other shop rules."]]},{id:"settings",label:"Settings",icon:"\u2699",pages:[["/stores","Stores","Add a store, or open another one."],["/connection","Shop connection","The WordPress plugin and its key."],["/ai","AI connection","The key of your AI provider."],["/people","People","Invite your team and choose what they may do."],["/activity","Activity","Who decided what, and when."]]}].map(e=>({...e,pages:e.pages.map(([s,t,a,n])=>({href:s,label:t,text:a,count:n}))})),fmt=(e,s=0)=>e.toLocaleString("en-GB",{minimumFractionDigits:s,maximumFractionDigits:s}),pln=(e,s=0)=>`${e<0?"\u2212":""}${fmt(Math.abs(e),s)} PLN`,esc=e=>String(e).replace(/[&<>"']/g,s=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[s]),profit={sales:20392,steps:[["VAT",-3813,"VAT"],["Purchase of goods",-7940,"Goods"],["Delivery company",-1420,"Delivery"],["Payment fees",-386,"Fees"],["Packaging",-310,"Packaging"],["Money returned",-655,"Refunds"],["Ads",-1600,"Ads"],["Rent, software, wages",-1478,"Fixed"]]},lossOrders=[["Demo-1","Glass kettle 1.7 L, 15% coupon, free delivery",-18],["#7418","Tea strainer only, paid with a card",-6.4],["#7402","Mug returned after free delivery both ways",-2.1]],products={best:[["Oak table lamp",1840],["Glass kettle 1.7 L",1215],["Stoneware mug set, 4 pieces",980]],worst:[["Tea strainer",-42],["Linen tea towel",31],["Sencha green tea 250 g",64]]},WEEK0=Date.UTC(2027,0,4),weekly=[5200,4600,4300,4900,4100,4400,4700,5100,4800,4500,4900,5300,5600],payments=[["2027-01-04","Rent and software",2900],["2027-01-22","Goods from the supplier",6200],["2027-01-20","Social insurance (ZUS)",1780],["2027-01-20","Income tax advance",610],["2027-01-25","VAT for December",3813],["2027-02-01","Rent and software",2900],["2027-02-05","Goods from the supplier",5900],["2027-02-20","Social insurance (ZUS)",1780],["2027-02-22","Income tax advance",540],["2027-02-25","VAT for January",3240],["2027-03-01","Rent and software",2900],["2027-03-05","Goods from the supplier",6400],["2027-03-22","Social insurance (ZUS)",1780],["2027-03-22","Income tax advance",590],["2027-03-25","VAT for February",2950]],START_CASH=11e3,SAFETY=6e3,OPS=1010;payments.sort((e,s)=>e[0].localeCompare(s[0]));const day=e=>new Date(e+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});function cashSeries(e=0,s=0){let t=START_CASH-s;const a=[];for(let n=0;n<13;n++){const o=WEEK0+n*7*864e5,i=o+7*864e5;t+=weekly[n]-OPS;for(const[c,,u]of payments){const l=Date.parse(c+"T12:00:00Z");l>=o&&l<i&&(t-=u)}n%4===3&&(t-=e),a.push({week:n,start:new Date(o).toISOString().slice(0,10),balance:t})}return a}function toReview(e){const s=e.shipTo||e.customer;return{id:e.id,amount:e.total,risk:e.review.risk,status:e.review.status,woo:O.STATUS[e.status],customer:e.customer.name,address:`${s.street}, ${s.postcode} ${s.city}${e.shipTo?` (billing in ${e.customer.city})`:""}`,why:e.review.why,rules:e.review.rules,suggestion:e.review.suggestion,note:e.note,source:e.source,items:e.items.map(t=>[t.name+(t.variant?`, ${t.variant}`:""),t.qty,t.price])}}const reviews=()=>O.orders().filter(e=>e.review).map(toReview),$=e=>document.querySelector(e),open=()=>reviews().filter(e=>e.status==="open").length,unanswered=()=>O.messages().filter(e=>e.open).length;function toast(e){const s=document.createElement("div");s.className="toast",s.textContent=e,$("#toasts").append(s),setTimeout(()=>s.remove(),4200)}function log(e,s){O.log(e,s)}const ago=e=>e.slice(0,10)===O.now().slice(0,10)?`Today ${e.slice(11,16)}`:O.when(e);function here(e){let s=null;for(const t of AREAS)for(const a of t.pages)(e===a.href||e.startsWith(a.href+"/"))&&(!s||a.href.length>s.page.href.length)&&(s={area:t,page:a});return s}function head(e,s,t){const a=here(e),n=a?`<div class="tabs" role="tablist">${a.area.pages.map(o=>`<a href="#${o.href}" ${o.href===a.page.href?'aria-current="page"':""}>${esc(o.label)}</a>`).join("")}</div>`:'<div style="height:22px"></div>';return`<div class="head">${a?`<p class="area-name"><i></i>${esc(a.area.label)}</p>`:""}<h1>${s}</h1>${t?`<p class="lead">${t}</p>`:""}${n}</div>`}const PAGES={"/":()=>{const e=profit.sales+profit.steps.reduce((a,[,n])=>a+n,0),s=[],t=reviews().filter(a=>a.status==="open").sort((a,n)=>(a.risk==="high"?0:1)-(n.risk==="high"?0:1)||n.id-a.id)[0];return t&&s.push([`Order #${t.id}: ${t.why.charAt(0).toLowerCase()}${t.why.slice(1)}`,`It is on hold in WooCommerce. ${t.suggestion[0]} is the suggestion.`,`#/reviews/${t.id}`,"Decide"]),s.push(["One kettle order lost 18 PLN.","A 15% coupon and free delivery on a low-margin product.","#/profit","See profit"]),s.push(["The bank balance drops under the safety line in the week of 1 February.","Rent and the supplier are paid in the same week, right after VAT.","#/books/cash","See cash flow"]),unanswered()&&s.push([`${unanswered()} customer ${unanswered()===1?"message waits":"messages wait"} for an answer.`,"Each has a suggested answer that quotes your rules.","#/messages","Answer"]),`${head("/","Today at Oakline Home","What needs you today, and every feature of the panel.")}
     <div class="grid four">
       <div class="card tile" data-area="money"><span class="label">Sales in December</span><span class="value">${pln(profit.sales)}</span><small>with VAT</small></div>
-      <div class="card tile" data-area="money"><span class="label">Left after all costs</span><span class="value">${pln(left)}</span><small>${fmt(left / profit.sales * 100, 1)}% of sales</small></div>
+      <div class="card tile" data-area="money"><span class="label">Left after all costs</span><span class="value">${pln(e)}</span><small>${fmt(e/profit.sales*100,1)}% of sales</small></div>
       <div class="card tile" data-area="orders"><span class="label">Waiting for you</span><span class="value">${open()} orders</span><small>${unanswered()} messages</small></div>
       <div class="card tile" data-area="books"><span class="label">Next tax payment</span><span class="value">${pln(3813)}</span><small>VAT, by 25 January</small></div>
     </div>
-    <div class="card section"><h2>Do these first</h2>${todo.map(([a, b, href, label], i) => `<div class="todo"><span class="n">${i + 1}</span><div><strong>${a}</strong><br><span class="muted">${b}</span></div><a class="button quiet" href="${href}">${label}</a></div>`).join("")}</div>
-    <div class="section"><h2>Every feature</h2><div class="features">${AREAS.map((a) => `<div class="feature-area" data-area="${a.id}"><h3><i></i>${esc(a.label)}</h3>${a.pages.map((p) => `<a href="#${p.href}">${esc(p.label)}<small>${esc(p.text)}</small></a>`).join("")}</div>`).join("")}</div></div>`;
-  },
-
-  "/orders": () => {
-    const rows = O.orders().map((o) => [o.id, o.total,
-      (o.review ? (o.review.status === "open" ? `<span class="badge ${o.review.risk}">Waiting for you</span>` : `<span class="badge plain">${esc(O.DECISION[o.review.status])}</span>`) : '<span class="badge ok">Checked</span>') +
-        (o.source === "agent-test" ? ' <span class="badge plain">Agent test</span>' : ""), O.STATUS[o.status], o.review ? `#/reviews/${o.id}` : ""]);
-    return `${head("/orders", "Orders", "Every order is checked when it arrives: the name, the address, the amount and the note. Unusual ones wait for you.")}
+    <div class="card section"><h2>Do these first</h2>${s.map(([a,n,o,i],c)=>`<div class="todo"><span class="n">${c+1}</span><div><strong>${a}</strong><br><span class="muted">${n}</span></div><a class="button quiet" href="${o}">${i}</a></div>`).join("")}</div>
+    <div class="section"><h2>Every feature</h2><div class="features">${AREAS.map(a=>`<div class="feature-area" data-area="${a.id}"><h3><i></i>${esc(a.label)}</h3>${a.pages.map(n=>`<a href="#${n.href}">${esc(n.label)}<small>${esc(n.text)}</small></a>`).join("")}</div>`).join("")}</div></div>`},"/orders":()=>{const e=O.orders().map(s=>[s.id,s.total,(s.review?s.review.status==="open"?`<span class="badge ${s.review.risk}">Waiting for you</span>`:`<span class="badge plain">${esc(O.DECISION[s.review.status])}</span>`:'<span class="badge ok">Checked</span>')+(s.source==="agent-test"?' <span class="badge plain">Agent test</span>':""),O.STATUS[s.status],s.review?`#/reviews/${s.id}`:""]);return`${head("/orders","Orders","Every order is checked when it arrives: the name, the address, the amount and the note. Unusual ones wait for you.")}
     <div class="card"><table><thead><tr><th>Order</th><th class="num">Amount</th><th>Check</th><th>In WooCommerce</th></tr></thead><tbody>
-    ${rows.map(([id, amount, check, woo, href]) => `<tr ${href ? `class="link" data-href="${href}"` : ""}><td>${href ? `<a href="${href}">#${id}</a>` : `#${id}`}</td><td class="num">${pln(amount, 2)}</td><td class="wrap-cell">${check}</td><td>${esc(woo)}</td></tr>`).join("")}
-    </tbody></table><p class="small muted" style="margin-top:10px">These are the orders of the <a href="shop/">demo shop</a>; place one there and it appears here. Its admin is <a href="shop/admin/#/orders">here</a>. In the product, orders arrive as signed WooCommerce webhooks, and postcodes are checked against GeoNames.</p></div>`;
-  },
-
-  "/reviews": () => {
-    const rank = (r) => (r.status === "open" ? 0 : 10) + (r.risk === "high" ? 0 : 1);
-    const list = reviews().sort((a, b) => rank(a) - rank(b) || b.amount - a.amount);
-    return `${head("/reviews", "Waiting for you", "Unusual orders. They are on hold in WooCommerce until you decide, so nobody packs them by mistake.")}
+    ${e.map(([s,t,a,n,o])=>`<tr ${o?`class="link" data-href="${o}"`:""}><td>${o?`<a href="${o}">#${s}</a>`:`#${s}`}</td><td class="num">${pln(t,2)}</td><td class="wrap-cell">${a}</td><td>${esc(n)}</td></tr>`).join("")}
+    </tbody></table><p class="small muted" style="margin-top:10px">These are the orders of the <a href="shop/">demo shop</a>; place one there and it appears here. Its admin is <a href="shop/admin/#/orders">here</a>. In the product, orders arrive as signed WooCommerce webhooks, and postcodes are checked against GeoNames.</p></div>`},"/reviews":()=>{const e=t=>(t.status==="open"?0:10)+(t.risk==="high"?0:1),s=reviews().sort((t,a)=>e(t)-e(a)||a.amount-t.amount);return`${head("/reviews","Waiting for you","Unusual orders. They are on hold in WooCommerce until you decide, so nobody packs them by mistake.")}
     <div class="card"><table><thead><tr><th>Order</th><th class="num">Amount</th><th>Risk</th><th>Why it waits</th><th class="hide-phone">In WooCommerce</th></tr></thead><tbody>
-    ${list.map((r) => `<tr class="link" data-href="#/reviews/${r.id}"><td><a href="#/reviews/${r.id}" style="white-space:nowrap"><strong>#${r.id}</strong></a></td><td class="num">${pln(r.amount, 2)}</td>
-      <td>${r.status === "open" ? `<span class="badge ${r.risk}">Risk: ${r.risk}</span>` : `<span class="badge plain">${esc(decisionLabel(r))}</span>`}</td><td>${esc(r.why)}</td><td class="hide-phone">${esc(r.woo)}</td></tr>`).join("")}
+    ${s.map(t=>`<tr class="link" data-href="#/reviews/${t.id}"><td><a href="#/reviews/${t.id}" style="white-space:nowrap"><strong>#${t.id}</strong></a></td><td class="num">${pln(t.amount,2)}</td>
+      <td>${t.status==="open"?`<span class="badge ${t.risk}">Risk: ${t.risk}</span>`:`<span class="badge plain">${esc(decisionLabel(t))}</span>`}</td><td>${esc(t.why)}</td><td class="hide-phone">${esc(t.woo)}</td></tr>`).join("")}
     </tbody></table></div>
-    <p class="small muted section">The rules run first and never need AI. For flagged orders a model suggests a decision; a person makes it. Names, contacts and addresses are never sent to an AI provider.</p>`;
-  },
-
-  "/messages": () => `${head("/messages", "Messages", "What customers wrote, in their language, with an answer that quotes your shop's rules.")}
-    <div class="grid">${O.messages().map((m) => `<div class="card">
-      <div class="row" style="justify-content:space-between"><strong>${esc(m.from)}, ${esc(m.language)}</strong>${m.open ? '<span class="badge warn">Waits for an answer</span>' : '<span class="badge ok">Answered</span>'}</div>
+    <p class="small muted section">The rules run first and never need AI. For flagged orders a model suggests a decision; a person makes it. Names, contacts and addresses are never sent to an AI provider.</p>`},"/messages":()=>`${head("/messages","Messages","What customers wrote, in their language, with an answer that quotes your shop's rules.")}
+    <div class="grid">${O.messages().map(e=>`<div class="card">
+      <div class="row" style="justify-content:space-between"><strong>${esc(e.from)}, ${esc(e.language)}</strong>${e.open?'<span class="badge warn">Waits for an answer</span>':'<span class="badge ok">Answered</span>'}</div>
       <div class="grid two section" style="margin-top:12px">
-        <div><p class="small muted">The customer wrote</p><div class="bubble">${esc(m.text)}</div><p class="small muted" style="margin-top:6px">In English: ${esc(m.english)}</p></div>
-        <div><p class="small muted">${m.open ? "Suggested answer" : m.sentBy === "Ari" ? "Sent by Ari, the voice assistant" : "Sent answer"}</p><div class="bubble me">${esc(m.open ? m.answer : m.sent || m.answer)}</div>
-          <div class="quote" style="margin-top:8px"><b>${esc(m.source[0])}:</b> “${esc(m.source[1])}”</div>${m.stale ? `<p class="small muted" style="margin-top:6px">${esc(m.stale)}</p>` : ""}</div>
+        <div><p class="small muted">The customer wrote</p><div class="bubble">${esc(e.text)}</div><p class="small muted" style="margin-top:6px">In English: ${esc(e.english)}</p></div>
+        <div><p class="small muted">${e.open?"Suggested answer":e.sentBy==="Ari"?"Sent by Ari, the voice assistant":"Sent answer"}</p><div class="bubble me">${esc(e.open?e.answer:e.sent||e.answer)}</div>
+          <div class="quote" style="margin-top:8px"><b>${esc(e.source[0])}:</b> \u201C${esc(e.source[1])}\u201D</div>${e.stale?`<p class="small muted" style="margin-top:6px">${esc(e.stale)}</p>`:""}</div>
       </div>
-      ${m.open ? `<div class="row" style="margin-top:14px"><button class="button" data-answer="${m.id}">Send this answer</button><button class="button quiet" data-copy="${m.id}">Copy</button></div>` : ""}
+      ${e.open?`<div class="row" style="margin-top:14px"><button class="button" data-answer="${e.id}">Send this answer</button><button class="button quiet" data-copy="${e.id}">Copy</button></div>`:""}
     </div>`).join("")}</div>
-    <p class="small muted section">The quoted sentence comes from KnowledgeCore: per-store documents behind row-level security. If the rules do not answer the question, the suggestion says so instead of guessing.</p>`,
-
-  "/profit": () => {
-    let run = profit.sales; const bars = [["Sales", 0, run, "up"]];
-    for (const [, v, short] of profit.steps) { bars.push([short, run + v, run, "down"]); run += v; }
-    bars.push(["Left", 0, run, "left"]);
-    const W = 760, H = 300, top = 20, base = 250, scale = (base - top) / profit.sales, bw = W / bars.length;
-    const svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Sales of ${pln(profit.sales)} fall to ${pln(run)} after every cost" style="width:100%;height:auto">
-      <line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="var(--line-strong)"/>
-      ${bars.map(([label, low, high, kind], i) => { const x = i * bw + 8, y = base - high * scale, h = (high - low) * scale;
-        const fill = kind === "down" ? "var(--chart-down)" : kind === "left" ? "var(--area-ink)" : "var(--chart-up)";
-        return `<g><rect class="bar-anim" x="${x}" y="${base}" width="${bw - 16}" height="0" data-y="${y}" data-h="${h}" rx="4" fill="${fill}"/>
-          <text x="${x + (bw - 16) / 2}" y="${y - 6}" text-anchor="middle" font-size="12" fill="var(--ink)" font-weight="650">${kind === "down" ? "−" : ""}${fmt(high - low)}</text>
-          <text x="${x + (bw - 16) / 2}" y="${base + 18}" text-anchor="middle" font-size="11" fill="var(--muted)">${esc(label)}</text></g>`; }).join("")}
-    </svg>`;
-    return `${head("/profit", "Profit", "What is left after goods, delivery, packaging, payment fees, refunds, ads and the fixed costs. December, all orders.")}
+    <p class="small muted section">The quoted sentence comes from KnowledgeCore: per-store documents behind row-level security. If the rules do not answer the question, the suggestion says so instead of guessing.</p>`,"/profit":()=>{let e=profit.sales;const s=[["Sales",0,e,"up"]];for(const[,l,d]of profit.steps)s.push([d,e+l,e,"down"]),e+=l;s.push(["Left",0,e,"left"]);const t=760,a=300,n=20,o=250,i=(o-n)/profit.sales,c=t/s.length,u=`<svg viewBox="0 0 ${t} ${a}" role="img" aria-label="Sales of ${pln(profit.sales)} fall to ${pln(e)} after every cost" style="width:100%;height:auto">
+      <line x1="0" x2="${t}" y1="${o}" y2="${o}" stroke="var(--line-strong)"/>
+      ${s.map(([l,d,h,p],v)=>{const m=v*c+8,r=o-h*i,g=(h-d)*i,f=p==="down"?"var(--chart-down)":p==="left"?"var(--area-ink)":"var(--chart-up)";return`<g><rect class="bar-anim" x="${m}" y="${o}" width="${c-16}" height="0" data-y="${r}" data-h="${g}" rx="4" fill="${f}"/>
+          <text x="${m+(c-16)/2}" y="${r-6}" text-anchor="middle" font-size="12" fill="var(--ink)" font-weight="650">${p==="down"?"\u2212":""}${fmt(h-d)}</text>
+          <text x="${m+(c-16)/2}" y="${o+18}" text-anchor="middle" font-size="11" fill="var(--muted)">${esc(l)}</text></g>`}).join("")}
+    </svg>`;return`${head("/profit","Profit","What is left after goods, delivery, packaging, payment fees, refunds, ads and the fixed costs. December, all orders.")}
     <div class="grid three"><div class="card tile"><span class="label">Sold</span><span class="value">${pln(profit.sales)}</span><small>118 orders</small></div>
-      <div class="card tile"><span class="label">Profit per order before ads</span><span class="value">${pln(49.73, 2)}</span><small>after goods, delivery, fees and refunds</small></div>
-      <div class="card tile" style="background:var(--accent-soft)"><span class="label">Left after all costs</span><span class="value">${pln(run)}</span><small>${fmt(run / profit.sales * 100, 1)}% of sales</small></div></div>
-    <div class="card section"><h2>From sales to what stays with you</h2>${svg}
-      <table class="small" style="margin-top:6px"><tbody>${profit.steps.map(([l, v]) => `<tr><td>${esc(l)}</td><td class="num neg">${pln(v)}</td></tr>`).join("")}<tr><td><strong>Left for you</strong></td><td class="num"><strong>${pln(run)}</strong></td></tr></tbody></table></div>
+      <div class="card tile"><span class="label">Profit per order before ads</span><span class="value">${pln(49.73,2)}</span><small>after goods, delivery, fees and refunds</small></div>
+      <div class="card tile" style="background:var(--accent-soft)"><span class="label">Left after all costs</span><span class="value">${pln(e)}</span><small>${fmt(e/profit.sales*100,1)}% of sales</small></div></div>
+    <div class="card section"><h2>From sales to what stays with you</h2>${u}
+      <table class="small" style="margin-top:6px"><tbody>${profit.steps.map(([l,d])=>`<tr><td>${esc(l)}</td><td class="num neg">${pln(d)}</td></tr>`).join("")}<tr><td><strong>Left for you</strong></td><td class="num"><strong>${pln(e)}</strong></td></tr></tbody></table></div>
     <div class="grid two section">
-      <div class="card"><h2>Orders that lost money</h2><table><tbody>${lossOrders.map(([id, what, v]) => `<tr><td><strong>${esc(id)}</strong><br><span class="small muted">${esc(what)}</span></td><td class="num neg">${pln(v, 2)}</td></tr>`).join("")}</tbody></table></div>
-      <div class="card"><h2>Products that earn the most, and the least</h2><table><tbody>${products.best.map(([n, v]) => `<tr><td>${esc(n)}</td><td class="num pos">${pln(v)}</td></tr>`).join("")}<tr><td colspan="2" class="small muted">The least</td></tr>${products.worst.map(([n, v]) => `<tr><td>${esc(n)}</td><td class="num ${v < 0 ? "neg" : ""}">${pln(v)}</td></tr>`).join("")}</tbody></table></div>
-    </div>`;
-  },
-
-  "/campaigns/check": () => `${head("/campaigns/check", "Before a sale", "Try a discount before you start it. The panel counts; nothing is sent to the shop.")}
+      <div class="card"><h2>Orders that lost money</h2><table><tbody>${lossOrders.map(([l,d,h])=>`<tr><td><strong>${esc(l)}</strong><br><span class="small muted">${esc(d)}</span></td><td class="num neg">${pln(h,2)}</td></tr>`).join("")}</tbody></table></div>
+      <div class="card"><h2>Products that earn the most, and the least</h2><table><tbody>${products.best.map(([l,d])=>`<tr><td>${esc(l)}</td><td class="num pos">${pln(d)}</td></tr>`).join("")}<tr><td colspan="2" class="small muted">The least</td></tr>${products.worst.map(([l,d])=>`<tr><td>${esc(l)}</td><td class="num ${d<0?"neg":""}">${pln(d)}</td></tr>`).join("")}</tbody></table></div>
+    </div>`},"/campaigns/check":()=>`${head("/campaigns/check","Before a sale","Try a discount before you start it. The panel counts; nothing is sent to the shop.")}
     <div class="grid two"><div class="card">
       <div class="slider"><label for="disc"><span>Discount on every product</span><span id="disc-v"></span></label><input id="disc" type="range" min="0" max="40" value="15"></div>
       <div class="slider"><label for="grow"><span>More orders you expect</span><span id="grow-v"></span></label><input id="grow" type="range" min="0" max="120" value="20"></div>
       <p class="small muted">Based on December: 118 orders, an average basket of 140.50 PLN without VAT, 67.29 PLN of goods, and 23.48 PLN for delivery, packaging, fees and refunds per order.</p>
-    </div><div class="card"><div id="verdict"></div><table class="section"><tbody id="sale-table"></tbody></table></div></div>`,
-
-  "/books/cash": () => `${head("/books/cash", "Cash flow", "Will the money in the bank be enough? The next 13 weeks, with every tax day and the supplier.")}
+    </div><div class="card"><div id="verdict"></div><table class="section"><tbody id="sale-table"></tbody></table></div></div>`,"/books/cash":()=>`${head("/books/cash","Cash flow","Will the money in the bank be enough? The next 13 weeks, with every tax day and the supplier.")}
     <div class="card"><h2 id="cash-title"></h2><div id="cash-chart"></div><p class="small muted">The dashed line is your safety line: ${pln(SAFETY)}. Money in: estimates from the last three months. Out: the payments below, and about ${pln(OPS)} every week for delivery, ads and payment fees.</p></div>
     <div class="card section"><h2>Payments in the next weeks</h2><table><thead><tr><th>When</th><th>What</th><th class="num">Amount</th></tr></thead><tbody>
-    ${payments.slice(0, 8).map(([d, w, a]) => `<tr><td>${day(d)}</td><td>${esc(w)}</td><td class="num">${pln(a)}</td></tr>`).join("")}</tbody></table></div>`,
-
-  "/books/taxes": () => `${head("/books/taxes", "VAT and taxes", "How much to put aside, and until when to pay it.")}
+    ${payments.slice(0,8).map(([e,s,t])=>`<tr><td>${day(e)}</td><td>${esc(s)}</td><td class="num">${pln(t)}</td></tr>`).join("")}</tbody></table></div>`,"/books/taxes":()=>`${head("/books/taxes","VAT and taxes","How much to put aside, and until when to pay it.")}
     <div class="grid three"><div class="card tile"><span class="label">VAT for December</span><span class="value">${pln(3813)}</span><small>by 25 January</small></div>
     <div class="card tile"><span class="label">Social insurance (ZUS)</span><span class="value">${pln(1780)}</span><small>by 20 January</small></div>
     <div class="card tile"><span class="label">Income tax advance</span><span class="value">${pln(610)}</span><small>by 20 January</small></div></div>
-    <div class="card section"><h2>Put aside from every 100 PLN of sales</h2><p style="font-size:18px"><strong>${fmt(3813 / profit.sales * 100, 1)} PLN</strong> for VAT and <strong>${fmt((1780 + 610) / profit.sales * 100, 1)} PLN</strong> for ZUS and income tax.</p>
-    <p class="small muted">Estimates under Polish rules. Your accountant has the last word. The panel does not issue invoices and does not connect to a bank.</p></div>`,
-
-  "/books/afford": () => `${head("/books/afford", "Can I afford it?", "A new employee, a big purchase or a loan. Count first, with your own cash flow.")}
+    <div class="card section"><h2>Put aside from every 100 PLN of sales</h2><p style="font-size:18px"><strong>${fmt(3813/profit.sales*100,1)} PLN</strong> for VAT and <strong>${fmt(2390/profit.sales*100,1)} PLN</strong> for ZUS and income tax.</p>
+    <p class="small muted">Estimates under Polish rules. Your accountant has the last word. The panel does not issue invoices and does not connect to a bank.</p></div>`,"/books/afford":()=>`${head("/books/afford","Can I afford it?","A new employee, a big purchase or a loan. Count first, with your own cash flow.")}
     <div class="grid two"><div class="card">
       <div class="slider"><label for="monthly"><span>New cost every month</span><span id="monthly-v"></span></label><input id="monthly" type="range" min="0" max="8000" step="100" value="3200"></div>
       <div class="slider"><label for="once"><span>One payment now</span><span id="once-v"></span></label><input id="once" type="range" min="0" max="20000" step="500" value="0"></div>
       <p class="small muted">For example a part-time employee costs the employer about the monthly amount; a new oven or a van is the one payment.</p>
-    </div><div class="card"><div id="afford-verdict"></div><div id="afford-chart" class="section"></div></div></div>`,
-
-  "/readiness": () => `${head("/readiness", "Storefront readiness", "Can buyers and AI assistants read your product pages? Read-only checks of public pages, with your written permission.")}
+    </div><div class="card"><div id="afford-verdict"></div><div id="afford-chart" class="section"></div></div></div>`,"/readiness":()=>`${head("/readiness","Storefront readiness","Can buyers and AI assistants read your product pages? Read-only checks of public pages, with your written permission.")}
     <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">The demo shop: <a href="shop/">Oakline Home</a></h2><button class="button" type="button" id="run-check">Check the shop now</button></div>
     <p class="small muted" style="margin-top:6px">This reads the demo shop's real pages from this site: the product list (a stand-in for the WooCommerce Store API) and every product page with its schema.org data.</p>
     <ul class="clean section" id="ready-results"></ul></div>
@@ -437,19 +99,15 @@ const PAGES = {
       <p>Send a test agent to the demo shop with a task. It reads the same pages, decides to buy or to stop, and places the order through the shop. The verdict comes from the shop's own order data, not from what the agent says.</p>
       <div class="chips section" id="agent-tasks"></div>
       <ol class="clean section" id="agent-steps"></ol><div id="agent-verdict"></div>
-      <p class="small muted" style="margin-top:12px">Here a scripted agent stands in for the model, so it costs nothing and gives the same result every time. In AgentReady a local model (Ollama, qwen3) reads the request and makes the buy-or-stop decision, in a sandbox with two WooCommerce stores and mock payments; prices and actions are never taken from the model's words. <a href="https://github.com/batuhanyigitt/batuhanyigitt.github.io/tree/main/agentready-platform/sandbox">The sandbox's code</a>.</p></div>`,
-
-  "/ask": () => `${head("/ask", "Your adviser", "The panel calculates; the AI provider explains. It sees totals, prices, stock and costs, never a customer's name.")}
+      <p class="small muted" style="margin-top:12px">Here a scripted agent stands in for the model, so it costs nothing and gives the same result every time. In AgentReady a local model (Ollama, qwen3) reads the request and makes the buy-or-stop decision, in a sandbox with two WooCommerce stores and mock payments; prices and actions are never taken from the model's words.</p></div>`,"/ask":()=>`${head("/ask","Your adviser","The panel calculates; the AI provider explains. It sees totals, prices, stock and costs, never a customer's name.")}
     <div class="card"><div class="chips" id="asks"></div><div id="answers" class="grid section"></div>
     <form id="ask-form" class="row section"><input id="ask-input" style="flex:1;min-width:200px;border:1px solid var(--line);border-radius:999px;padding:9px 14px;background:var(--surface)" placeholder="Ask anything about your shop"><button class="button">Ask</button></form>
-    <p class="small muted" style="margin-top:8px">In this demo the answers are written in advance. In the product they come from the shop's own numbers and the AI provider you connect.</p></div>`,
-
-  "/connection": () => `${head("/connection", "Shop connection", "The one thing a shop installs: a small WordPress plugin. The panel and every calculation stay on the server.")}
+    <p class="small muted" style="margin-top:8px">In this demo the answers are written in advance. In the product they come from the shop's own numbers and the AI provider you connect.</p></div>`,"/connection":()=>`${head("/connection","Shop connection","The one thing a shop installs: a small WordPress plugin. The panel and every calculation stay on the server.")}
     <div class="grid two"><div class="wp" aria-label="How the plugin looks in WordPress">
-      <div class="wp-bar">W  Oakline Home · WordPress</div>
-      <div class="wp-body"><div class="wp-side"><div>Dashboard</div><div>Posts</div><div>WooCommerce</div><div class="on">↳ AgentReady</div><div>Products</div><div>Plugins</div></div>
+      <div class="wp-bar">W  Oakline Home \xB7 WordPress</div>
+      <div class="wp-body"><div class="wp-side"><div>Dashboard</div><div>Posts</div><div>WooCommerce</div><div class="on">\u21B3 AgentReady</div><div>Products</div><div>Plugins</div></div>
       <div class="wp-main"><h3>AgentReady</h3><div class="wp-box"><p style="font-size:13px;color:#50575e">This month</p><p style="font-size:22px;margin:4px 0 10px"><b>${pln(2790)}</b> left after all costs</p>
-      <p style="font-size:13px;margin-bottom:12px">${open()} ${open() === 1 ? "order waits" : "orders wait"} for a decision · ${unanswered()} messages</p><button class="wp-btn" id="open-panel">Open the panel</button>
+      <p style="font-size:13px;margin-bottom:12px">${open()} ${open()===1?"order waits":"orders wait"} for a decision \xB7 ${unanswered()} messages</p><button class="wp-btn" id="open-panel">Open the panel</button>
       <p style="font-size:12px;color:#50575e;margin-top:10px">The button asks for a link that works once and for one minute.</p></div>
       <p style="font-size:13px;margin-top:12px"><a href="shop/admin/#/agentready">Open the demo shop's admin</a> to see orders, statuses and AgentReady's notes.</p></div></div></div>
     <div class="card"><h2>What the plugin sends</h2><table><tbody>
@@ -457,209 +115,32 @@ const PAGES = {
       <tr><td>Orders and refunds: amounts and products</td><td><span class="badge ok">Sent</span></td></tr>
       <tr><td>Customer names, addresses, phones, e-mails</td><td><span class="badge bad">Never</span></td></tr>
       <tr><td>Anything in the checkout path</td><td><span class="badge bad">Never</span></td></tr></tbody></table>
-      <p class="small muted" style="margin-top:10px">An administrator opts in first; the plugin sends from WP-Cron. Disconnecting deletes the sent orders from the panel. The plugin is GPL-2.0-or-later, so anyone can read what it does.</p></div></div>`,
-
-  "/activity": () => `${head("/activity", "Activity", "Who decided what, and when. Decisions you make in this demo appear here.")}
-    <div class="card"><table><thead><tr><th>When</th><th>Who</th><th>What</th></tr></thead><tbody>${O.activity().map((a) => `<tr><td style="white-space:nowrap">${esc(ago(a.at))}</td><td>${esc(a.who)}</td><td>${esc(a.what)}</td></tr>`).join("")}</tbody></table>
-    <p class="small muted" style="margin-top:10px">The demo shop and its admin write here too. <button class="button quiet" type="button" id="reset-demo" style="padding:4px 12px">Reset the demo data</button></p></div>`,
-};
-
-function decisionLabel(r) { return r.status === "open" ? "Waiting" : O.DECISION[r.status]; }
-
-function reviewPage(id) {
-  const r = reviews().find((x) => x.id === id);
-  if (!r) return notFound();
-  const done = r.status !== "open";
-  const wooText = { "On hold": "This order is on hold in WooCommerce. It goes back to “Processing” when you approve it.",
-    "Processing": "Approved. The order is back to “Processing” in WooCommerce and can be packed.",
-    "Cancelled": "Cancelled. WooCommerce shows the order as “Cancelled”.",
-    "Completed": "Completed in WooCommerce: the parcel has left." }[r.woo] || "";
-  return `<div class="head" data-area="orders"><p class="area-name"><i></i>Orders and messages</p><p><a href="#/reviews">← Orders waiting for you</a></p><h1 style="margin-top:8px">Order #${r.id}</h1>
-    <p class="lead">${pln(r.amount, 2)} · ${esc(r.customer)} · ${esc(r.address)}</p><div style="height:22px"></div></div>
+      <p class="small muted" style="margin-top:10px">An administrator opts in first; the plugin sends from WP-Cron. Disconnecting deletes the sent orders from the panel. The plugin is GPL-2.0-or-later, so anyone can read what it does.</p></div></div>`,"/activity":()=>`${head("/activity","Activity","Who decided what, and when. Decisions you make in this demo appear here.")}
+    <div class="card"><table><thead><tr><th>When</th><th>Who</th><th>What</th></tr></thead><tbody>${O.activity().map(e=>`<tr><td style="white-space:nowrap">${esc(ago(e.at))}</td><td>${esc(e.who)}</td><td>${esc(e.what)}</td></tr>`).join("")}</tbody></table>
+    <p class="small muted" style="margin-top:10px">The demo shop and its admin write here too. <button class="button quiet" type="button" id="reset-demo" style="padding:4px 12px">Reset the demo data</button></p></div>`};function decisionLabel(e){return e.status==="open"?"Waiting":O.DECISION[e.status]}function reviewPage(e){const s=reviews().find(n=>n.id===e);if(!s)return notFound();const t=s.status!=="open",a={"On hold":"This order is on hold in WooCommerce. It goes back to \u201CProcessing\u201D when you approve it.",Processing:"Approved. The order is back to \u201CProcessing\u201D in WooCommerce and can be packed.",Cancelled:"Cancelled. WooCommerce shows the order as \u201CCancelled\u201D.",Completed:"Completed in WooCommerce: the parcel has left."}[s.woo]||"";return`<div class="head" data-area="orders"><p class="area-name"><i></i>Orders and messages</p><p><a href="#/reviews">\u2190 Orders waiting for you</a></p><h1 style="margin-top:8px">Order #${s.id}</h1>
+    <p class="lead">${pln(s.amount,2)} \xB7 ${esc(s.customer)} \xB7 ${esc(s.address)}</p><div style="height:22px"></div></div>
     <div class="grid two">
-      <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Why it was flagged</h2><span class="badge ${r.risk}">Risk: ${r.risk}</span></div>
-        <ul class="dots section" style="margin-top:12px">${r.rules.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-        ${r.note ? `<p class="small muted section">The customer's note</p><div class="quote">${esc(r.note)}</div>` : ""}
-        <table class="section small"><tbody>${r.items.map(([n, q, p]) => `<tr><td>${q} × ${esc(n)}</td><td class="num">${pln(q * p, 2)}</td></tr>`).join("")}</tbody></table></div>
+      <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Why it was flagged</h2><span class="badge ${s.risk}">Risk: ${s.risk}</span></div>
+        <ul class="dots section" style="margin-top:12px">${s.rules.map(n=>`<li>${esc(n)}</li>`).join("")}</ul>
+        ${s.note?`<p class="small muted section">The customer's note</p><div class="quote">${esc(s.note)}</div>`:""}
+        <table class="section small"><tbody>${s.items.map(([n,o,i])=>`<tr><td>${o} \xD7 ${esc(n)}</td><td class="num">${pln(o*i,2)}</td></tr>`).join("")}</tbody></table></div>
       <div class="grid">
-        <div class="card area-card" data-area="ai"><p class="small muted">Suggestion</p><h2 style="margin:2px 0 6px">${esc(r.suggestion[0])}</h2><p>${esc(r.suggestion[1])}</p>
+        <div class="card area-card" data-area="ai"><p class="small muted">Suggestion</p><h2 style="margin:2px 0 6px">${esc(s.suggestion[0])}</h2><p>${esc(s.suggestion[1])}</p>
           <p class="small muted" style="margin-top:8px">Only a suggestion. Names, contacts and addresses are never sent to an AI provider.</p></div>
-        <div class="card"><p class="small muted">WooCommerce status</p><h2 style="margin:2px 0 6px">${esc(r.woo)}</h2><p class="muted">${wooText}</p><p class="small" style="margin-top:8px"><a href="shop/admin/#/order/${r.id}">See the order in the shop admin →</a></p></div>
-        <div class="card"><h2>Decision</h2>${done ? `<p><span class="badge plain">${esc(decisionLabel(r))}</span></p><p class="small muted" style="margin-top:8px">See it in <a href="#/activity">Activity</a>.</p>`
-          : `<div class="row"><button class="button" data-decide="approved">Approve and send</button><button class="button quiet" data-decide="asked">Ask the customer</button><button class="button danger" data-decide="cancelled">Cancel the order</button></div>`}</div>
-      </div></div>`;
-}
-
-function notFound() { return `${head("/x", "Not in this demo")}<p>This address is not part of the demo. <a href="#/">Back to today</a>.</p>`; }
-
-function laterPage(path) {
-  const now = here(path);
-  if (!now) return notFound();
-  const built = Object.keys(PAGES).filter((p) => p !== "/" && here(p)).map((p) => here(p).page);
-  return `${head(path, esc(now.page.label), esc(now.page.text))}
+        <div class="card"><p class="small muted">WooCommerce status</p><h2 style="margin:2px 0 6px">${esc(s.woo)}</h2><p class="muted">${a}</p><p class="small" style="margin-top:8px"><a href="shop/admin/#/order/${s.id}">See the order in the shop admin \u2192</a></p></div>
+        <div class="card"><h2>Decision</h2>${t?`<p><span class="badge plain">${esc(decisionLabel(s))}</span></p><p class="small muted" style="margin-top:8px">See it in <a href="#/activity">Activity</a>.</p>`:'<div class="row"><button class="button" data-decide="approved">Approve and send</button><button class="button quiet" data-decide="asked">Ask the customer</button><button class="button danger" data-decide="cancelled">Cancel the order</button></div>'}</div>
+      </div></div>`}function notFound(){return`${head("/x","Not in this demo")}<p>This address is not part of the demo. <a href="#/">Back to today</a>.</p>`}function laterPage(e){const s=here(e);if(!s)return notFound();const t=Object.keys(PAGES).filter(a=>a!=="/"&&here(a)).map(a=>here(a).page);return`${head(e,esc(s.page.label),esc(s.page.text))}
     <div class="not-built"><h2>This page is in the product, not in the demo</h2>
-    <p>The demo shows ${built.length} of the console's 46 pages, with invented data. The real page is a Next.js route in <a href="https://github.com/batuhanyigitt/batuhanyigitt.github.io/tree/main/agentready-platform/console/app">console/app</a>.</p>
-    <p class="section" style="margin-top:14px">Pages you can try here:</p><div class="chips" style="margin-top:8px">${built.map((p) => `<a class="button quiet" href="#${p.href}">${esc(p.label)}</a>`).join("")}</div></div>`;
-}
-
-// ---------------------------------------------------------------- interactive parts
-function wireSale() {
-  const disc = $("#disc"), grow = $("#grow");
-  const draw = () => {
-    const d = +disc.value / 100, g = +grow.value / 100, orders = 118, basket = 140.5, goods = 67.29, other = 23.48;
-    const before = basket - goods - other, after = basket * (1 - d) - goods - other;
-    const totalBefore = orders * before, totalAfter = orders * (1 + g) * after;
-    const need = after > 0 ? (totalBefore / after / orders - 1) * 100 : Infinity;
-    $("#disc-v").textContent = `${disc.value}%`; $("#grow-v").textContent = `+${grow.value}%`;
-    let cls, text;
-    if (after <= 0) { cls = "bad"; text = `Every order loses ${pln(-after, 2)} at this discount. More orders only make it worse.`; }
-    else if (totalAfter >= totalBefore) { cls = "good"; text = `This sale earns ${pln(totalAfter - totalBefore)} more than doing nothing, if the orders come.`; }
-    else if (need > 200) { cls = "bad"; text = `This sale earns ${pln(totalBefore - totalAfter)} less. Each order would earn only ${pln(after, 2)}, so you would need more than three times as many orders just to break even.`; }
-    else { cls = need > 100 ? "bad" : "warn"; text = `This sale earns ${pln(totalBefore - totalAfter)} less. It needs ${fmt(need)}% more orders just to break even.`; }
-    $("#verdict").innerHTML = `<div class="verdict ${cls}">${text}</div>`;
-    $("#sale-table").innerHTML = `<tr><td>Profit per order</td><td class="num">${pln(before, 2)}</td><td class="num ${after < 0 ? "neg" : ""}">${pln(after, 2)}</td></tr>
-      <tr><td>Orders in a month</td><td class="num">${orders}</td><td class="num">${fmt(orders * (1 + g))}</td></tr>
-      <tr><td><strong>Profit in a month</strong></td><td class="num"><strong>${pln(totalBefore)}</strong></td><td class="num ${totalAfter < totalBefore ? "neg" : "pos"}"><strong>${pln(totalAfter)}</strong></td></tr>`;
-  };
-  $("#sale-table").closest("table").insertAdjacentHTML("afterbegin", `<thead><tr><th></th><th class="num">Without the sale</th><th class="num">With the sale</th></tr></thead>`);
-  disc.oninput = grow.oninput = draw; draw();
-}
-
-function cashChart(points, height = 240) {
-  const W = 760, H = height, padL = 54, padR = 34, padB = 26, top = 14;
-  const values = points.map((p) => p.balance).concat([SAFETY, 0]);
-  const max = Math.max(...values) * 1.1, min = Math.min(...values, 0);
-  const X = (i) => padL + i * (W - padL - padR) / (points.length - 1), Y = (v) => top + (max - v) / (max - min) * (H - top - padB);
-  const path = points.map((p, i) => `${i ? "L" : "M"}${X(i).toFixed(1)} ${Y(p.balance).toFixed(1)}`).join("");
-  const ticks = [0, 5000, 10000, 15000, 20000, 25000, 30000].filter((t) => t <= max);
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Bank balance for 13 weeks" style="width:100%;height:auto">
-    ${ticks.map((t) => `<line x1="${padL}" x2="${W - padR}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="${padL - 8}" y="${Y(t) + 4}" text-anchor="end" font-size="11" fill="var(--muted)">${fmt(t / 1000)}k</text>`).join("")}
-    <line x1="${padL}" x2="${W - padR}" y1="${Y(SAFETY)}" y2="${Y(SAFETY)}" stroke="var(--red)" stroke-dasharray="5 5"/>
-    <path d="${path}" fill="none" stroke="var(--area-ink)" stroke-width="2.5"/>
-    ${points.map((p, i) => `<circle cx="${X(i)}" cy="${Y(p.balance)}" r="4" fill="${p.balance < SAFETY ? "var(--red)" : "var(--area-ink)"}"><title>Week of ${day(p.start)}: ${pln(p.balance)}</title></circle>`).join("")}
-    ${points.filter((_, i) => i % 2 === 0).map((p) => `<text x="${X(p.week)}" y="${H - 6}" text-anchor="middle" font-size="11" fill="var(--muted)">${day(p.start)}</text>`).join("")}
-  </svg>`;
-}
-function wireCash() {
-  const pts = cashSeries(); const low = pts.reduce((a, b) => (b.balance < a.balance ? b : a));
-  $("#cash-title").textContent = `Lowest point: ${pln(low.balance)}, in the week of ${day(low.start)}`;
-  $("#cash-chart").innerHTML = cashChart(pts);
-}
-function wireAfford() {
-  const m = $("#monthly"), o = $("#once");
-  const draw = () => {
-    $("#monthly-v").textContent = pln(+m.value); $("#once-v").textContent = pln(+o.value);
-    const pts = cashSeries(+m.value, +o.value), low = pts.reduce((a, b) => (b.balance < a.balance ? b : a));
-    let cls = "good", text = `Yes. The bank balance stays above your safety line; the lowest point is ${pln(low.balance)}.`;
-    if (low.balance < 0) { cls = "bad"; text = `No. In the week of ${day(low.start)} the account would be ${pln(low.balance)}.`; }
-    else if (low.balance < SAFETY) { cls = "warn"; text = `Only just. In the week of ${day(low.start)} only ${pln(low.balance)} would be left, under your safety line of ${pln(SAFETY)}.`; }
-    $("#afford-verdict").innerHTML = `<div class="verdict ${cls}">${text}</div>`;
-    $("#afford-chart").innerHTML = cashChart(pts, 220);
-  };
-  m.oninput = o.oninput = draw; draw();
-}
-const ASKS = [
-  ["What should I do this week to earn more?", `<p>Three things, in order of money:</p><ul class="dots" style="margin-top:6px"><li><b>Stop free delivery under 120 PLN.</b> 31 orders under that amount cost you ${pln(412)} in December.</li><li><b>Raise the tea strainer to 34 PLN</b> or sell it only in a basket. At 28 PLN it lost ${pln(42)} last month.</li><li><b>Reorder the oak lamp now.</b> It earns the most and runs out in about 9 days.</li></ul>`],
-  ["Can I run a 20% sale in February?", `<p>Only if orders grow by about 130%. At 20% off, profit per order falls from ${pln(49.73, 2)} to ${pln(21.63, 2)}. A 10% sale needs about 39% more orders. <a href="#/campaigns/check">Try it in Before a sale</a>.</p>`],
-  ["Why is so little left from December?", `<p>Sales were good, ${pln(profit.sales)}. Three costs took more than usual: <b>goods</b> (you restocked for January), <b>ads</b> (${pln(1600)}, 7.8% of sales) and <b>refunds</b> (${pln(655)}, mostly mugs broken in delivery). Better packaging for mugs would save about half of the refunds.</p>`],
-];
-function wireAsk() {
-  const box = $("#answers");
-  $("#asks").innerHTML = ASKS.map(([q], i) => `<button type="button" data-q="${i}">${esc(q)}</button>`).join("");
-  $("#asks").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; const [q, a] = ASKS[+b.dataset.q];
-    box.insertAdjacentHTML("afterbegin", `<div class="bubble me"><b>${esc(q)}</b></div><div class="bubble">${a}<p class="small muted" style="margin-top:8px">Numbers calculated by the panel · wording by the AI provider</p></div>`); };
-  $("#ask-form").onsubmit = (e) => { e.preventDefault(); const v = $("#ask-input").value.trim(); if (!v) return;
-    box.insertAdjacentHTML("afterbegin", `<div class="bubble me"><b>${esc(v)}</b></div><div class="bubble">In this demo the adviser answers only the three questions above. In the product it reads this shop's numbers, and the AI provider you connect writes the answer.</div>`);
-    $("#ask-input").value = ""; };
-}
-
-
-// ---------------------------------------------------------------- storefront check and test agent (shared/storefront.js)
-function drawChecks(items) {
-  $("#ready-results").innerHTML = items.map(({ level: k, title: t, detail: d }) => `<li class="todo" style="grid-template-columns:auto 1fr"><span class="badge ${k}">${k === "ok" ? "Fine" : k === "warn" ? "Optional" : "Fix this"}</span><div><strong>${esc(t)}</strong><br><span class="muted">${esc(d)}</span></div></li>`).join("");
-}
-async function runCheck() {
-  $("#ready-results").innerHTML = '<li class="muted">Reading the shop…</li>';
-  const out = await Storefront.check("");
-  drawChecks(out);
-  log("Owner", `Checked the storefront of Oakline Home: ${out.filter((x) => x.level === "bad").length} to fix.`);
-}
-const pause = (ms) => new Promise((done) => setTimeout(done, ms));
-async function runAgent(name) {
-  const steps = $("#agent-steps");
-  const say = async (text, kind = "") => { steps.insertAdjacentHTML("beforeend", `<li class="todo" style="grid-template-columns:auto 1fr"><span class="badge ${kind || "plain"}">${kind === "bad" ? "Stop" : kind === "warn" ? "Note" : "Step"}</span><div>${esc(text)}</div></li>`); await pause(350); };
-  steps.innerHTML = ""; $("#agent-verdict").innerHTML = "";
-  document.querySelectorAll("#agent-tasks button").forEach((b) => { b.disabled = true; });
-  const result = await Storefront.agent(name, { base: "", say });
-  $("#agent-verdict").innerHTML = `<div class="card section" style="border-left:4px solid var(--${result.pass ? "good" : "red"})"><strong>${result.pass ? "Pass" : "Fail"}</strong> · ${esc(result.why)}${result.order ? ` <a href="shop/admin/#/order/${result.order}">See the order</a>` : ""}</div>`;
-  document.querySelectorAll("#agent-tasks button").forEach((b) => { b.disabled = false; });
-  drawNav("/readiness");
-}
-function wireReadiness() {
-  $("#run-check").onclick = runCheck;
-  $("#agent-tasks").innerHTML = Object.entries(Storefront.TASKS).map(([name, t]) => `<button type="button" data-task="${name}">${esc(t.label)}</button>`).join("");
-  $("#agent-tasks").onclick = (e) => { const b = e.target.closest("button[data-task]"); if (b && !b.disabled) runAgent(b.dataset.task); };
-  runCheck();
-}
-
-// ---------------------------------------------------------------- menu, finder, router
-function drawNav(path) {
-  const now = here(path);
-  $("#shell").dataset.area = now ? now.area.id : "home";
-  const waiting = open() + unanswered();
-  $("#menu-count").textContent = waiting || ""; $("#menu-count").style.display = waiting ? "" : "none";
-  const num = (p) => { const n = p.count === "reviews" ? open() : p.count === "messages" ? unanswered() : 0; return n ? `<span class="count">${n}</span>` : ""; };
-  $("#nav").innerHTML = `<a class="area-link" data-area="home" href="#/" ${path === "/" ? 'aria-current="page"' : ""}><span class="chip">⌂</span><span class="area-text"><strong>Home</strong><small>Today, and every feature</small></span></a>` +
-    AREAS.map((a) => { const isOpen = now && now.area.id === a.id;
-      return `<div class="area ${isOpen ? "open" : ""}" data-area="${a.id}"><a class="area-link" href="#${a.pages[0].href}"><span class="chip">${a.icon}</span><span class="area-text"><strong>${esc(a.label)}</strong>${isOpen ? "" : `<small>${a.pages.map((p) => esc(p.label)).join(", ")}</small>`}</span>${!isOpen && a.id === "orders" && waiting ? `<span class="count">${waiting}</span>` : ""}</a>
-      ${isOpen ? `<div class="pages">${a.pages.map((p) => `<a href="#${p.href}" ${now.page.href === p.href ? 'aria-current="page"' : ""}>${esc(p.label)}${num(p)}</a>`).join("")}</div>` : ""}</div>`; }).join("");
-}
-function render() {
-  const path = (location.hash.replace(/^#/, "") || "/").split("?")[0];
-  drawNav(path);
-  const m = path.match(/^\/reviews\/(\d+)$/);
-  $("#page").innerHTML = m ? reviewPage(+m[1]) : PAGES[path] ? PAGES[path]() : laterPage(path);
-  if (path === "/campaigns/check") wireSale();
-  if (path === "/books/cash") wireCash();
-  if (path === "/books/afford") wireAfford();
-  if (path === "/ask") wireAsk();
-  if (path === "/readiness") wireReadiness();
-  if (path === "/profit") requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll(".bar-anim").forEach((b) => { b.setAttribute("y", b.dataset.y); b.setAttribute("height", b.dataset.h); })));
-  const h = here(path); document.title = `${m ? `Order #${m[1]}` : h ? h.page.label : "Today"} · AgentReady demo`;
-  $("#menu").classList.remove("shown"); $("#menu-button").setAttribute("aria-expanded", "false");
-}
-document.addEventListener("click", (e) => {
-  const row = e.target.closest("tr[data-href]"); if (row && !e.target.closest("a")) { location.hash = row.dataset.href; return; }
-  const decide = e.target.closest("[data-decide]");
-  if (decide) {
-    const id = +location.hash.split("/").pop(), d = decide.dataset.decide;
-    const r = toReview(O.decide(id, d, "Owner"));
-    toast(d === "cancelled" ? `Order #${r.id} cancelled. WooCommerce now shows it as “Cancelled”.` : d === "approved" ? `Order #${r.id} approved. It is back to “Processing” in WooCommerce.` : `A question went to the customer of #${r.id}. The order stays on hold.`);
-    render(); return;
-  }
-  const ans = e.target.closest("[data-answer]");
-  if (ans) { O.answerMessage(+ans.dataset.answer, null, "Owner"); toast("Answer sent. In the demo it goes nowhere."); render(); return; }
-  const copy = e.target.closest("[data-copy]");
-  if (copy) { const msg = O.messages().find((x) => x.id === +copy.dataset.copy); if (!navigator.clipboard) toast("Copying is not allowed here."); else navigator.clipboard.writeText(msg.answer).then(() => toast("Copied."), () => toast("Copying is not allowed here.")); return; }
-  if (e.target.id === "reset-demo") { O.reset(); toast("The demo data is back to the start."); render(); return; }
-  if (e.target.id === "open-panel") { toast("In WordPress this opens the panel in a new tab, with a link that works once."); return; }
-});
-$("#menu-button").onclick = () => { const m = $("#menu"); const s = !m.classList.contains("shown"); m.classList.toggle("shown", s); $("#menu-button").setAttribute("aria-expanded", String(s)); };
-$("#find").oninput = (e) => {
-  const q = e.target.value.trim().toLowerCase(); const found = $("#found");
-  if (!q) { found.innerHTML = ""; return; }
-  const hits = AREAS.flatMap((a) => a.pages.map((p) => ({ a, p }))).filter(({ a, p }) => (p.label + " " + p.text + " " + a.label).toLowerCase().includes(q)).slice(0, 6);
-  found.innerHTML = hits.length ? hits.map(({ a, p }) => `<li><a href="#${p.href}">${esc(p.label)}<small>${esc(a.label)}</small></a></li>`).join("") : `<li class="small muted" style="padding:6px 10px">Nothing found</li>`;
-};
-$("#found").onclick = (e) => { if (e.target.closest("a")) { $("#find").value = ""; $("#found").innerHTML = ""; } };
-let theme = "light";
-try { theme = localStorage.getItem("demo-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); } catch { /* storage may be off */ }
-const setTheme = (t) => { theme = t; document.documentElement.dataset.theme = t; $("#theme").textContent = t === "dark" ? "Light" : "Dark"; try { localStorage.setItem("demo-theme", t); } catch { /* ignore */ } };
-$("#theme").onclick = () => setTheme(theme === "dark" ? "light" : "dark");
-setTheme(theme);
-window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
-O.onChange(() => { if (!document.querySelector("#agent-steps li")) render(); });
-render();
-</script>
+    <p>The demo shows ${t.length} of the console's 46 pages, with invented data. The real page is a Next.js route in the console.</p>
+    <p class="section" style="margin-top:14px">Pages you can try here:</p><div class="chips" style="margin-top:8px">${t.map(a=>`<a class="button quiet" href="#${a.href}">${esc(a.label)}</a>`).join("")}</div></div>`}function wireSale(){const e=$("#disc"),s=$("#grow"),t=()=>{const a=+e.value/100,n=+s.value/100,o=118,i=140.5,c=67.29,u=23.48,l=i-c-u,d=i*(1-a)-c-u,h=o*l,p=o*(1+n)*d,v=d>0?(h/d/o-1)*100:1/0;$("#disc-v").textContent=`${e.value}%`,$("#grow-v").textContent=`+${s.value}%`;let m,r;d<=0?(m="bad",r=`Every order loses ${pln(-d,2)} at this discount. More orders only make it worse.`):p>=h?(m="good",r=`This sale earns ${pln(p-h)} more than doing nothing, if the orders come.`):v>200?(m="bad",r=`This sale earns ${pln(h-p)} less. Each order would earn only ${pln(d,2)}, so you would need more than three times as many orders just to break even.`):(m=v>100?"bad":"warn",r=`This sale earns ${pln(h-p)} less. It needs ${fmt(v)}% more orders just to break even.`),$("#verdict").innerHTML=`<div class="verdict ${m}">${r}</div>`,$("#sale-table").innerHTML=`<tr><td>Profit per order</td><td class="num">${pln(l,2)}</td><td class="num ${d<0?"neg":""}">${pln(d,2)}</td></tr>
+      <tr><td>Orders in a month</td><td class="num">${o}</td><td class="num">${fmt(o*(1+n))}</td></tr>
+      <tr><td><strong>Profit in a month</strong></td><td class="num"><strong>${pln(h)}</strong></td><td class="num ${p<h?"neg":"pos"}"><strong>${pln(p)}</strong></td></tr>`};$("#sale-table").closest("table").insertAdjacentHTML("afterbegin",'<thead><tr><th></th><th class="num">Without the sale</th><th class="num">With the sale</th></tr></thead>'),e.oninput=s.oninput=t,t()}function cashChart(e,s=240){const a=s,n=54,o=34,i=26,c=14,u=e.map(r=>r.balance).concat([SAFETY,0]),l=Math.max(...u)*1.1,d=Math.min(...u,0),h=r=>n+r*(760-n-o)/(e.length-1),p=r=>c+(l-r)/(l-d)*(a-c-i),v=e.map((r,g)=>`${g?"L":"M"}${h(g).toFixed(1)} ${p(r.balance).toFixed(1)}`).join(""),m=[0,5e3,1e4,15e3,2e4,25e3,3e4].filter(r=>r<=l);return`<svg viewBox="0 0 760 ${a}" role="img" aria-label="Bank balance for 13 weeks" style="width:100%;height:auto">
+    ${m.map(r=>`<line x1="${n}" x2="${760-o}" y1="${p(r)}" y2="${p(r)}" stroke="var(--line)"/><text x="${n-8}" y="${p(r)+4}" text-anchor="end" font-size="11" fill="var(--muted)">${fmt(r/1e3)}k</text>`).join("")}
+    <line x1="${n}" x2="${760-o}" y1="${p(SAFETY)}" y2="${p(SAFETY)}" stroke="var(--red)" stroke-dasharray="5 5"/>
+    <path d="${v}" fill="none" stroke="var(--area-ink)" stroke-width="2.5"/>
+    ${e.map((r,g)=>`<circle cx="${h(g)}" cy="${p(r.balance)}" r="4" fill="${r.balance<SAFETY?"var(--red)":"var(--area-ink)"}"><title>Week of ${day(r.start)}: ${pln(r.balance)}</title></circle>`).join("")}
+    ${e.filter((r,g)=>g%2===0).map(r=>`<text x="${h(r.week)}" y="${a-6}" text-anchor="middle" font-size="11" fill="var(--muted)">${day(r.start)}</text>`).join("")}
+  </svg>`}function wireCash(){const e=cashSeries(),s=e.reduce((t,a)=>a.balance<t.balance?a:t);$("#cash-title").textContent=`Lowest point: ${pln(s.balance)}, in the week of ${day(s.start)}`,$("#cash-chart").innerHTML=cashChart(e)}function wireAfford(){const e=$("#monthly"),s=$("#once"),t=()=>{$("#monthly-v").textContent=pln(+e.value),$("#once-v").textContent=pln(+s.value);const a=cashSeries(+e.value,+s.value),n=a.reduce((c,u)=>u.balance<c.balance?u:c);let o="good",i=`Yes. The bank balance stays above your safety line; the lowest point is ${pln(n.balance)}.`;n.balance<0?(o="bad",i=`No. In the week of ${day(n.start)} the account would be ${pln(n.balance)}.`):n.balance<SAFETY&&(o="warn",i=`Only just. In the week of ${day(n.start)} only ${pln(n.balance)} would be left, under your safety line of ${pln(SAFETY)}.`),$("#afford-verdict").innerHTML=`<div class="verdict ${o}">${i}</div>`,$("#afford-chart").innerHTML=cashChart(a,220)};e.oninput=s.oninput=t,t()}const ASKS=[["What should I do this week to earn more?",`<p>Three things, in order of money:</p><ul class="dots" style="margin-top:6px"><li><b>Stop free delivery under 120 PLN.</b> 31 orders under that amount cost you ${pln(412)} in December.</li><li><b>Raise the tea strainer to 34 PLN</b> or sell it only in a basket. At 28 PLN it lost ${pln(42)} last month.</li><li><b>Reorder the oak lamp now.</b> It earns the most and runs out in about 9 days.</li></ul>`],["Can I run a 20% sale in February?",`<p>Only if orders grow by about 130%. At 20% off, profit per order falls from ${pln(49.73,2)} to ${pln(21.63,2)}. A 10% sale needs about 39% more orders. <a href="#/campaigns/check">Try it in Before a sale</a>.</p>`],["Why is so little left from December?",`<p>Sales were good, ${pln(profit.sales)}. Three costs took more than usual: <b>goods</b> (you restocked for January), <b>ads</b> (${pln(1600)}, 7.8% of sales) and <b>refunds</b> (${pln(655)}, mostly mugs broken in delivery). Better packaging for mugs would save about half of the refunds.</p>`]];function wireAsk(){const e=$("#answers");$("#asks").innerHTML=ASKS.map(([s],t)=>`<button type="button" data-q="${t}">${esc(s)}</button>`).join(""),$("#asks").onclick=s=>{const t=s.target.closest("button");if(!t)return;const[a,n]=ASKS[+t.dataset.q];e.insertAdjacentHTML("afterbegin",`<div class="bubble me"><b>${esc(a)}</b></div><div class="bubble">${n}<p class="small muted" style="margin-top:8px">Numbers calculated by the panel \xB7 wording by the AI provider</p></div>`)},$("#ask-form").onsubmit=s=>{s.preventDefault();const t=$("#ask-input").value.trim();t&&(e.insertAdjacentHTML("afterbegin",`<div class="bubble me"><b>${esc(t)}</b></div><div class="bubble">In this demo the adviser answers only the three questions above. In the product it reads this shop's numbers, and the AI provider you connect writes the answer.</div>`),$("#ask-input").value="")}}function drawChecks(e){$("#ready-results").innerHTML=e.map(({level:s,title:t,detail:a})=>`<li class="todo" style="grid-template-columns:auto 1fr"><span class="badge ${s}">${s==="ok"?"Fine":s==="warn"?"Optional":"Fix this"}</span><div><strong>${esc(t)}</strong><br><span class="muted">${esc(a)}</span></div></li>`).join("")}async function runCheck(){$("#ready-results").innerHTML='<li class="muted">Reading the shop\u2026</li>';const e=await Storefront.check("");drawChecks(e),log("Owner",`Checked the storefront of Oakline Home: ${e.filter(s=>s.level==="bad").length} to fix.`)}const pause=e=>new Promise(s=>setTimeout(s,e));async function runAgent(e){const s=$("#agent-steps"),t=async(n,o="")=>{s.insertAdjacentHTML("beforeend",`<li class="todo" style="grid-template-columns:auto 1fr"><span class="badge ${o||"plain"}">${o==="bad"?"Stop":o==="warn"?"Note":"Step"}</span><div>${esc(n)}</div></li>`),await pause(350)};s.innerHTML="",$("#agent-verdict").innerHTML="",document.querySelectorAll("#agent-tasks button").forEach(n=>{n.disabled=!0});const a=await Storefront.agent(e,{base:"",say:t});$("#agent-verdict").innerHTML=`<div class="card section" style="border-left:4px solid var(--${a.pass?"good":"red"})"><strong>${a.pass?"Pass":"Fail"}</strong> \xB7 ${esc(a.why)}${a.order?` <a href="shop/admin/#/order/${a.order}">See the order</a>`:""}</div>`,document.querySelectorAll("#agent-tasks button").forEach(n=>{n.disabled=!1}),drawNav("/readiness")}function wireReadiness(){$("#run-check").onclick=runCheck,$("#agent-tasks").innerHTML=Object.entries(Storefront.TASKS).map(([e,s])=>`<button type="button" data-task="${e}">${esc(s.label)}</button>`).join(""),$("#agent-tasks").onclick=e=>{const s=e.target.closest("button[data-task]");s&&!s.disabled&&runAgent(s.dataset.task)},runCheck()}function drawNav(e){const s=here(e);$("#shell").dataset.area=s?s.area.id:"home";const t=open()+unanswered();$("#menu-count").textContent=t||"",$("#menu-count").style.display=t?"":"none";const a=n=>{const o=n.count==="reviews"?open():n.count==="messages"?unanswered():0;return o?`<span class="count">${o}</span>`:""};$("#nav").innerHTML=`<a class="area-link" data-area="home" href="#/" ${e==="/"?'aria-current="page"':""}><span class="chip">\u2302</span><span class="area-text"><strong>Home</strong><small>Today, and every feature</small></span></a>`+AREAS.map(n=>{const o=s&&s.area.id===n.id;return`<div class="area ${o?"open":""}" data-area="${n.id}"><a class="area-link" href="#${n.pages[0].href}"><span class="chip">${n.icon}</span><span class="area-text"><strong>${esc(n.label)}</strong>${o?"":`<small>${n.pages.map(i=>esc(i.label)).join(", ")}</small>`}</span>${!o&&n.id==="orders"&&t?`<span class="count">${t}</span>`:""}</a>
+      ${o?`<div class="pages">${n.pages.map(i=>`<a href="#${i.href}" ${s.page.href===i.href?'aria-current="page"':""}>${esc(i.label)}${a(i)}</a>`).join("")}</div>`:""}</div>`}).join("")}function render(){const e=(location.hash.replace(/^#/,"")||"/").split("?")[0];drawNav(e);const s=e.match(/^\/reviews\/(\d+)$/);$("#page").innerHTML=s?reviewPage(+s[1]):PAGES[e]?PAGES[e]():laterPage(e),e==="/campaigns/check"&&wireSale(),e==="/books/cash"&&wireCash(),e==="/books/afford"&&wireAfford(),e==="/ask"&&wireAsk(),e==="/readiness"&&wireReadiness(),e==="/profit"&&requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll(".bar-anim").forEach(a=>{a.setAttribute("y",a.dataset.y),a.setAttribute("height",a.dataset.h)})));const t=here(e);document.title=`${s?`Order #${s[1]}`:t?t.page.label:"Today"} \xB7 AgentReady demo`,$("#menu").classList.remove("shown"),$("#menu-button").setAttribute("aria-expanded","false")}document.addEventListener("click",e=>{const s=e.target.closest("tr[data-href]");if(s&&!e.target.closest("a")){location.hash=s.dataset.href;return}const t=e.target.closest("[data-decide]");if(t){const o=+location.hash.split("/").pop(),i=t.dataset.decide,c=toReview(O.decide(o,i,"Owner"));toast(i==="cancelled"?`Order #${c.id} cancelled. WooCommerce now shows it as \u201CCancelled\u201D.`:i==="approved"?`Order #${c.id} approved. It is back to \u201CProcessing\u201D in WooCommerce.`:`A question went to the customer of #${c.id}. The order stays on hold.`),render();return}const a=e.target.closest("[data-answer]");if(a){O.answerMessage(+a.dataset.answer,null,"Owner"),toast("Answer sent. In the demo it goes nowhere."),render();return}const n=e.target.closest("[data-copy]");if(n){const o=O.messages().find(i=>i.id===+n.dataset.copy);navigator.clipboard?navigator.clipboard.writeText(o.answer).then(()=>toast("Copied."),()=>toast("Copying is not allowed here.")):toast("Copying is not allowed here.");return}if(e.target.id==="reset-demo"){O.reset(),toast("The demo data is back to the start."),render();return}if(e.target.id==="open-panel"){toast("In WordPress this opens the panel in a new tab, with a link that works once.");return}}),$("#menu-button").onclick=()=>{const e=$("#menu"),s=!e.classList.contains("shown");e.classList.toggle("shown",s),$("#menu-button").setAttribute("aria-expanded",String(s))},$("#find").oninput=e=>{const s=e.target.value.trim().toLowerCase(),t=$("#found");if(!s){t.innerHTML="";return}const a=AREAS.flatMap(n=>n.pages.map(o=>({a:n,p:o}))).filter(({a:n,p:o})=>(o.label+" "+o.text+" "+n.label).toLowerCase().includes(s)).slice(0,6);t.innerHTML=a.length?a.map(({a:n,p:o})=>`<li><a href="#${o.href}">${esc(o.label)}<small>${esc(n.label)}</small></a></li>`).join(""):'<li class="small muted" style="padding:6px 10px">Nothing found</li>'},$("#found").onclick=e=>{e.target.closest("a")&&($("#find").value="",$("#found").innerHTML="")};let theme="light";try{theme=localStorage.getItem("demo-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch{}const setTheme=e=>{theme=e,document.documentElement.dataset.theme=e,$("#theme").textContent=e==="dark"?"Light":"Dark";try{localStorage.setItem("demo-theme",e)}catch{}};$("#theme").onclick=()=>setTheme(theme==="dark"?"light":"dark"),setTheme(theme),window.addEventListener("hashchange",()=>{render(),window.scrollTo(0,0)}),O.onChange(()=>{document.querySelector("#agent-steps li")||render()}),render();</script>
 </body>
 </html>
